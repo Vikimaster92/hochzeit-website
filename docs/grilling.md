@@ -66,7 +66,7 @@ Google: Tabelle und Apps Script gehören dem gemeinsamen Konto `juvizimmermann@g
 | # | Frage | Entscheidung | Status |
 |---|---|---|---|
 | R6.1 | Übernachtung im Moarhof | Auf der Website **nicht erwähnen**; nur externe Hotels | ✅ |
-| R6.2 | Dresscode | Sommerlich-elegant, Hinweis auf Trauung im Freien | ✅ |
+| R6.2 | Dresscode | Sommerlich-festlich, Hinweis auf Trauung im Freien; **keine Farbvorgabe** (auch dunkle Lieblingsfarben willkommen) | ✅ |
 | R6.3 | Geschenke | Beitrag zur Hochzeitsreise | ✅ |
 | R6.4 | Trauzeugen-Kontakt | Keine Präferenz → nur Vornamen, „Kontaktdaten folgen“ | ✅ |
 

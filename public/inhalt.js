@@ -189,9 +189,9 @@ window.INHALT = {
 
   // Dresscode und Geschenke – erscheinen im Abschnitt „Infos“.
   dresscode: {
-    de: "Sommerlich-festlich – gern in hellen Farben. Die freie Trauung findet im Freien statt, denkt an bequeme Schuhe für Wiese und Tanzfläche.",
-    ro: "Festiv, de vară – cu drag în culori deschise. Ceremonia are loc în aer liber, așa că vă recomandăm încălțăminte comodă, potrivită pentru iarbă și pentru ringul de dans.",
-    en: "Summery and festive – light colours are very welcome. The ceremony takes place outdoors, so do think of comfortable shoes for the lawn and the dance floor."
+    de: "Sommerlich-festlich. Die freie Trauung findet im Freien statt – denkt an bequeme Schuhe für Wiese und Tanzfläche.",
+    ro: "Ținută festivă de vară. Ceremonia are loc în aer liber, așa că vă recomandăm încălțăminte comodă, potrivită pentru iarbă și pentru ringul de dans.",
+    en: "Summery and festive. The ceremony takes place outdoors, so do think of comfortable shoes for the lawn and the dance floor."
   },
   geschenke: {
     de: "Das größte Geschenk ist, dass ihr dabei seid. Wer uns darüber hinaus etwas schenken möchte – über einen Beitrag zu unserer Hochzeitsreise freuen wir uns sehr.",
