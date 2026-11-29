@@ -2,3 +2,9 @@
 name = "hochzeit-website"
 pages_build_output_dir = "public"
 compatibility_date = "2026-11-01"
+
+# Zähler-Speicher für die Bremse gegen Passwort-Raten (functions/_lib/bremse.js).
+# Die ID ist kein Geheimnis. Gilt für die Live-Seite und für Vorschauen.
+[[kv_namespaces]]
+binding = "ZAEHLER"
+id = "b7fd59165113444988e5abd9781761a6"
