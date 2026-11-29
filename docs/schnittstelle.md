@@ -25,7 +25,7 @@ Stand: Grilling-Runde 1 abgeschlossen (siehe `docs/grilling.md`).
 | `SESSION_SECRET` | ja | Langer Zufallswert zum Signieren des Login-Cookies. |
 | `APPS_SCRIPT_URL` | ja | URL der Apps-Script-Web-App (`https://script.google.com/macros/s/…/exec`). Lokal: `http://localhost:8790`. |
 | `APPS_SCRIPT_TOKEN` | ja | Gemeinsames Geheimnis zwischen Function und Apps Script. |
-| `SITE_TITLE` | nein | Überschrift der Login-Seite, Default `Unsere Hochzeit`. |
+| `SITE_TITLE` | nein | Seitentitel (`<title>`) der Login-Seite; Default „Julia & Viktor · Unsere Hochzeit“ (übersetzt). Namen/Datum/Ort der Umschlag-Karte stehen als Konstante `HOCHZEIT` in `functions/_lib/loginseite.js`. |
 
 ## Passwortschutz (`functions/_middleware.js`)
 

@@ -153,11 +153,11 @@ const SIEGEL_SVG = (() => {
     `<path d="${rand}" style="fill:var(--schatten)" opacity=".35" transform="translate(1.5 3)" filter="url(#waxBlur)"/>` +
     `<path d="${rand}" fill="url(#waxG)"/>` +
     `<path d="${rand2}" fill="none" style="stroke:var(--wachs-hell)" stroke-width="1.2" opacity=".4"/>` +
-    '<circle cx="60" cy="60" r="41.5" fill="none" style="stroke:var(--wachs-hell)" stroke-width="1.4" opacity=".6" transform="translate(-.6 -.8)"/>' +
+    '<circle cx="60" cy="60" r="41.5" fill="none" style="stroke:var(--wachs-glanz)" stroke-width="1.4" opacity=".75" transform="translate(-.6 -.8)"/>' +
     '<circle cx="60" cy="60" r="41" fill="none" style="stroke:var(--wachs-dunkel)" stroke-width="2" opacity=".7"/>' +
     '<circle cx="60" cy="60" r="40" fill="url(#waxPress)"/>' +
     '<circle cx="60" cy="60" r="35.5" fill="none" style="stroke:var(--wachs-glanz)" stroke-width="1.6" stroke-dasharray=".1 4.2" stroke-linecap="round" opacity=".8"/>' +
-    mono("--wachs-hell", 0.9, 1.1, 0.75) +
+    mono("--wachs-glanz", 0.9, 1.1, 0.85) +
     mono("--wachs-dunkel", -0.7, -0.9, 0.9) +
     mono("--wachs", 0, 0, 1) +
     `<path d="${rand}" fill="url(#waxSheen)" style="opacity:var(--glanz-staerke)"/>` +
@@ -331,7 +331,7 @@ label{font-weight:600;font-size:.9rem;color:var(--text)}
 .lifted .stage{transform:translateY(calc(var(--env-h) * .9));opacity:0}
 .dock .letter{position:relative;left:auto;top:auto;width:calc(var(--env-w) * .9);max-width:100%}
 
-.hinweis{color:var(--text);font-size:.95rem;text-align:center;max-width:32ch;animation:puls 2.6s ease-in-out infinite;transition:opacity .3s}
+.hinweis{color:var(--text);font-size:.95rem;text-align:center;max-width:min(100%,46ch);text-wrap:balance;animation:puls 2.6s ease-in-out infinite;transition:opacity .3s}
 .opening .hinweis{opacity:0!important;animation:none}
 @keyframes puls{0%,100%{opacity:.7}50%{opacity:1}} /* auch bei .7 noch AA-Kontrast */
 .skip{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;min-height:44px;padding:10px 10px;
@@ -341,7 +341,8 @@ label{font-weight:600;font-size:.9rem;color:var(--text)}
 .sprachen-oben a,.sprachen-oben [aria-current]{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}
 .sprachen-oben a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--text)}
 .sprachen-oben [aria-current]{color:var(--text)}
-.szene.lifted~.sprachen-oben,.szene.lifted~.skip,.szene.cracking~.skip{visibility:hidden}
+.blende .seal{pointer-events:none}
+.szene.lifted~.sprachen-oben,.szene.lifted~.skip,.szene.cracking~.skip,.szene.blende~.skip{visibility:hidden}
 
 @media (max-width:420px){.letter-fold{padding-left:16px;padding-right:16px}}
 @media (prefers-reduced-motion:reduce){
@@ -363,7 +364,7 @@ const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <pattern id="futter" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" style="fill:var(--futter-grund)"/><path d="M0 0H8M0 0V8" style="stroke:var(--futter-linie)" stroke-width=".35" opacity=".8"/><circle cx="4" cy="4" r=".7" style="fill:var(--futter-punkt)" opacity=".9"/></pattern>
 <radialGradient id="waxG" cx="36%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--wachs-hell)"/><stop offset=".5" style="stop-color:var(--wachs)"/><stop offset="1" style="stop-color:var(--wachs-dunkel)"/></radialGradient>
 <radialGradient id="waxPress" cx="62%" cy="68%" r="70%"><stop offset="0" style="stop-color:var(--wachs-hell)" stop-opacity=".55"/><stop offset=".6" style="stop-color:var(--wachs)"/><stop offset="1" style="stop-color:var(--wachs-dunkel)"/></radialGradient>
-<linearGradient id="waxSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--wachs-glanz)" stop-opacity=".95"/><stop offset=".5" style="stop-color:var(--wachs-glanz)" stop-opacity="0"/><stop offset=".78" style="stop-color:var(--wachs-glanz)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--wachs-glanz)" stop-opacity=".45"/></linearGradient>
+<linearGradient id="waxSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--wachs-glanz)" stop-opacity="1"/><stop offset=".3" style="stop-color:var(--wachs-glanz)" stop-opacity=".35"/><stop offset=".55" style="stop-color:var(--wachs-glanz)" stop-opacity="0"/><stop offset=".8" style="stop-color:var(--wachs-glanz)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--wachs-glanz)" stop-opacity=".6"/></linearGradient>
 <radialGradient id="waxGloss" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <filter id="waxBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
 </defs></svg>`;
@@ -409,12 +410,13 @@ function andocken(animiert){
 }
 // Ohne Bewegung: Umschlag ausblenden, Karte einblenden.
 function direkt(){
+  if(szene.classList.contains("blende"))return;
   merken();
-  szene.classList.add("blende","cracking");
+  szene.classList.add("blende");
   later(function(){dock.appendChild(karte);karte.classList.add("docked","ein");offenZeigen()},ruhig()?350:250);
 }
 function oeffnen(){
-  if(szene.classList.contains("cracking"))return;
+  if(szene.classList.contains("cracking")||szene.classList.contains("blende"))return;
   merken();
   if(ruhig()){direkt();return}
   szene.classList.add("cracking");                                   // 1. Siegel bricht
