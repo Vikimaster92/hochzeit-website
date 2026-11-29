@@ -13,3 +13,5 @@ Die Demo-Leiste oben, die Platzhalterflächen, die Demo-Schriften (Jost von Goog
 Die Vorschau beginnt mit dem Umschlag. Er ist eine Kopie aus `functions/_lib/loginseite.js` (Stand dieser Runde); das Passwort wird in der Vorschau nicht geprüft und steht nirgends in der Datei.
 
 Fotos für „Unsere Geschichte“ kommen aus dem Drive-Ordner „Website-Fotos / Unsere Geschichte“ (Dateinamen siehe `docs/grilling.md` R11.17) und werden mit `tools/bilder.py --name geschichte` aufbereitet.
+
+`public/vorschau/index.html` ist eine Kopie dieser Vorschau für die passwortgeschützte Branch-Vorschau (`/vorschau/`), damit das Paar sie mit dem Website-Passwort ansehen kann. Vor dem Zusammenführen nach `main` wieder löschen.
