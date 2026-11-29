@@ -1283,7 +1283,7 @@ textarea[aria-invalid="true"] { border-color: var(--error); }
 .footer-link:hover { color: var(--text); }
 .footer-trenner { color: var(--gold); }
 .abmelden-form { margin: 0; }
-.site-footer .button-link { color: var(--muted); font-size: 0.9375rem; }
+.site-footer .button-link { color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
 .site-footer .button-link:hover { color: var(--text); }
 
 /* ---------- Druck ---------- */
@@ -1365,7 +1365,7 @@ textarea[aria-invalid="true"] { border-color: var(--error); }
   .video-play { width: 56px; height: 56px; box-shadow: var(--btn-innenlinie), 0 0 0 5px var(--surface), 0 0 0 6px var(--line); }
   .video-platzhalter { gap: 12px; }
 }
-@media (min-width: 720px) { .abschnitt-video { padding: 8px 0 104px; } }
+@media (min-width: 720px) { .abschnitt-video { padding: 8px 0 72px; } }
 
 /* ---------- Hauptgang-Karten ---------- */
 /* Mobil zwei Spalten, ab 760px alle sichtbaren Karten in einer Reihe. */

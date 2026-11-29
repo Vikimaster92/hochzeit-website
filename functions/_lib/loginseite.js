@@ -296,7 +296,7 @@ a{color:inherit}
 .l-eyebrow{font-size:clamp(.62rem,1.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-text)}
 .l-names{font-family:var(--serif);font-size:calc(var(--env-w) * .1);line-height:1.05;font-weight:500;letter-spacing:.005em}
 .l-names .amp{font-style:italic;color:var(--gold-text);padding:0 .04em}
-.l-sprig{width:96px;height:auto;aspect-ratio:240/20;margin:2px 0;--orn-bg:var(--karte)}
+.l-sprig{width:120px;height:auto;aspect-ratio:240/20;margin:2px 0;--orn-bg:var(--karte)}
 .l-date{font-family:var(--serif);font-size:max(1rem,calc(var(--env-w) * .044));letter-spacing:.05em;font-weight:500}
 .l-place{font-size:clamp(.72rem,1.9vw,.8rem);color:var(--text-leise);letter-spacing:.04em}
 .letter-fold{border-radius:0 0 var(--lr) var(--lr);border-top:1px dashed color-mix(in srgb,var(--gold-text) 40%,transparent);padding:10px clamp(16px,4vw,28px) 22px;display:grid;gap:12px;
