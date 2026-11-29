@@ -5,3 +5,5 @@ node_modules/
 # Zugangsdaten niemals committen
 client_secret_*.json
 *.pem
+# Originalfotos (mit EXIF/GPS) niemals committen – nur die WebP aus tools/bilder.py
+bilder-original/

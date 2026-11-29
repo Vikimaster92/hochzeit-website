@@ -61,6 +61,7 @@
       <nav class="hauptnavigation" id="hauptnavigation" data-ta="aria-label:nav.label" aria-label="Hauptnavigation">
         <ul>
           <li><a href="#start" data-nav="start" data-t="nav.start">Start</a></li>
+          <li hidden><a href="#galerie" data-nav="galerie" data-t="nav.galerie">Galerie</a></li>
           <li><a href="#ablauf" data-nav="ablauf" data-t="nav.ablauf">Ablauf</a></li>
           <li><a href="#orte" data-nav="orte" data-t="nav.orte">Orte &amp; Anfahrt</a></li>
           <li><a href="#hotels" data-nav="hotels" data-t="nav.hotels">Hotels</a></li>
@@ -83,6 +84,7 @@
           <svg class="hero-ecke hero-ecke-ul" aria-hidden="true" focusable="false"><use href="#zweig"/></svg>
           <svg class="hero-ecke hero-ecke-ur" aria-hidden="true" focusable="false"><use href="#zweig"/></svg>
           <figure class="hero-bild" id="hero-bild" hidden></figure>
+          <div class="hero-text">
           <svg class="hero-wappen" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
             <circle class="wappen-ring" cx="50" cy="50" r="48" stroke-width="1"/>
             <circle class="wappen-ring" cx="50" cy="50" r="43" stroke-width=".6"/>
@@ -113,6 +115,7 @@
             <a class="button button-primary hero-cta" id="hero-cta" href="#rueckmeldung" data-t="hero.cta">Jetzt zurückmelden</a>
             <a class="button button-sekundaer hero-ablauf" id="hero-ablauf" href="#ablauf" data-t="nav.ablauf">Ablauf</a>
           </div>
+          </div>
         </div>
       </div>
     </section>
@@ -127,6 +130,19 @@
 
     <section class="abschnitt abschnitt-begruessung" id="begruessung" data-ta="aria-label:abschnitt.begruessung" aria-label="Begrüßung" hidden>
       <div class="container schmal" id="begruessung-text"></div>
+    </section>
+
+    <section class="abschnitt" id="galerie" aria-labelledby="galerie-titel" hidden>
+      <div class="container">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.galerieVor">In Bildern</p>
+          <h2 id="galerie-titel">Galerie</h2>
+          <svg class="ornament" viewBox="0 0 240 20" aria-hidden="true" focusable="false"><use href="#ornament"/></svg>
+        </header>
+        <p class="abschnitt-hinweis galerie-text" id="galerie-text" hidden></p>
+        <ul class="galerie-raster" id="galerie-liste"></ul>
+        <p class="galerie-nachweis" id="galerie-nachweis" hidden></p>
+      </div>
     </section>
 
     <section class="abschnitt" id="ablauf" aria-labelledby="ablauf-titel" hidden>
@@ -359,6 +375,25 @@
       </div>
     </div>
   </footer>
+
+  <!-- Vergrößerte Fotos der Galerie (inhalt.js → bilder.galerie) -->
+  <dialog class="lightbox" id="lightbox" data-ta="aria-label:galerie.dialog" aria-label="Fotogalerie">
+    <div class="lightbox-kopf">
+      <p class="lightbox-zaehler" id="lightbox-zaehler" aria-hidden="true"></p>
+      <button type="button" class="lightbox-knopf" id="lightbox-schliessen" data-ta="aria-label:galerie.schliessen" aria-label="Schließen" autofocus>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-buehne" id="lightbox-buehne"></div>
+    <button type="button" class="lightbox-knopf lightbox-zurueck" id="lightbox-zurueck" data-ta="aria-label:galerie.zurueck" aria-label="Vorheriges Foto">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="lightbox-knopf lightbox-weiter" id="lightbox-weiter" data-ta="aria-label:galerie.weiter" aria-label="Nächstes Foto">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="lightbox-text" id="lightbox-text" aria-hidden="true"></p>
+    <p class="visually-hidden" id="lightbox-ansage" role="status" aria-live="polite"></p>
+  </dialog>
 
   <template id="person-vorlage">
     <fieldset class="person" data-person>

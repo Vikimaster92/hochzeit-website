@@ -39,10 +39,46 @@ window.INHALT = {
   // Kurzer Ortsname für die Startseite.
   ortKurz: "Moarhof Samerberg",
 
-  // Optional: Foto auf der Startseite. Bild in den Ordner public/ legen
-  // (z. B. public/bilder/wir.jpg) und hier "/bilder/wir.jpg" eintragen.
-  // Leer lassen ("") = kein Foto, nur Schrift und Ornament.
-  heroBild: "",
+  // Fotos (z. B. vom Standesamt) – alles optional.
+  // So kommen Fotos auf die Seite (Anleitung auch in der README unter „Fotos einbauen“):
+  //   1. Originalfotos in den Ordner bilder-original/ legen (wird nie hochgeladen).
+  //   2. Im Terminal: python3 tools/bilder.py  → verkleinert die Fotos, entfernt GPS- und
+  //      Kameradaten und legt sie in public/bilder/ ab (je Foto zwei Größen).
+  //   3. Die ausgegebene Liste unten bei "galerie" einfügen und die alt-Texte ausfüllen.
+  // "datei" = Dateiname OHNE Endung und OHNE Größe, z. B. "standesamt-01"
+  //   (für public/bilder/standesamt-01-800.webp und standesamt-01-1600.webp).
+  // "alt"   = kurze Bildbeschreibung für Menschen, die das Bild nicht sehen können
+  //   (z. B. „Julia und Viktor auf der Treppe vor dem Standesamt“). Leer = allgemeiner Text.
+  // Leeres "datei" ("") oder eine fehlende Datei = das Bild wird einfach nicht angezeigt.
+  bilder: {
+    // Überschrift der Galerie
+    titel: { de: "Unser Standesamt", ro: "Cununia noastră civilă", en: "Our civil ceremony" },
+    // Optionaler Einleitungssatz unter der Überschrift (leer = ausgeblendet)
+    text: {
+      de: "Ein paar Eindrücke von unserer standesamtlichen Trauung – die große Feier mit euch folgt!",
+      ro: "Câteva impresii de la cununia noastră civilă – marea petrecere alături de voi urmează!",
+      en: "A few impressions from our civil ceremony – the big celebration with all of you is still to come!"
+    },
+    // Optional: Fotografen-Hinweis klein unter der Galerie, z. B. "Fotos: Name" (leer = ausgeblendet)
+    nachweis: "",
+    // Optional bei jedem Foto: ausschnitt: "oben" | "mitte" | "unten" oder z. B. "50% 30%"
+    //   = welcher Teil sichtbar bleibt, wenn das Foto zugeschnitten angezeigt wird (z. B. Gesichter).
+    // Hauptbild im Startbereich (über bzw. neben euren Namen). Am besten ein Hochformat-Foto.
+    hauptbild: { datei: "", alt: { de: "", ro: "", en: "" } },
+    // Breite Bildbänder zwischen den Abschnitten (am besten Querformat-Fotos).
+    // "nachAbschnitt" = nach welchem Abschnitt das Band erscheint:
+    //   "start", "begruessung", "galerie", "ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt"
+    // Das Band erscheint nur, wenn dieser Abschnitt auf der Seite sichtbar ist.
+    // Weitere Bänder: Eintrag { … } kopieren, mit Komma getrennt.
+    zwischen: [
+      { datei: "", alt: { de: "", ro: "", en: "" }, nachAbschnitt: "ablauf" }
+    ],
+    // Galerie: eigener Abschnitt mit allen Fotos; Klick vergrößert das Foto.
+    // Reihenfolge hier = Reihenfolge auf der Seite. Weitere Fotos: Zeile kopieren.
+    galerie: [
+      { datei: "", alt: { de: "", ro: "", en: "" } }
+    ]
+  },
 
   // Optional: Save-the-Date-Video direkt unter der Startansicht.
   // anzeigen: false = Video komplett ausblenden. Datei in public/media/ ablegen.

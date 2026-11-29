@@ -14,7 +14,7 @@ Stand: Grilling-Runde 1 abgeschlossen (siehe `docs/grilling.md`).
 | Bereich | Dateien | Besitzer |
 |---|---|---|
 | Backend | `functions/**`, `apps-script/**`, `dev/**`, `package.json`, `package-lock.json`, `wrangler.toml`, `.dev.vars.example`, `tests/backend/**` | Backend-Agent |
-| Frontend | `public/**` | Frontend-Agent |
+| Frontend | `public/**`, `tools/bilder.py` | Frontend-Agent |
 | Doku | `README.md`, `GLOSSARY.md`, `docs/**`, `.gitignore`, `CLAUDE.md` | Orchestrator |
 
 ## Umgebungsvariablen (Cloudflare Pages → Settings → Variables, lokal `.dev.vars`)
@@ -139,11 +139,31 @@ window.INHALT = {
   faq: [{ frage: "…", antwort: "…" }],
   kontakte: [{ rolle: "Trauzeugin", name: "…", telefon: "…", email: "…" }],
   rsvp: { hinweis: "…", maxPersonen: 8 },                       // Fristen: siehe einstellungen.js
-  fotos: { text: "…", link: "https://photos.app.goo.gl/…", abDatum: "2027-06-19" } // Link aktiv ab Hochzeitstag
+  fotos: { text: "…", link: "https://photos.app.goo.gl/…", abDatum: "2027-06-19" }, // Link aktiv ab Hochzeitstag
+  bilder: {                                                     // eigene Fotos (z. B. Standesamt), alles optional
+    titel: { de: "Unser Standesamt", ro: "…", en: "…" },        // Überschrift der Galerie (Fallback: „Galerie“)
+    text: "…",                                                  // Einleitung unter der Überschrift
+    nachweis: "Fotos: …",                                       // Fotografen-Hinweis unter der Galerie
+    hauptbild: { datei: "standesamt-01", alt: "…" },            // im Startbereich
+    zwischen: [{ datei: "…", alt: "…", nachAbschnitt: "ablauf" }], // Bildbänder
+    galerie: [{ datei: "…", alt: "…", ausschnitt: "oben" }]
+  }
 };
 ```
 
 Jeder sichtbare Text darf ein String (alle Sprachen) oder `{ de: "…", ro: "…", en: "…" }` sein. UI-Texte stehen in `public/texte.js` (`window.TEXTE = { de, ro, en }`).
+
+### Fotos (`bilder`)
+
+- `datei` = Dateistamm in `public/bilder/` ohne Endung und Größe; die Seite lädt `/bilder/<datei>-800.webp` und `/bilder/<datei>-1600.webp` (`<picture>`, `srcset` 800w/1600w). Erlaubt: Buchstaben, Ziffern, `-`, `_`; versehentliche Endungen (`.webp`, `-800.webp`) werden ignoriert. Erzeugt werden die Dateien mit `tools/bilder.py` (dreht nach EXIF, entfernt alle Metadaten inkl. GPS, rechnet nach sRGB um). Originale liegen in `bilder-original/` (gitignored, nie committen).
+- Leeres `datei` → Eintrag wird übersprungen; fehlende Datei (Fehler beim Laden) → Element wird wieder entfernt. Ohne Fotos sieht die Seite exakt aus wie ohne `bilder`.
+- `alt` = Bildbeschreibung in der aktiven Sprache; leer → „Foto von Name & Name“ bzw. „Foto 3 von 12“.
+- `ausschnitt` (optional, jedes Foto) = sichtbarer Bereich beim Zuschneiden: `"oben"`, `"mitte"`, `"unten"` oder `"x% y%"` (CSS `object-position`).
+- `hauptbild`: im Goldrahmen des Startbereichs, Hochformat mit Bogen oben; mobil über den Namen, ab 900 px links daneben (Monogramm-Wappen entfällt). Lädt sofort (`loading="eager"`, `fetchpriority="high"`), alle anderen Fotos `loading="lazy"`, `decoding="async"`.
+- `zwischen[].nachAbschnitt` = ID eines Abschnitts (`start`, `begruessung`, `galerie`, `ablauf`, `orte`, `hotels`, `infos`, `faq`, `fotos`, `kontakt`, …). Das Band (3:2, ab 720 px 2:1, max. Inhaltsbreite, Doppelrahmen wie der Startbereich) steht am Ende dieses Abschnitts (gleicher Hintergrund) und erscheint nur, wenn der Abschnitt sichtbar ist; bei `start` direkt unter dem Startbereich. Unbekannte IDs → `console.warn`, kein Band.
+- `galerie`: Abschnitt `#galerie` direkt nach der Begrüßung, Navigationseintrag `nav.galerie` nur bei mindestens einem Foto. Raster 4:5, mobil 2 / ab 720 px 3 Spalten, letzte Reihe mittig. Klick öffnet die Lightbox (`<dialog id="lightbox">`): Pfeiltasten, Pos1/Ende, Wischen, Escape bzw. Klick neben das Foto schließt, Fokus kehrt zur Kachel zurück, Zähler „3 von 12“ + Ansage für Screenreader; Texte in `texte.js` → `galerie.*`.
+- Mit Galerie bekommt die Desktop-Navigation einen Eintrag mehr: Abstände etwas enger, bis 1279 px entfällt „Start“ (Monogramm führt nach oben). Auf Rumänisch entfällt „Start“ zwischen 1100 und 1199 px auch ohne Galerie (sonst seitliches Scrollen).
+- `/bilder/*` liegt hinter dem Passwortschutz (Middleware), ist also nur für angemeldete Gäste abrufbar.
 
 
 ## Gestaltung (gemeinsame Tokens, auch für die Login-Seite)
@@ -176,3 +196,4 @@ Designrichtung „A hell“: cremeweißer Grund, Gold für Linien/Rahmen, Salbei
 - Überschriften: „Cormorant Garamond“ (selbst gehostet, keine Google-Server wegen DSGVO): `/fonts/cormorant-garamond-latin-500-normal.woff2`, `/fonts/cormorant-garamond-latin-600-normal.woff2`, `/fonts/cormorant-garamond-latin-500-italic.woff2`.
 - Fließtext: System-Sans (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`).
 - Keine eingebetteten Karten oder externen Skripte (DSGVO); nur Links zu Karten.
+- Fotos: weißer Abstand + feine Goldlinie (`--gold`), Ladefläche `--bild-platz`; Lightbox hell (`--lightbox-bg`), keine externe Bibliothek.

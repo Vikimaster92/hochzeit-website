@@ -363,20 +363,6 @@ function renderHero() {
   teile.forEach((x) => ortNode.appendChild(el("span", { class: "hero-ort-teil", text: x })));
   zeigen(ortNode, teile.length > 0);
 
-  const bild = sichereUrl(INHALT.heroBild);
-  const fig = $("hero-bild");
-  if (bild) {
-    const paar = INHALT.paar || {};
-    let img = fig.querySelector("img");
-    if (!img) {
-      img = el("img", { src: bild, decoding: "async" });
-      fig.appendChild(img);
-    }
-    img.alt = t("hero.fotoAlt", { paar: (L(paar.name1) || "") + " & " + (L(paar.name2) || "") });
-    fig.hidden = false;
-    document.querySelector(".hero").classList.add("hat-bild");
-  }
-
   // Aktionen im Hero: Rückmelden (solange möglich) und am Hochzeitstag das Fotoalbum
   const fr = fristen();
   zeigen($("hero-cta"), fr.neuErlaubt || !fr.aenderungVorbei);
@@ -678,11 +664,14 @@ function renderKontakte() {
   return k.length > 0;
 }
 
-const ABSCHNITTE = ["ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt"];
+// Reihenfolge wie in index.html (für den Wechsel hell/getönt)
+const ABSCHNITTE = ["galerie", "ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt"];
+let sichtbar = {};
 
 function renderAbschnitte() {
   renderBegruessung();
-  const sichtbar = {
+  sichtbar = {
+    galerie: renderGalerie(),
     ablauf: renderAblauf(),
     orte: renderOrte(),
     hotels: renderHotels(),
@@ -691,6 +680,12 @@ function renderAbschnitte() {
     fotos: renderFotos(),
     kontakt: renderKontakte()
   };
+  abschnitteZeigen();
+  zeigen($("hero-ablauf"), sichtbar.ablauf);
+}
+
+function abschnitteZeigen() {
+  document.body.classList.toggle("hat-galerie", !!sichtbar.galerie);
   let hell = false;
   ABSCHNITTE.forEach((id) => {
     zeigen($(id), sichtbar[id]);
@@ -699,7 +694,242 @@ function renderAbschnitte() {
     // abwechselnd hell/getönt, unabhängig davon, welche Abschnitte ausgeblendet sind
     if (sichtbar[id]) { $(id).classList.toggle("abschnitt-hell", hell); hell = !hell; }
   });
-  zeigen($("hero-ablauf"), sichtbar.ablauf);
+}
+
+/* =========================================================
+   Fotos (inhalt.js → bilder): Hauptbild, Bildbänder, Galerie, Lightbox
+   Dateien: public/bilder/<datei>-800.webp und -1600.webp (erzeugt von tools/bilder.py).
+   Leere Einträge werden übersprungen; fehlt eine Datei, verschwindet das Element wieder.
+   ========================================================= */
+
+const BILDER = INHALT.bilder && typeof INHALT.bilder === "object" ? INHALT.bilder : {};
+const BILD_BREITEN = [800, 1600];
+const bildTexte = []; // alle Fotos mit alt-Text, damit der Sprachwechsel sie aktualisiert
+let galerie = [];
+const lb = { index: 0, ausloeser: null, auftrag: 0 };
+
+/** Dateistamm aus inhalt.js ("standesamt-01"); verzeiht auch "standesamt-01.webp" oder "/bilder/standesamt-01-800.webp". */
+function bildStamm(datei) {
+  let s = text(datei).replace(/^.*\//, "");
+  if (/\.(webp|jpe?g|png|heic|heif)$/i.test(s)) s = s.replace(/\.[a-z]+$/i, "").replace(/-(800|1600)$/, "");
+  return /^[a-z0-9][a-z0-9_-]*$/i.test(s) ? s : "";
+}
+const bildUrl = (stamm, breite) => "/bilder/" + stamm + "-" + breite + ".webp";
+const bildSrcset = (stamm) => BILD_BREITEN.map((b) => bildUrl(stamm, b) + " " + b + "w").join(", ");
+
+/** Optionaler Bildausschnitt: "oben" | "mitte" | "unten" oder "x% y%" (CSS object-position). */
+const AUSSCHNITTE = { oben: "50% 15%", mitte: "50% 50%", unten: "50% 85%" };
+function bildAusschnitt(wert) {
+  const s = text(wert).toLowerCase();
+  if (AUSSCHNITTE[s]) return AUSSCHNITTE[s];
+  return /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/.test(s) ? s : "";
+}
+
+/** Gültige Einträge einer Liste aus inhalt.js als { stamm, alt, ausschnitt }. */
+function bildEintraege(liste) {
+  return (Array.isArray(liste) ? liste : [liste])
+    .filter((e) => e && typeof e === "object" && bildStamm(e.datei))
+    .map((e) => ({ stamm: bildStamm(e.datei), alt: e.alt, ausschnitt: bildAusschnitt(e.ausschnitt) }));
+}
+
+const paarAlt = () => {
+  const paar = INHALT.paar || {};
+  return t("hero.fotoAlt", { paar: (L(paar.name1) || "") + " & " + (L(paar.name2) || "") });
+};
+
+/** <picture> mit WebP in zwei Größen; das Seitenverhältnis gibt das CSS vor (kein Springen beim Laden). */
+function bildPicture(eintrag, optionen) {
+  const img = el("img", {
+    src: bildUrl(eintrag.stamm, BILD_BREITEN[0]),
+    alt: "",
+    loading: optionen.sofort ? "eager" : "lazy",
+    fetchpriority: optionen.sofort ? "high" : null,
+    decoding: "async"
+  });
+  if (eintrag.ausschnitt) img.style.objectPosition = eintrag.ausschnitt;
+  img.addEventListener("error", optionen.fehlt, { once: true });
+  bildTexte.push({ img, eintrag, ersatz: optionen.ersatz });
+  return el("picture", {}, [
+    el("source", { type: "image/webp", srcset: bildSrcset(eintrag.stamm), sizes: optionen.sizes }),
+    img
+  ]);
+}
+
+function initHauptbild() {
+  const e = bildEintraege(BILDER.hauptbild)[0];
+  const fig = $("hero-bild");
+  if (!e || !fig) return;
+  const hero = document.querySelector(".hero");
+  fig.appendChild(bildPicture(e, {
+    sofort: true, // im ersten Bildschirm: nicht verzögert laden
+    sizes: "(min-width: 900px) 340px, 62vw",
+    ersatz: paarAlt,
+    fehlt: () => { fig.hidden = true; fig.textContent = ""; hero.classList.remove("hat-bild"); }
+  }));
+  fig.hidden = false;
+  hero.classList.add("hat-bild");
+}
+
+function initBildbaender() {
+  const main = $("inhalt");
+  (Array.isArray(BILDER.zwischen) ? BILDER.zwischen : []).forEach((roh) => {
+    const e = bildEintraege(roh)[0];
+    if (!e) return;
+    const ziel = document.getElementById(text(roh.nachAbschnitt));
+    if (!ziel || ziel.tagName !== "SECTION" || ziel.parentNode !== main) {
+      console.warn("inhalt.js → bilder.zwischen: unbekannter Abschnitt „" + text(roh.nachAbschnitt) + "“");
+      return;
+    }
+    const band = el("div", { class: "bildband" }, [
+      el("div", { class: "container" }, [
+        el("figure", { class: "bildband-rahmen" }, [bildPicture(e, {
+          sizes: "(min-width: 1040px) 1000px, 100vw",
+          ersatz: paarAlt,
+          fehlt: () => band.remove()
+        })])
+      ])
+    ]);
+    // Startbereich: Band darunter; sonst am Ende des Abschnitts (gleicher Hintergrund)
+    if (ziel.classList.contains("hero")) { band.classList.add("bildband-frei"); ziel.after(band); }
+    else ziel.appendChild(band);
+  });
+}
+
+const galerieSichtbar = () => galerie.filter((g) => !g.fehlt);
+function galerieErsatz(g) {
+  const liste = galerieSichtbar();
+  return t("galerie.bild", { n: liste.indexOf(g) + 1, gesamt: liste.length });
+}
+
+function initGalerie() {
+  const ul = $("galerie-liste");
+  if (!ul) return;
+  galerie = bildEintraege(BILDER.galerie).map((e) => {
+    const g = Object.assign({ fehlt: false }, e);
+    g.knopf = el("button", { type: "button", class: "galerie-kachel" }, [bildPicture(e, {
+      sizes: "(min-width: 1040px) 320px, (min-width: 720px) 31vw, 46vw",
+      ersatz: () => galerieErsatz(g),
+      fehlt: () => {
+        g.fehlt = true;
+        g.eintrag.hidden = true;
+        sichtbar.galerie = galerieSichtbar().length > 0;
+        abschnitteZeigen();
+        renderBilderTexte();
+      }
+    })]);
+    g.knopf.addEventListener("click", () => lightboxOeffnen(g));
+    g.eintrag = el("li", { class: "galerie-eintrag" }, [g.knopf]);
+    ul.appendChild(g.eintrag);
+    return g;
+  });
+}
+
+function renderGalerie() {
+  const titel = L(BILDER.titel) || t("abschnitt.galerie");
+  $("galerie-titel").textContent = titel;
+  abschnittHinweis("galerie-text", BILDER.text);
+  abschnittHinweis("galerie-nachweis", BILDER.nachweis);
+  return galerieSichtbar().length > 0;
+}
+
+/** alt-Texte in der aktiven Sprache (fehlt einer: allgemeiner Text). */
+function renderBilderTexte() {
+  bildTexte.forEach((b) => { b.img.alt = L(b.eintrag.alt) || b.ersatz(); });
+  galerie.forEach((g) => {
+    g.knopf.setAttribute("aria-label", t("galerie.oeffnen", { alt: L(g.alt) || galerieErsatz(g) }));
+  });
+}
+
+/* ---------- Lightbox ---------- */
+
+function lightboxOeffnen(g) {
+  const dlg = $("lightbox");
+  if (!dlg || typeof dlg.showModal !== "function") { window.location.href = bildUrl(g.stamm, 1600); return; }
+  lb.ausloeser = g.knopf;
+  lb.index = galerieSichtbar().indexOf(g);
+  lightboxZeigen();
+  document.documentElement.classList.add("lightbox-offen");
+  dlg.showModal();
+}
+
+function lightboxBild(g, alt) {
+  const img = el("img", { alt, decoding: "async", sizes: "100vw", srcset: bildSrcset(g.stamm), src: bildUrl(g.stamm, 1600) });
+  img.addEventListener("error", () => { img.removeAttribute("srcset"); img.src = bildUrl(g.stamm, 800); }, { once: true });
+  img.addEventListener("load", () => { img.style.setProperty("--seitenverhaeltnis", String(img.naturalWidth / img.naturalHeight)); });
+  return img;
+}
+
+function lightboxZeigen() {
+  const liste = galerieSichtbar();
+  const dlg = $("lightbox");
+  if (!liste.length) { if (dlg.open) dlg.close(); return; }
+  lb.index = (lb.index + liste.length) % liste.length;
+  const g = liste[lb.index];
+  const vars = { n: lb.index + 1, gesamt: liste.length };
+  const beschreibung = L(g.alt);
+  dlg.classList.toggle("lightbox-einzeln", liste.length < 2);
+  $("lightbox-zaehler").textContent = t("galerie.zaehler", vars);
+  $("lightbox-text").textContent = beschreibung;
+  $("lightbox-ansage").textContent = t("galerie.bild", vars) + (beschreibung ? ": " + beschreibung : "");
+
+  // Neues Foto erst zeigen, wenn es geladen ist (kein leerer Rahmen beim Blättern)
+  const auftrag = ++lb.auftrag;
+  const img = lightboxBild(g, beschreibung || galerieErsatz(g));
+  const einsetzen = () => {
+    if (auftrag !== lb.auftrag) return;
+    $("lightbox-buehne").replaceChildren(img);
+  };
+  if (img.decode) img.decode().then(einsetzen, einsetzen); else einsetzen();
+  // Nachbarn vorladen
+  if (liste.length > 1) [1, -1].forEach((d) => lightboxBild(liste[(lb.index + d + liste.length) % liste.length], ""));
+}
+
+function lightboxBlaettern(richtung) {
+  lb.index += richtung;
+  lightboxZeigen();
+}
+
+function initLightbox() {
+  const dlg = $("lightbox");
+  if (!dlg || !galerie.length) return;
+  const buehne = $("lightbox-buehne");
+  $("lightbox-schliessen").addEventListener("click", () => dlg.close());
+  $("lightbox-zurueck").addEventListener("click", () => lightboxBlaettern(-1));
+  $("lightbox-weiter").addEventListener("click", () => lightboxBlaettern(1));
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); lightboxBlaettern(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); lightboxBlaettern(1); }
+    else if (e.key === "Home") { e.preventDefault(); lb.index = 0; lightboxZeigen(); }
+    else if (e.key === "End") { e.preventDefault(); lb.index = -1; lightboxZeigen(); }
+  });
+  // Klick neben das Foto schließt
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target === buehne) dlg.close(); });
+  // Wischen (nicht, während hineingezoomt ist)
+  let start = null;
+  buehne.addEventListener("touchstart", (e) => {
+    start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  buehne.addEventListener("touchend", (e) => {
+    if (!start || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    start = null;
+    if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) lightboxBlaettern(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  dlg.addEventListener("close", () => {
+    lb.auftrag++;
+    buehne.textContent = "";
+    document.documentElement.classList.remove("lightbox-offen");
+    if (lb.ausloeser && document.contains(lb.ausloeser)) lb.ausloeser.focus();
+  });
+}
+
+function initBilder() {
+  initHauptbild();
+  initBildbaender();
+  initGalerie();
+  initLightbox();
 }
 
 /* =========================================================
@@ -1598,6 +1828,7 @@ function allesRendern() {
   renderHero();
   renderVideoTexte();
   renderAbschnitte();
+  renderBilderTexte();
   if (form) rsvpTexteRendern();
 }
 
@@ -1605,6 +1836,7 @@ function start() {
   const erkannt = spracheErmitteln();
   spracheSetzen(erkannt.sprache, { merken: !!erkannt.ausUrl });
   initRsvp();
+  initBilder();
   allesRendern();
   initVideo();
   startCountdown();

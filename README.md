@@ -9,7 +9,9 @@ Passwortgeschützte Website für unsere Hochzeit: Tagesablauf, Orte & Anfahrt, H
 
 ```
 public/            Website (HTML/CSS/JS, keine Build-Pipeline)
-  inhalt.js        ← alle Texte, Zeiten, Orte, Hotels, FAQ
+  inhalt.js        ← alle Texte, Zeiten, Orte, Hotels, FAQ, Fotos
+  bilder/          Fotos als WebP (erzeugt von tools/bilder.py)
+tools/bilder.py    Fotos verkleinern + Metadaten entfernen (siehe „Fotos einbauen“)
 functions/         Cloudflare Pages Functions: Passwortschutz + Rückmelde-API
 apps-script/       Google Apps Script, schreibt in die Google-Tabelle
 dev/               lokaler Ersatz für das Apps Script (nur Entwicklung)
@@ -99,6 +101,27 @@ Entscheidung siehe [ADR 0004](docs/adr/0004-dns-bei-hetzner-mit-www.md): Domain 
 - Seite in einem privaten Fenster öffnen → Passwortabfrage erscheint.
 - Eine Test-Rückmeldung absenden → Zeile erscheint in der Tabelle → Bearbeitungslink öffnen, ändern, speichern → Zeilen werden ersetzt.
 - Test-Zeilen in der Tabelle löschen.
+
+## Fotos einbauen
+
+Fotos (z. B. vom Standesamt) erscheinen als Hauptbild im Startbereich, als breite Bildbänder zwischen den Abschnitten und in einer Galerie mit Vergrößerung.
+
+1. Einmalig Pillow installieren (für iPhone-Fotos im HEIC-Format zusätzlich `pillow-heif`):
+
+   ```bash
+   pip install pillow
+   ```
+
+2. Originalfotos (JPG, PNG, WebP; HEIC mit `pillow-heif`) in den Ordner `bilder-original/` legen. Dieser Ordner wird **nie** committet (`.gitignore`).
+3. Fotos umwandeln – dreht sie richtig herum, entfernt alle Metadaten (EXIF, GPS-Standort, Kamera) und legt je Foto zwei WebP-Größen in `public/bilder/` ab:
+
+   ```bash
+   python3 tools/bilder.py
+   ```
+
+   Mit `--name standesamt` heißen die Dateien `standesamt-01`, `standesamt-02`, … statt wie die Originale.
+4. Die am Ende ausgegebene `galerie: [...]`-Liste in `public/inhalt.js` unter `bilder` einfügen, `alt`-Texte (kurze Bildbeschreibungen in DE/RO/EN) ausfüllen und bei Bedarf `hauptbild` und `zwischen` mit einem der Dateinamen belegen.
+5. Lokal prüfen (`npm run dev`), dann `public/bilder/` und `public/inhalt.js` committen.
 
 ## Passwort ändern
 

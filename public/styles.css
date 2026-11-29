@@ -112,6 +112,8 @@
   --btn-innenlinie: inset 0 0 0 3px var(--btn-bg), inset 0 0 0 4px var(--btn-inner-line);
   --btn-innenlinie-hover: inset 0 0 0 3px var(--btn-bg-hover), inset 0 0 0 4px var(--btn-inner-line);
   --header-bg: color-mix(in srgb, var(--cream) 94%, transparent);
+  --lightbox-bg: color-mix(in srgb, var(--cream) 97%, transparent);   /* hell, auch bei vergrößerten Fotos */
+  --bild-platz: var(--linen);  /* Fläche, solange ein Foto lädt */
 
   /* Semantische Namen (werden in den Regeln verwendet) */
   --bg: var(--cream);
@@ -617,17 +619,27 @@ main:focus { outline: none; }
 }
 .hero-cta, .hero-ablauf, .hero-fotos { min-width: 220px; }
 
-/* Hero-Foto (optional, inhalt.js → heroBild) */
+/* Hauptbild im Startbereich (optional, inhalt.js → bilder.hauptbild):
+   hochformatig mit Bogen oben, weißer Abstand und feine Goldlinie; mobil über den Namen. */
 .hero-bild {
-  margin: 0 auto 24px;
-  width: min(220px, 56vw);
+  margin: 0 auto 26px;
+  width: min(236px, 62vw);
   aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 4px 4px;
-  overflow: hidden;
-  border: 6px solid var(--surface);
-  box-shadow: var(--shadow), 0 0 0 1px var(--gold);
+  padding: 7px;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px var(--radius-s) var(--radius-s);
+  box-shadow: var(--shadow);
 }
-.hero-bild img { width: 100%; height: 100%; object-fit: cover; }
+.hero-bild picture { display: block; width: 100%; height: 100%; }
+.hero-bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 999px 999px 1px 1px;
+  background: var(--bild-platz);
+}
 .hero.hat-bild .hero-titel { font-size: clamp(2.6rem, 11vw, 5.5rem); }
 
 @media (min-width: 600px) {
@@ -1643,4 +1655,233 @@ textarea[aria-invalid="true"] { border-color: var(--error); }
 @media (min-width: 600px) {
   .hero-ort-teil { display: inline; }
   .hero-ort-teil + .hero-ort-teil::before { content: " · "; }
+}
+
+/* ==========================================================
+   Fotos (inhalt.js → bilder): Hauptbild, Bildbänder, Galerie, Lightbox
+   Ohne eingetragene Fotos greift nichts davon.
+   ========================================================== */
+
+/* Hauptbild breit: Foto links, Namen rechts – im selben Goldrahmen */
+@media (min-width: 900px) {
+  .hero.hat-bild .hero-inner { max-width: 1080px; }
+  .hero.hat-bild .hero-rahmen {
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: clamp(36px, 5vw, 64px);
+    padding: 60px clamp(48px, 6vw, 72px);
+  }
+  .hero.hat-bild .hero-bild { width: 100%; max-width: 340px; margin: 0 auto; }
+  .hero.hat-bild .hero-titel { font-size: clamp(3.4rem, 6.4vw, 5.25rem); }
+}
+
+/* Mit Galerie hat die Navigation einen Eintrag mehr: breit etwas enger setzen,
+   bis 1279 px zusätzlich „Start“ ausblenden (das Monogramm führt ebenfalls nach oben).
+   Rumänisch (längste Bezeichnungen) passt auch ohne Galerie erst ab 1200 px vollständig. */
+@media (min-width: 1100px) {
+  .hat-galerie .hauptnavigation a { padding: 0 8px; letter-spacing: 0.1em; }
+  .hat-galerie .hauptnavigation a[aria-current]:not(.nav-cta)::after,
+  .hat-galerie .hauptnavigation a:not(.nav-cta):hover::after { left: 8px; right: 8px; }
+  .hat-galerie .hauptnavigation .nav-cta { margin-left: 6px; padding: 0 14px; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .hat-galerie .hauptnavigation li:first-child { display: none; }
+}
+@media (min-width: 1100px) and (max-width: 1199px) {
+  html[lang="ro"] .hauptnavigation li:first-child { display: none; }
+}
+
+/* Bildband: breites Foto am Ende eines Abschnitts (gleicher Hintergrund wie der Abschnitt) */
+.bildband { margin-top: 56px; }
+.bildband-frei { margin-top: 0; padding: 0 0 56px; }
+.bildband-rahmen {
+  margin: 0;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--line);
+  outline-offset: 5px;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow);
+}
+.bildband-rahmen picture { display: block; }
+.bildband-rahmen img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 40%;
+  background: var(--bild-platz);
+}
+@media (min-width: 720px) {
+  .bildband { margin-top: 80px; }
+  .bildband-frei { margin-top: 0; padding-bottom: 80px; }
+  .bildband-rahmen { padding: 10px; outline-offset: 7px; }
+  .bildband-rahmen img { aspect-ratio: 2 / 1; }
+}
+
+/* Galerie: gleichmäßiges Raster (mobil 2, breit 3 Spalten), letzte Reihe mittig */
+.galerie-text { margin-top: -28px; }
+.galerie-raster {
+  --galerie-abstand: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--galerie-abstand);
+}
+.galerie-eintrag { flex: 0 0 calc((100% - var(--galerie-abstand)) / 2); min-width: 0; }
+@media (min-width: 720px) {
+  .galerie-raster { --galerie-abstand: 20px; }
+  .galerie-eintrag { flex-basis: calc((100% - 2 * var(--galerie-abstand)) / 3); }
+}
+.galerie-kachel {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.galerie-kachel picture { display: block; }
+.galerie-kachel img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 40%;
+  background: var(--bild-platz);
+}
+.galerie-kachel:hover { border-color: var(--gold); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.galerie-kachel:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; }
+@media (min-width: 720px) { .galerie-kachel { padding: 7px; } }
+.galerie-nachweis {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* Lightbox: eigenes <dialog>, hell wie die Seite */
+.lightbox-offen { overflow: hidden; }
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--lightbox-bg);
+  color: var(--text);
+  overflow: hidden;
+}
+.lightbox::backdrop { background: var(--lightbox-bg); }
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 60px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "kopf kopf kopf"
+    "buehne buehne buehne"
+    "zurueck text weiter";
+  align-items: center;
+}
+.lightbox-kopf {
+  grid-area: kopf;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px var(--gutter);
+}
+.lightbox-zaehler {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.lightbox-knopf {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  box-shadow: var(--btn-innenlinie);
+  cursor: pointer;
+}
+.lightbox-knopf:hover { background: var(--btn-bg-hover); box-shadow: var(--btn-innenlinie-hover); }
+.lightbox-knopf:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; }
+.lightbox-zurueck { grid-area: zurueck; justify-self: center; }
+.lightbox-weiter { grid-area: weiter; justify-self: center; }
+.lightbox-buehne {
+  grid-area: buehne;
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  touch-action: pan-y pinch-zoom;
+  container-type: size;
+}
+/* größtmöglich, ohne Beschnitt: Seitenverhältnis setzt app.js nach dem Laden (--seitenverhaeltnis) */
+.lightbox-buehne img {
+  display: block;
+  width: min(100cqw, 100cqh * var(--seitenverhaeltnis, 1.5));
+  height: auto;
+  aspect-ratio: var(--seitenverhaeltnis, 1.5);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow);
+  animation: lightbox-ein 0.25s ease;
+}
+@keyframes lightbox-ein { from { opacity: 0; } to { opacity: 1; } }
+.lightbox-text {
+  grid-area: text;
+  margin: 0;
+  padding: 14px 8px 18px;
+  min-height: 4.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+.lightbox-einzeln .lightbox-zurueck,
+.lightbox-einzeln .lightbox-weiter { visibility: hidden; }
+@media (min-width: 720px) {
+  .lightbox[open] {
+    grid-template-columns: 112px minmax(0, 1fr) 112px;
+    grid-template-areas:
+      "kopf kopf kopf"
+      "zurueck buehne weiter"
+      ". text .";
+  }
+  .lightbox-kopf { padding: 16px 24px 12px 32px; }
+  .lightbox-buehne { padding: 0; }
+  .lightbox-buehne img { padding: 10px; }
+  .lightbox-knopf { width: 52px; height: 52px; }
+  .lightbox-text { font-size: 1.35rem; padding: 16px 0 24px; }
 }

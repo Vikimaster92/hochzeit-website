@@ -28,7 +28,7 @@ window.TEXTE = {
     },
     nav: {
       label: "Hauptnavigation",
-      start: "Start", ablauf: "Ablauf", orte: "Orte & Anfahrt", hotels: "Hotels", infos: "Infos",
+      start: "Start", galerie: "Galerie", ablauf: "Ablauf", orte: "Orte & Anfahrt", hotels: "Hotels", infos: "Infos",
       faq: "FAQ", fotos: "Fotos", kontakt: "Kontakt", rueckmeldung: "Rückmeldung"
     },
     hero: {
@@ -53,6 +53,7 @@ window.TEXTE = {
     },
     abschnitt: {
       begruessung: "Begrüßung",
+      galerieVor: "In Bildern", galerie: "Galerie",
       ablaufVor: "Der Tag", ablauf: "Ablauf",
       orteVor: "Wo wir feiern", orte: "Orte & Anfahrt", anfahrt: "Anfahrt",
       hotelsVor: "Übernachten", hotels: "Hotels",
@@ -72,6 +73,15 @@ window.TEXTE = {
     fotos: {
       vorher: "Am Hochzeitstag findet ihr hier den Link zu unserem gemeinsamen Fotoalbum – ladet eure Bilder gern schon während der Feier hoch.",
       button: "Fotos hochladen & ansehen"
+    },
+    galerie: {
+      bild: "Foto {n} von {gesamt}",
+      oeffnen: "Foto vergrößern: {alt}",
+      zaehler: "{n} von {gesamt}",
+      dialog: "Fotogalerie",
+      schliessen: "Schließen",
+      zurueck: "Vorheriges Foto",
+      weiter: "Nächstes Foto"
     },
     frist: {
       beides: "Bitte meldet euch bis zum {datum} zurück – bis dahin könnt ihr eure Angaben auch noch ändern.",
@@ -288,7 +298,7 @@ window.TEXTE = {
     },
     nav: {
       label: "Navigare principală",
-      start: "Acasă", ablauf: "Program", orte: "Locații și acces", hotels: "Cazare", infos: "Informații",
+      start: "Acasă", galerie: "Galerie", ablauf: "Program", orte: "Locații și acces", hotels: "Cazare", infos: "Informații",
       faq: "Întrebări", fotos: "Fotografii", kontakt: "Contact", rueckmeldung: "Confirmare"
     },
     hero: {
@@ -313,6 +323,7 @@ window.TEXTE = {
     },
     abschnitt: {
       begruessung: "Bun venit",
+      galerieVor: "În imagini", galerie: "Galerie foto",
       ablaufVor: "Ziua cea mare", ablauf: "Program",
       orteVor: "Unde sărbătorim", orte: "Locații și acces", anfahrt: "Cum ajungeți",
       hotelsVor: "Unde vă puteți caza", hotels: "Cazare",
@@ -332,6 +343,15 @@ window.TEXTE = {
     fotos: {
       vorher: "În ziua nunții găsiți aici linkul către albumul nostru comun de fotografii – vă puteți încărca pozele chiar în timpul petrecerii.",
       button: "Încărcați și vedeți fotografiile"
+    },
+    galerie: {
+      bild: "Fotografia {n} din {gesamt}",
+      oeffnen: "Măriți fotografia: {alt}",
+      zaehler: "{n} din {gesamt}",
+      dialog: "Galerie foto",
+      schliessen: "Închideți",
+      zurueck: "Fotografia anterioară",
+      weiter: "Fotografia următoare"
     },
     frist: {
       beides: "Vă rugăm să ne răspundeți până la {datum} – până atunci vă puteți modifica oricând răspunsul.",
@@ -548,7 +568,7 @@ window.TEXTE = {
     },
     nav: {
       label: "Main navigation",
-      start: "Home", ablauf: "Schedule", orte: "Venues & Travel", hotels: "Hotels", infos: "Info",
+      start: "Home", galerie: "Gallery", ablauf: "Schedule", orte: "Venues & Travel", hotels: "Hotels", infos: "Info",
       faq: "FAQ", fotos: "Photos", kontakt: "Contact", rueckmeldung: "RSVP"
     },
     hero: {
@@ -573,6 +593,7 @@ window.TEXTE = {
     },
     abschnitt: {
       begruessung: "Welcome",
+      galerieVor: "In pictures", galerie: "Gallery",
       ablaufVor: "The day", ablauf: "Schedule",
       orteVor: "Where we celebrate", orte: "Venues & Travel", anfahrt: "Getting there",
       hotelsVor: "Where to stay", hotels: "Hotels",
@@ -592,6 +613,15 @@ window.TEXTE = {
     fotos: {
       vorher: "On the wedding day, you'll find the link to our shared photo album here – feel free to upload your pictures during the celebration.",
       button: "Upload & view photos"
+    },
+    galerie: {
+      bild: "Photo {n} of {gesamt}",
+      oeffnen: "Enlarge photo: {alt}",
+      zaehler: "{n} of {gesamt}",
+      dialog: "Photo gallery",
+      schliessen: "Close",
+      zurueck: "Previous photo",
+      weiter: "Next photo"
     },
     frist: {
       beides: "Please RSVP by {datum} – until then, you can still change your answers at any time.",
