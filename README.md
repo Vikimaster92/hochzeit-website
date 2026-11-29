@@ -75,7 +75,7 @@ Das Script hängt an eurer bestehenden Tabelle **„Hochzeitsplanung“** (Konto
 
 1. Kostenloses Konto bei Cloudflare anlegen → **Workers & Pages → Erstellen → Pages → Mit Git verbinden** → dieses GitHub-Repo wählen.
 2. Build-Einstellungen: Framework „Keins“, Build-Befehl leer, Ausgabeverzeichnis `public`.
-3. **Einstellungen → Variablen und Geheimnisse** (für „Production“), jeweils als *Secret*:
+3. **Settings → Variables and Secrets** (für „Production“), **jeweils als Typ „Secret“** – wegen der `wrangler.toml` im Repo übernimmt Cloudflare normale Text-Variablen aus dem Dashboard nicht. Nach dem Speichern greifen die Werte erst mit dem **nächsten Deploy**:
 
    | Name | Wert |
    |---|---|
@@ -85,7 +85,7 @@ Das Script hängt an eurer bestehenden Tabelle **„Hochzeitsplanung“** (Konto
    | `APPS_SCRIPT_TOKEN` | derselbe Wert wie `TOKEN` aus Schritt 1.3 |
    | `SITE_TITLE` | optional, z. B. `Vorname & Vorname` |
 
-4. Neu bereitstellen. Die Seite läuft unter `https://<projekt>.pages.dev`.
+4. Neu bereitstellen. Die Seite läuft unter `https://hochzeit-website-2uf.pages.dev` (der Name `hochzeit-website.pages.dev` war schon vergeben). Neue Commits auf `main` werden automatisch veröffentlicht.
 
 ### 3. Domain bei Hetzner (`www.hochzeit-zimmermann.de`)
 
