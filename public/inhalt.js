@@ -37,7 +37,7 @@ window.INHALT = {
   datum: "2027-06-12T14:00:00+02:00",
 
   // Kurzer Ortsname für die Startseite.
-  ortKurz: "Moarhof unter Almen · Samerberg",
+  ortKurz: "Moarhof Samerberg",
 
   // Optional: Foto auf der Startseite. Bild in den Ordner public/ legen
   // (z. B. public/bilder/wir.jpg) und hier "/bilder/wir.jpg" eintragen.
@@ -78,7 +78,7 @@ window.INHALT = {
     {
       zeit: "13:30",
       titel: { de: "Ankunft der Gäste", ro: "Sosirea invitaților", en: "Guests arrive" },
-      ort: "Moarhof unter Almen",
+      ort: "Moarhof Samerberg",
       beschreibung: ""
     },
     {
@@ -133,14 +133,14 @@ window.INHALT = {
   // (es wird KEINE Karte eingebettet, nur verlinkt).
   orte: [
     {
-      name: "Moarhof unter Almen",
+      name: "Moarhof Samerberg",
       adresse: "Roßholzen 2\n83122 Samerberg",
       hinweis: {
         de: "Freie Trauung und Feier finden beide hier statt – im Chiemgau, Oberbayern.",
         ro: "Atât ceremonia, cât și petrecerea au loc aici – în regiunea Chiemgau, Bavaria Superioară.",
         en: "Both the ceremony and the celebration take place here – in the Chiemgau region of Upper Bavaria."
       },
-      karteUrl: "https://www.google.com/maps/search/?api=1&query=Moarhof+unter+Almen+Ro%C3%9Fholzen+2+83122+Samerberg"
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=Moarhof+Samerberg+Ro%C3%9Fholzen+2+83122+Samerberg"
     }
   ],
 

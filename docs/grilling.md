@@ -57,7 +57,7 @@ Google: Tabelle und Apps Script gehören dem gemeinsamen Konto `juvizimmermann@g
 
 | # | Frage | Entscheidung | Status |
 |---|---|---|---|
-| R5.1 | Datum, Namen | **Samstag, 12.06.2027**, Julia & Viktor (Zimmermann), Moarhof unter Almen, Samerberg | ✅ |
+| R5.1 | Datum, Namen | **Samstag, 12.06.2027**, Julia & Viktor (Zimmermann), Moarhof Samerberg | ✅ |
 | R5.2 | Schreiben in die Gästeliste? | **Nein.** Die Gästeliste bleibt unverändert; das Script baut eine parallele, gleich aufgebaute „Gästeliste (Rückmeldungen)“ | ✅ |
 | R5.3 | Ernährungswünsche | Automatisch in der parallelen Liste (Keine Wünsche / Vegetarisch / Vegan / Allergie) | ✅ |
 
