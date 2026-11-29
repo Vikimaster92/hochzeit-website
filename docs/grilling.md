@@ -70,6 +70,15 @@ Google: Tabelle und Apps Script gehören dem gemeinsamen Konto `juvizimmermann@g
 | R6.3 | Geschenke | Beitrag zur Hochzeitsreise | ✅ |
 | R6.4 | Trauzeugen-Kontakt | Keine Präferenz → nur Vornamen, „Kontaktdaten folgen“ | ✅ |
 
+## Runde 7 – Erster Eindruck
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R7.1 | Intro | Briefumschlag mit Wachssiegel „J & V“; Siegel antippen → Siegel bricht, Lasche klappt auf, Karte gleitet heraus | ✅ |
+| R7.2 | Wo? | **Der Umschlag ist die Login-Seite**: auf der Karte steht das Passwortfeld | ✅ |
+| R7.3 | Wie oft? | Bei jedem neuen Besuch (bis zum Login), mit „Überspringen“; reduzierte Bewegung respektieren | ✅ |
+| R7.4 | Designrichtung | Mockup mit drei Varianten (A Klassisch-elegant, B Botanisch, C Modern-alpin) | ⏳ Auswahl |
+
 ## Noch offen
 
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?

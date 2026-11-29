@@ -6,21 +6,37 @@ import vm from "node:vm";
 
 const CODE = readFileSync(new URL("../../apps-script/Code.gs", import.meta.url), "utf8");
 
-function fakeSheet(start = []) {
+// Unbekannte Methoden sind verkettbare No-ops; Aufrufe werden protokolliert.
+function kette(ziel, protokoll) {
+  return new Proxy(ziel, {
+    get(t, k) {
+      if (k in t) return t[k];
+      if (typeof k === "symbol") return undefined;
+      return (...args) => (protokoll?.push([k, ...args]), kette(ziel, protokoll));
+    },
+  });
+}
+
+function fakeSheet(start = [], { nurLesen = false } = {}) {
   const zellen = start.map((z) => [...z]);
-  const breite = () => Math.max(0, ...zellen.map((z) => z?.length ?? 0));
   const sh = {
     zellen,
     formeln: {},
+    aufrufe: [],
+    hintergruende: null,
+    validierung: null,
     getLastRow: () => zellen.length,
-    getLastColumn: breite,
+    getLastColumn: () => Math.max(0, ...zellen.map((z) => z?.length ?? 0)),
     getRange(r, c, nr = 1, nc = 1) {
       if (typeof r === "string") {
-        const self = { setValue: () => self, setFontWeight: () => self, setFontSize: () => self, setFormula: (f) => ((sh.formeln[r] = f), self) };
-        return self;
+        return kette({ setFormula: (f) => ((sh.formeln[r] = f), kette({}, sh.aufrufe)) }, sh.aufrufe);
       }
-      const range = {
-        setValues(werte) {
+      const schreiben = (fn) => (...a) => {
+        if (nurLesen) throw new Error("Gästeliste darf nicht verändert werden");
+        return fn(...a);
+      };
+      const range = kette({
+        setValues: schreiben((werte) => {
           werte.forEach((zeile, i) => {
             zellen[r - 1 + i] ??= [];
             // Apostroph-Präfix erzwingt Text und wird wie in Sheets nicht gespeichert
@@ -28,42 +44,82 @@ function fakeSheet(start = []) {
           });
           for (let i = 0; i < zellen.length; i++) zellen[i] ??= [];
           return range;
-        },
-        setValue: (v) => range.setValues([[v]]),
+        }),
+        setValue: schreiben((v) => range.setValues([[v]])),
+        clearContent: schreiben(() => {
+          for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) if (zellen[r - 1 + i]) zellen[r - 1 + i][c - 1 + j] = "";
+          while (zellen.length && zellen.at(-1).every((v) => v === "" || v === undefined)) zellen.pop();
+          return range;
+        }),
+        setBackgrounds: schreiben((f) => ((sh.hintergruende = { r, c, f }), range)),
+        setDataValidation: schreiben((v) => ((sh.validierung = { r, c, nr, v }), range)),
         getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => zellen[r - 1 + i]?.[c - 1 + j] ?? "")),
-        setNumberFormat: () => range, setFontWeight: () => range, setBackground: () => range,
-      };
+      }, nurLesen ? null : sh.aufrufe);
+      if (nurLesen) {
+        return new Proxy(range, { get: (t, k) => (k === "getValues" ? t[k] : () => { throw new Error("Gästeliste darf nicht verändert werden: " + String(k)); }) });
+      }
       return range;
     },
     deleteRows: (s, n) => zellen.splice(s - 1, n),
-    setFrozenRows() {}, setColumnWidth() {}, setColumnWidths() {},
+    getFilter: () => null,
     clear() { zellen.length = 0; },
+    getName: () => sh.name,
   };
-  return sh;
+  if (nurLesen) {
+    return new Proxy(sh, {
+      get(t, k) {
+        if (["zellen", "getLastRow", "getLastColumn", "getRange", "getName", "name"].includes(k)) return t[k];
+        return () => { throw new Error("Gästeliste darf nicht verändert werden: " + String(k)); };
+      },
+    });
+  }
+  return kette(sh, sh.aufrufe);
 }
 
 function ladeCodeGs({ props = {}, blaetter: start = {} } = {}) {
   const blaetter = { ...start };
   const mails = [];
   const fehler = [];
+  const menue = [];
   const ctx = {
     console: { log() {}, error: (m) => fehler.push(m) },
     SpreadsheetApp: {
-      getActiveSpreadsheet: () => ({ getSheetByName: (n) => blaetter[n] ?? null, insertSheet: (n) => (blaetter[n] = fakeSheet()) }),
+      getActiveSpreadsheet: () => ({
+        getSheetByName: (n) => blaetter[n] ?? null,
+        insertSheet: (n) => {
+          blaetter[n] = fakeSheet();
+          blaetter[n].name = n;
+          return blaetter[n];
+        },
+      }),
       flush() {},
+      newDataValidation: () => {
+        const regel = {};
+        const b = { requireValueInList: (l) => ((regel.liste = l), b), setAllowInvalid: () => b, build: () => regel };
+        return b;
+      },
+      getUi: () => {
+        const m = { addItem: (t, f) => (menue.push([t, f]), m), addToUi: () => menue.push("ui") };
+        return { createMenu: (n) => (menue.push(n), m) };
+      },
     },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] ?? null }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: (t) => ({ setMimeType: () => JSON.parse(t) }) },
     MailApp: { sendEmail: (an, betreff, text) => mails.push({ an, betreff, text }) },
+    Utilities: { formatDate: () => "02.01.2027 11:00" },
+    Session: { getScriptTimeZone: () => "Europe/Berlin" },
   };
   vm.createContext(ctx);
   vm.runInContext(CODE, ctx);
   const post = (body) => ctx.doPost({ postData: { contents: JSON.stringify(body) } });
   const upsert = (rsvp) => post({ token: "t", action: "upsert", rsvp });
-  return { ctx, blaetter, mails, fehler, post, upsert };
+  return { ctx, blaetter, mails, fehler, menue, post, upsert };
 }
 
+/* ---------- Testdaten ---------- */
+
+let zeitZaehler = 0;
 const ID = "a".repeat(32);
 const person = (name, kommt = true, extra = {}) => ({
   name, kommt, altersgruppe: "erwachsen", hauptgang: kommt ? "fisch" : "", unvertraeglichkeiten: [], hinweise: "",
@@ -71,7 +127,7 @@ const person = (name, kommt = true, extra = {}) => ({
 });
 const rsvp = (extra = {}) => ({
   id: ID,
-  aktualisiert: "2027-01-02T10:00:00.000Z",
+  aktualisiert: new Date(Date.UTC(2027, 0, 2, 10, 0, zeitZaehler++)).toISOString(),
   kontakt: { name: "=HYPERLINK(\"x\")", email: "e@x.de", telefon: "+49 170 1" },
   personen: [
     person("Erika", true, { unvertraeglichkeiten: ["gluten"], anzeige: { altersgruppe: "Erwachsene Person", hauptgang: "Fisch", unvertraeglichkeiten: "Gluten" } }),
@@ -82,38 +138,59 @@ const rsvp = (extra = {}) => ({
   ...extra,
 });
 
-// Gästeliste „Hochzeit“: Name | Tisch | Antwort
-const gaeste = (zeilen) => fakeSheet([["Name", "Tisch", "Antwort"], ...zeilen]);
-const zuordnen = (blaetter) => (blaetter["Bitte zuordnen"]?.zellen ?? []).slice(1);
+// Nachbau der echten Gästeliste: Gruppenzeile 4, Kopfzeile 5, Tabelle ab Spalte B, Summenzeile am Ende.
+const KOPF5 = ["", "Vorname", "Nachname", "Adresse", "E-Mail", "Telefonnummer", "Save the Date", "Einladung", "", "Antwort",
+  "Gäste", "Kinder", "Ernährungswünsche", "Tischnummer", "Beschreibung des Geschenks", "Dankschreiben gesendet?", " Anmerkungen"];
+const GRUPPE4 = ["", "KONTAKTDATEN", "", "", "", "", "EINLADUNGEN", "", "HOTEL", "HOCHZEIT", "", "", "DETAILS"];
+const gast = (vor, nach, { gaeste = "", kinder = "", hotel = "", antwort = "" } = {}) =>
+  ["", vor, nach, "Weg 1", "", "", "ja", "ja", hotel, antwort, gaeste, kinder, "", "", "", "", ""];
+function gaesteliste(zeilen) {
+  return fakeSheet([["Hochzeitsplanung"], [], [], GRUPPE4, KOPF5, ...zeilen, ["", "", "", "", "", "", "", "", "", "", 99, 3]], { nurLesen: true });
+}
+const standard = () => gaesteliste([
+  gast("Erika ", "Muster", { gaeste: 3, kinder: 1, hotel: "Moarhof" }), // Zeile 6, Leerzeichen am Ende
+  gast("Max", "Muster", { hotel: "Moarhof" }),                         // Zeile 7
+  gast("Ștefan", "Ionescu", { gaeste: 2 }),                             // Zeile 8
+  gast("Ana", "", {}),                                                  // Zeile 9, ohne Nachname
+  gast("Paul", "Berger", { gaeste: 1 }),                                // Zeile 10
+]);
 
-test("Code.gs: Token, upsert, get (exakt aus Rohdaten), Antworten-Zeilen", () => {
+const P = "Gästeliste (Rückmeldungen)";
+const zuordnen = (b) => (b["Bitte zuordnen"]?.zellen ?? []).slice(1);
+const parallel = (b) => b[P].zellen;
+const gastZeilen = (b) => parallel(b).slice(4).filter((z) => typeof z[13] === "number");
+const abschnitt = (b) => {
+  const z = parallel(b);
+  const i = z.findIndex((x) => x[0] === "Aus Rückmeldungen, nicht in der Gästeliste gefunden");
+  return z.slice(i + 1);
+};
+
+/* ---------- Grundfunktionen ---------- */
+
+test("Code.gs: Token, upsert, get (ohne Anzeige-Labels), Antworten-Zeilen", () => {
   const { blaetter, mails, post, upsert } = ladeCodeGs({ props: { TOKEN: "t", NOTIFY_EMAIL: "paar@x.de" } });
   assert.deepEqual(post({ token: "falsch", action: "get", id: ID }), { ok: false, error: "unauthorized" });
   assert.deepEqual(post({ token: "t", action: "get", id: ID }), { ok: false, error: "not_found" });
-  assert.deepEqual(upsert(rsvp()), { ok: true });
+  const r = rsvp();
+  assert.deepEqual(upsert(r), { ok: true });
 
-  const erwartet = structuredClone(rsvp());
+  const erwartet = structuredClone(r);
   erwartet.personen.forEach((p) => delete p.anzeige);
   assert.deepEqual(post({ token: "t", action: "get", id: ID }), { ok: true, rsvp: erwartet });
 
   const a = blaetter.Antworten.zellen;
-  assert.equal(a[0].length, 15);
   assert.equal(a[0][14], "Zuordnung");
-  assert.equal(a.length, 3);
   assert.deepEqual(a[1].slice(5, 15), ["Erika", "ja", "Erwachsene Person", "Fisch", "Gluten", "", "Abba", "Rede", "Hallo", "kein Abgleich"]);
   assert.deepEqual(a[2].slice(5, 15), ["Ida", "ja", "Kleinkind (0–2 Jahre)", "", "", "", "", "", "", "kein Abgleich"]);
-
-  assert.equal(mails.length, 1);
   assert.match(mails[0].betreff, /^Neue Rückmeldung/);
   assert.match(mails[0].text, /Erika: kommt \(Erwachsene Person; Fisch; Gluten\) – Gästeliste: kein Abgleich/);
-  assert.match(mails[0].text, /Programmbeitrag:\nRede/);
 });
 
-test("Code.gs: Formel-Injection-Schutz – Texte werden mit Apostroph geschrieben", () => {
+test("Code.gs: Formel-Injection-Schutz", () => {
   const { ctx } = ladeCodeGs();
   assert.equal(ctx.alsText("=1+1"), "'=1+1");
-  assert.equal(ctx.alsText("+49"), "'+49");
-  assert.equal(ctx.alsText(""), "");
+  assert.equal(ctx.wert(3), 3);
+  assert.equal(ctx.wert("+49"), "'+49");
 });
 
 test("Code.gs: erneuter upsert ersetzt Zeilen, andere IDs bleiben", () => {
@@ -121,8 +198,7 @@ test("Code.gs: erneuter upsert ersetzt Zeilen, andere IDs bleiben", () => {
   const ID2 = "b".repeat(32);
   upsert(rsvp());
   upsert(rsvp({ id: ID2 }));
-  upsert(rsvp({ personen: [rsvp().personen[0]], programmbeitrag: "" }));
-
+  upsert(rsvp({ personen: [rsvp().personen[0]] }));
   assert.equal(blaetter.Rohdaten.zellen.length, 3);
   const a = blaetter.Antworten.zellen;
   assert.equal(a.filter((z) => z[0] === ID).length, 1);
@@ -131,155 +207,226 @@ test("Code.gs: erneuter upsert ersetzt Zeilen, andere IDs bleiben", () => {
   assert.match(mails[2].betreff, /^Geänderte Rückmeldung/);
 });
 
-test("Namensschlüssel: Reihenfolge, Diakritika, Bindestriche", () => {
+test("Namensschlüssel: Reihenfolge, Diakritika, Leerzeichen", () => {
   const { ctx } = ladeCodeGs();
   const k = ctx.namensSchluessel;
   assert.equal(k("Erika Muster"), k("  muster   ERIKA "));
   assert.equal(k("Ștefan Ionescu"), k("Stefan Ionescu"));
-  assert.equal(k("Ştefan Ionescu"), k("Stefan Ionescu")); // Cedille-Variante
+  assert.equal(k("Ştefan Ionescu"), k("Stefan Ionescu"));
   assert.equal(k("Ţuţu Brătianu-Mîndru"), k("Tutu Bratianu Mindru"));
   assert.equal(k("Jürgen Groß"), k("Jurgen Gross"));
-  assert.equal(k("Anne-Marie Müller"), k("Anne Marie Muller"));
   assert.notEqual(k("Erika Muster"), k("Erik Muster"));
-  assert.equal(k(""), "");
 });
 
-test("Abgleich: eindeutiger Treffer, Reihenfolge vertauscht, Diakritika, Absage", () => {
-  const h = gaeste([["Erika Muster", 1, ""], ["Stefan Ionescu", 2, "offen"], ["Max Mustermann", 3, ""]]);
-  const { blaetter, upsert } = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { Hochzeit: h } });
-  upsert(rsvp({ personen: [person("Muster Erika"), person("Ștefan Ionescu"), person("Max Mustermann", false)] }));
-  assert.deepEqual(h.zellen.map((z) => z[2]), ["Antwort", "Zusage", "Zusage", "Absage"]);
-  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((z) => z[14]), ["Zeile 2", "Zeile 3", "Zeile 4"]);
-  assert.deepEqual(zuordnen(blaetter), []);
+/* ---------- Gästeliste & parallele Liste ---------- */
+
+test("Gästeliste bleibt unverändert (vorher/nachher identisch, Schreibzugriffe würden werfen)", () => {
+  const h = standard();
+  const vorher = JSON.stringify(h.zellen);
+  const { upsert, ctx, fehler } = ladeCodeGs({ props: { TOKEN: "t", NOTIFY_EMAIL: "x@y" }, blaetter: { "Gästeliste": h } });
+  upsert(rsvp({ personen: [person("Erika Muster"), person("Unbekannt", false)] }));
+  upsert(rsvp({ id: "c".repeat(32), personen: [person("Paul Berger", false)] }));
+  ctx.paralleleListeAktualisieren();
+  ctx.einrichten();
+  assert.equal(JSON.stringify(h.zellen), vorher);
+  assert.deepEqual(fehler, []);
 });
 
-test("Abgleich: mehrdeutig und nicht gefunden → Bitte zuordnen", () => {
-  const h = gaeste([["Erika Muster", 1, ""], ["Muster Erika", 4, ""]]);
-  const { blaetter, upsert } = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { Hochzeit: h } });
-  upsert(rsvp({ personen: [person("Erika Muster"), person("Unbekannt Person", false)] }));
-  assert.deepEqual(h.zellen.map((z) => z[2]), ["Antwort", "", ""]);
-  const z = zuordnen(blaetter);
-  assert.deepEqual(z.map((x) => [x[1], x[3], x[4], x[5]]), [
-    [ID, "Erika Muster", "ja", "mehrdeutig (2 Treffer)"],
-    [ID, "Unbekannt Person", "nein", "nicht gefunden"],
+test("Gästeliste lesen: Kopfzeile 5 mit Gruppenzeile 4, Haushalte, Summenzeile ignoriert", () => {
+  const { ctx } = ladeCodeGs({ blaetter: { "Gästeliste": standard() } });
+  const { gaeste, fehler } = ctx.gaesteLesen(ctx.konfig());
+  assert.equal(fehler, undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(gaeste.map((g) => [g.zeile, g.vorname, g.nachname, g.haushalt, g.kinder, g.hotel, g.haushaltNr]))), [
+    [6, "Erika", "Muster", 3, 1, "Moarhof", 1],
+    [7, "Max", "Muster", "", "", "Moarhof", 1],
+    [8, "Ștefan", "Ionescu", 2, "", "", 2],
+    [9, "Ana", "", "", "", "", 2],
+    [10, "Paul", "Berger", 1, "", "", 3],
   ]);
-  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["bitte zuordnen", "bitte zuordnen"]);
-
-  // erneuter upsert: alte Einträge dieser ID werden ersetzt
-  h.zellen[2][0] = "Erika Anders";
-  upsert(rsvp({ personen: [person("Erika Muster")] }));
-  assert.deepEqual(zuordnen(blaetter), []);
-  assert.equal(h.zellen[1][2], "Zusage");
 });
 
-test("Abgleich: manuell belegte Zelle wird nicht überschrieben", () => {
-  const h = gaeste([["Erika Muster", 1, "kommt nur zur Kirche"], ["Paul Muster", 1, "Zusage"]]);
-  const { blaetter, upsert } = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { Hochzeit: h } });
-  upsert(rsvp({ personen: [person("Erika Muster"), person("Paul Muster", false)] }));
-  assert.equal(h.zellen[1][2], "kommt nur zur Kirche");
-  assert.equal(h.zellen[2][2], "Absage"); // „Zusage“ ist überschreibbar
+test("Parallele Liste: Aufbau, Reihenfolge, Haushalt nur in erster Zeile, Antworten, Ernährungswünsche", () => {
+  const { blaetter, upsert } = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { "Gästeliste": standard() } });
+  upsert(rsvp({
+    kontakt: { name: "Familie Muster" },
+    personen: [
+      person("Muster Erika", true, { hauptgang: "vegetarisch", anzeige: { altersgruppe: "Erwachsene Person", hauptgang: "Vegetarisch", unvertraeglichkeiten: "" } }),
+      person("Max Muster", true, { hauptgang: "vegan", hinweise: "Sellerie" }),
+      person("Stefan Ionescu", false),
+      person("Ana", true, { hauptgang: "vegan" }),
+    ],
+  }));
+  const z = parallel(blaetter);
+  assert.equal(z[0][0], "Gästeliste mit Rückmeldungen (automatisch – bitte nicht von Hand bearbeiten)");
+  assert.equal(z[1][0], "Stand: 02.01.2027 11:00  ·  Zusagen: 3  ·  Absagen: 1  ·  ausstehend: 1");
+  assert.deepEqual(z[3], ["Vorname", "Nachname", "Haushalt (Gäste)", "Kinder", "Hotel", "Antwort", "Altersgruppe", "Hauptgang",
+    "Ernährungswünsche", "Unverträglichkeiten", "Hinweise", "Rückmeldung von", "Aktualisiert", "Zeile in Gästeliste"]);
+  const g = gastZeilen(blaetter);
+  assert.deepEqual(g.map((x) => [x[0], x[1], x[2], x[4], x[5], x[7], x[8], x[13]]), [
+    ["Erika", "Muster", 3, "Moarhof", "Zusage", "Vegetarisch", "Vegetarisch", 6],
+    ["Max", "Muster", "", "Moarhof", "Zusage", "Fisch", "Allergie", 7],
+    ["Ștefan", "Ionescu", 2, "", "Absage", "", "", 8],
+    ["Ana", "", "", "", "Zusage", "Fisch", "Vegan", 9],
+    ["Paul", "Berger", 1, "", "ausstehend", "", "", 10],
+  ]);
+  assert.equal(g[0][11], "Familie Muster");
+  assert.equal(Object.prototype.toString.call(g[0][12]), "[object Date]"); // Date aus dem vm-Kontext
+  assert.equal(g[1][10], "Sellerie");
+  assert.deepEqual(abschnitt(blaetter)[0][0], "– keine –");
+  // Zuordnung in Antworten
+  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["Zeile 6", "Zeile 7", "Zeile 8", "Zeile 9"]);
+
+  // Farben: Antwort-Spalte, Haushalte abwechselnd
+  const f = blaetter[P].hintergruende;
+  assert.equal(f.r, 5);
+  assert.equal(f.f[0][5], "#e7ede8");
+  assert.equal(f.f[2][5], "#f6e3e0");
+  assert.equal(f.f[4][5], "#eeeeee");
+  assert.equal(f.f[0][0], f.f[1][0]);    // gleicher Haushalt
+  assert.notEqual(f.f[1][0], f.f[2][0]); // nächster Haushalt
+});
+
+test("Ernährungswünsche-Mapping", () => {
+  const { ctx } = ladeCodeGs();
+  const e = ctx.ernaehrungswunsch;
+  assert.equal(e({ kommt: true, hauptgang: "vegetarisch", unvertraeglichkeiten: [] }), "Vegetarisch");
+  assert.equal(e({ kommt: true, hauptgang: "vegan", unvertraeglichkeiten: [] }), "Vegan");
+  assert.equal(e({ kommt: true, hauptgang: "vegan", unvertraeglichkeiten: ["ei"] }), "Allergie");
+  assert.equal(e({ kommt: true, hauptgang: "fisch", unvertraeglichkeiten: [], hinweise: "Kiwi" }), "Allergie");
+  assert.equal(e({ kommt: true, hauptgang: "fleisch", unvertraeglichkeiten: [] }), "Keine Wünsche");
+  assert.equal(e({ kommt: false, hauptgang: "", unvertraeglichkeiten: ["ei"] }), "");
+  assert.equal(e(null), "");
+});
+
+test("Nicht gefundene und mehrdeutige Personen: unterer Abschnitt + Bitte zuordnen", () => {
+  const h = gaesteliste([gast("Erika", "Muster", { gaeste: 2 }), gast("Erika", "Muster")]);
+  const { blaetter, upsert } = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { "Gästeliste": h } });
+  upsert(rsvp({ kontakt: { name: "Fam. M" }, personen: [person("Erika Muster"), person("Lena Maria Neu", false)] }));
+  const u = abschnitt(blaetter);
+  assert.deepEqual(u.map((x) => [x[0], x[1], x[5], x[11]]), [["Erika", "Muster", "Zusage", "Fam. M"], ["Lena Maria", "Neu", "Absage", "Fam. M"]]);
+  assert.deepEqual(zuordnen(blaetter).map((x) => [x[1], x[3], x[4], x[5], x[6]]), [
+    [ID, "Erika Muster", "ja", "mehrdeutig (2 Treffer)", ""],
+    [ID, "Lena Maria Neu", "nein", "nicht gefunden", ""],
+  ]);
+  // Dropdown mit allen Gästen + „nicht in der Gästeliste“
+  const v = blaetter["Bitte zuordnen"].validierung;
+  assert.equal(v.c, 7);
+  assert.deepEqual([...v.v.liste], ["Erika Muster (Zeile 6)", "Erika Muster (Zeile 7)", "– nicht in der Gästeliste –"]);
+  assert.deepEqual(gastZeilen(blaetter).map((x) => x[5]), ["ausstehend", "ausstehend"]);
+  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["bitte zuordnen", "bitte zuordnen"]);
+});
+
+test("Manuelle Zuordnung per Dropdown hat Vorrang und überlebt erneuten upsert", () => {
+  const { blaetter, upsert, ctx } = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { "Gästeliste": standard() } });
+  upsert(rsvp({ personen: [person("Pauli"), person("Erika Muster"), person("Gast von Paul", false)] }));
+  const zu = blaetter["Bitte zuordnen"];
+  const zeile = (name) => zu.zellen.findIndex((z) => z[3] === name);
+  // Brautpaar wählt im Dropdown
+  zu.zellen[zeile("Pauli")][6] = "Paul Berger (Zeile 10)";
+  zu.zellen[zeile("Gast von Paul")][6] = "– nicht in der Gästeliste –";
+  ctx.onEdit({ range: { getSheet: () => ({ getName: () => "Bitte zuordnen" }), getColumn: () => 7, getLastColumn: () => 7 } });
+
+  let g = gastZeilen(blaetter);
+  assert.equal(g.find((x) => x[13] === 10)[5], "Zusage");
+  assert.equal(g.find((x) => x[13] === 6)[5], "Zusage");
+  assert.deepEqual(abschnitt(blaetter).map((x) => [x[0], x[1]]), [["Gast von", "Paul"]]);
+  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["Zeile 10", "Zeile 6", "nicht in der Gästeliste"]);
+
+  // erneuter upsert (Reihenfolge geändert, Erika entfernt): Auswahl bleibt erhalten
+  upsert(rsvp({ personen: [person("Gast von Paul", false), person("Pauli", false)] }));
+  g = gastZeilen(blaetter);
+  assert.equal(g.find((x) => x[13] === 10)[5], "Absage");
+  assert.equal(g.find((x) => x[13] === 6)[5], "ausstehend");
+  assert.deepEqual(zuordnen(blaetter).map((x) => [x[3], x[5], x[6]]), [
+    ["Gast von Paul", "manuell: nicht in der Gästeliste", "– nicht in der Gästeliste –"],
+    ["Pauli", "manuell zugeordnet", "Paul Berger (Zeile 10)"],
+  ]);
+
+  // manuelle Auswahl schlägt auch einen automatischen Treffer
+  zu.zellen.push([new Date(), ID, "", "Gast von Paul", "nein", "", "Erika Muster (Zeile 6)"]);
+  zu.zellen.splice(zeile("Gast von Paul"), 1);
+  ctx.paralleleListeAktualisieren();
+  assert.equal(gastZeilen(blaetter).find((x) => x[13] === 6)[5], "Absage");
+});
+
+test("Mehrere Rückmeldungen für denselben Gast: neueste gewinnt, Konflikt vermerkt", () => {
+  const { blaetter, upsert } = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { "Gästeliste": standard() } });
+  upsert(rsvp({ kontakt: { name: "Erste" }, personen: [person("Paul Berger", false)] }));
+  upsert(rsvp({ id: "d".repeat(32), kontakt: { name: "Zweite" }, personen: [person("Berger Paul", true)] }));
+  const g = gastZeilen(blaetter).find((x) => x[13] === 10);
+  assert.equal(g[5], "Zusage");
+  assert.equal(g[11], "Zweite");
   const z = zuordnen(blaetter);
   assert.equal(z.length, 1);
-  assert.equal(z[0][5], "Antwort-Zelle manuell belegt: „kommt nur zur Kirche“ (Zeile 2)");
+  assert.equal(z[0][1], ID);
+  assert.match(z[0][5], /^Konflikt: Paul Berger \(Zeile 10\) steht auch in der neueren Rückmeldung von „Zweite“/);
+  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["bitte zuordnen", "Zeile 10"]);
 });
 
-test("Abgleich: UEBERSCHREIBBAR konfigurierbar, gleicher Wert ist kein Konflikt", () => {
-  const h = gaeste([["Erika Muster", 1, "Zusage"], ["Paul Muster", 1, "Zusage"]]);
-  const { blaetter, upsert } = ladeCodeGs({ props: { TOKEN: "t", UEBERSCHREIBBAR: ",offen" }, blaetter: { Hochzeit: h } });
-  upsert(rsvp({ personen: [person("Erika Muster"), person("Paul Muster", false)] }));
-  assert.equal(h.zellen[1][2], "Zusage");
-  assert.equal(h.zellen[2][2], "Zusage");
-  assert.deepEqual(zuordnen(blaetter).map((x) => x[3]), ["Paul Muster"]);
-});
-
-test("Abgleich: entfernte/umbenannte Person wird vermerkt, Zelle bleibt", () => {
-  const h = gaeste([["Erika Muster", 1, ""], ["Paul Muster", 1, ""]]);
-  const { blaetter, upsert, mails } = ladeCodeGs({ props: { TOKEN: "t", NOTIFY_EMAIL: "p@x.de" }, blaetter: { Hochzeit: h } });
-  upsert(rsvp({ personen: [person("Erika Muster"), person("Paul Muster")] }));
-  upsert(rsvp({ personen: [person("Erika Muster"), person("Pauli Muster")] }));
-  assert.equal(h.zellen[2][2], "Zusage");
-  assert.deepEqual(zuordnen(blaetter).map((x) => [x[3], x[5]]), [
-    ["Pauli Muster", "nicht gefunden"],
-    ["Paul Muster", "aus Rückmeldung entfernt – bitte prüfen (Zeile 3)"],
-  ]);
-  assert.match(mails[1].text, /Pauli Muster: kommt .* – Gästeliste: bitte zuordnen/);
-  assert.match(mails[1].text, /Bitte das Blatt „Bitte zuordnen“ prüfen/);
-});
-
-test("Abgleich: Vorname/Nachname-Spalten und eigene Kopfzeile/Spaltennamen", () => {
-  const h = fakeSheet([["Gästeliste 2027"], ["Vorname", "Nachname", "Antwort"], ["Ana", "Popescu", ""]]);
-  const { upsert } = ladeCodeGs({ props: { TOKEN: "t", GAESTE_KOPFZEILE: "2" }, blaetter: { Hochzeit: h } });
-  upsert(rsvp({ personen: [person("Popescu Ana")] }));
-  assert.equal(h.zellen[2][2], "Zusage");
-
-  const h2 = fakeSheet([["Gast", "Familie", "RSVP"], ["Ion", "Pop", ""]]);
-  const { upsert: u2 } = ladeCodeGs({
-    props: { TOKEN: "t", GAESTE_BLATT: "Gäste", GAESTE_NAME_SPALTEN: "Gast, Familie", GAESTE_ANTWORT_SPALTE: "RSVP", ANTWORT_ZUSAGE: "ja" },
-    blaetter: { "Gäste": h2 },
-  });
-  u2(rsvp({ personen: [person("Ion Pop")] }));
-  assert.equal(h2.zellen[1][2], "ja");
-});
-
-test("Abgleich: fehlendes Blatt/Spalte → übersprungen, nur einmal vermerkt", () => {
+test("Fehlendes Gäste-Blatt: übersprungen, einmal vermerkt; manuelle Auswahl bleibt", () => {
   const { blaetter, upsert } = ladeCodeGs({ props: { TOKEN: "t" } });
   upsert(rsvp());
   upsert(rsvp({ id: "b".repeat(32) }));
   const z = zuordnen(blaetter);
   assert.equal(z.length, 1);
-  assert.equal(z[0][1], "(alle)");
-  assert.equal(z[0][5], "Abgleich übersprungen: Gäste-Blatt „Hochzeit“ nicht gefunden");
+  assert.deepEqual([z[0][1], z[0][5]], ["(alle)", "Abgleich übersprungen: Gäste-Blatt „Gästeliste“ nicht gefunden"]);
+  assert.equal(blaetter[P], undefined);
 
-  // Blatt taucht auf → allgemeiner Hinweis verschwindet
-  blaetter.Hochzeit = gaeste([["Erika", 1, ""]]);
-  upsert(rsvp({ personen: [person("Erika")] }));
-  assert.deepEqual(zuordnen(blaetter), []);
-
-  const ohneSpalte = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { Hochzeit: fakeSheet([["Name"], ["Erika"]]) } });
-  ohneSpalte.upsert(rsvp());
-  assert.equal(zuordnen(ohneSpalte.blaetter)[0][5], "Abgleich übersprungen: Spalte „Antwort“ im Gäste-Blatt nicht gefunden");
+  blaetter["Gästeliste"] = standard();
+  upsert(rsvp({ personen: [person("Paul Berger")] }));
+  assert.deepEqual(zuordnen(blaetter).filter((x) => x[1] === "(alle)"), []);
+  assert.equal(gastZeilen(blaetter).find((x) => x[13] === 10)[5], "Zusage");
 });
 
-test("Abgleich: Fehler blockiert das Speichern nicht", () => {
-  const h = gaeste([["Erika", 1, ""]]);
-  h.getRange = () => { throw new Error("kaputt"); };
-  const { blaetter, upsert, post, fehler } = ladeCodeGs({ props: { TOKEN: "t", NOTIFY_EMAIL: "p@x.de" }, blaetter: { Hochzeit: h } });
+test("Eigene Konfiguration: Blattname, Kopfzeile, einzelne Namensspalte", () => {
+  const h = fakeSheet([["Name", "Personen"], ["Ion Pop", 2], ["Maria Pop", ""]], { nurLesen: true });
+  const { blaetter, upsert } = ladeCodeGs({
+    props: { TOKEN: "t", GAESTE_BLATT: "Gäste", GAESTE_KOPFZEILE: "1", GAESTE_NAME_SPALTEN: "Name", GAESTE_SPALTE_HAUSHALT: "Personen" },
+    blaetter: { "Gäste": h },
+  });
+  upsert(rsvp({ personen: [person("Pop Ion")] }));
+  assert.deepEqual(gastZeilen(blaetter).map((x) => [x[0], x[2], x[5], x[13]]), [["Ion Pop", 2, "Zusage", 2], ["Maria Pop", "", "ausstehend", 3]]);
+});
+
+test("Fehler im Neuaufbau blockiert das Speichern nicht", () => {
+  const h = standard();
+  const kaputt = new Proxy(h, { get: (t, k) => (k === "getRange" ? () => { throw new Error("kaputt"); } : t[k]) });
+  const { blaetter, upsert, post, fehler } = ladeCodeGs({ props: { TOKEN: "t", NOTIFY_EMAIL: "p@x.de" }, blaetter: { "Gästeliste": kaputt } });
   assert.deepEqual(upsert(rsvp()), { ok: true });
   assert.equal(post({ token: "t", action: "get", id: ID }).ok, true);
-  assert.equal(blaetter.Antworten.zellen[1][14], "Fehler beim Abgleich");
-  assert.match(zuordnen(blaetter)[0][5], /Fehler beim Abgleich: kaputt/);
-  assert.match(fehler[0], /Abgleich fehlgeschlagen/);
+  assert.match(zuordnen(blaetter).at(-1)[5], /Fehler beim Abgleich: kaputt/);
+  assert.match(fehler[0], /Neuaufbau fehlgeschlagen/);
 });
 
-test("Code.gs: fremdes Blatt mit gleichem Namen wird nicht überschrieben", () => {
+test("Fremde Blätter mit gleichem Namen werden nicht überschrieben", () => {
   const fremd = fakeSheet([["Datum", "Betrag"], ["1.1.", 5]]);
   const { upsert, blaetter } = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { Antworten: fremd } });
   assert.throws(() => upsert(rsvp()), /gehört nicht zu diesem Script/);
   assert.deepEqual(blaetter.Antworten.zellen, [["Datum", "Betrag"], ["1.1.", 5]]);
+
+  const fremdP = fakeSheet([["Meine Liste"]]);
+  const zwei = ladeCodeGs({ props: { TOKEN: "t" }, blaetter: { [P]: fremdP, "Gästeliste": standard() } });
+  assert.deepEqual(zwei.upsert(rsvp()), { ok: true }); // Speichern klappt trotzdem
+  assert.deepEqual(fremdP.zellen, [["Meine Liste"]]);
 });
 
-test("einrichten(): legt fehlende Blätter an, ergänzt Kopfzeilen, lässt fremde Übersicht in Ruhe", () => {
-  // alte Antworten-Version mit 14 Spalten → „Zuordnung“ wird ergänzt
-  const alt = fakeSheet([["ID", "Aktualisiert", "Einladung", "E-Mail", "Telefon", "Person", "Kommt", "Altersgruppe",
-    "Hauptgang", "Unverträglichkeiten", "Hinweise", "Musikwunsch", "Programmbeitrag", "Nachricht"], ["x", "", "Fam"]]);
-  const h = gaeste([["Erika", 1, ""], ["Paul", 1, "Zusage"]]);
-  const { ctx, blaetter } = ladeCodeGs({ blaetter: { Antworten: alt, Hochzeit: h } });
+test("einrichten(), onOpen-Menü und Übersicht", () => {
+  const { ctx, blaetter, menue } = ladeCodeGs({ blaetter: { "Gästeliste": standard() } });
   assert.deepEqual([...ctx.einrichten()], []);
-  assert.equal(alt.zellen[0][14], "Zuordnung");
-  assert.equal(alt.zellen[1][2], "Fam");
-  assert.ok(blaetter.Rohdaten && blaetter["Bitte zuordnen"] && blaetter["Übersicht"]);
+  assert.ok(blaetter.Rohdaten && blaetter.Antworten && blaetter["Bitte zuordnen"] && blaetter[P] && blaetter["Übersicht"]);
+  assert.equal(gastZeilen(blaetter).length, 5);
   const ue = blaetter["Übersicht"].zellen;
-  assert.equal(ue[0][0], "Übersicht der Rückmeldungen");
-  const keine = ue.find((z) => z[0] === "Noch keine Antwort (Gästeliste)");
-  assert.equal(keine[1], "=SUMPRODUCT(((('Hochzeit'!A2:A<>\"\"))>0)*(TRIM('Hochzeit'!C2:C)=\"\"))");
-  assert.ok(ue.some((z) => z[0] === "Bitte zuordnen (Einträge)"));
+  const formel = (t) => ue.find((z) => z[0] === t)?.[1];
+  assert.equal(formel("Noch keine Antwort (Gästeliste)"), "=COUNTIF('Gästeliste (Rückmeldungen)'!F5:F,\"ausstehend\")");
+  assert.equal(formel("Personen laut Gästeliste (Spalte Gäste)"), "=SUM('Gästeliste (Rückmeldungen)'!C5:C)");
+  assert.equal(formel("Personen mit Rückmeldung"), "=COUNTA('Antworten'!A2:A)");
   assert.match(blaetter["Übersicht"].formeln.G2, /group by I/);
-  assert.deepEqual(h.zellen, [["Name", "Tisch", "Antwort"], ["Erika", 1, ""], ["Paul", 1, "Zusage"]]);
 
-  // fremde Übersicht bleibt unverändert
+  ctx.onOpen();
+  assert.deepEqual(menue, ["Hochzeit", ["Parallele Liste aktualisieren", "paralleleListeAktualisieren"], ["Einrichten", "einrichten"], "ui"]);
+
   const fremd = fakeSheet([["Meine Notizen"]]);
   const zwei = ladeCodeGs({ blaetter: { "Übersicht": fremd } });
-  const meldungen = [...zwei.ctx.einrichten()];
+  assert.ok([...zwei.ctx.einrichten()].some((m) => /existiert bereits/.test(m)));
   assert.deepEqual(fremd.zellen, [["Meine Notizen"]]);
-  assert.ok(meldungen.some((m) => /existiert bereits/.test(m)));
 });

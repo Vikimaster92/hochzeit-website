@@ -40,13 +40,31 @@ npm test
 
 ### 1. Google-Tabelle + Apps Script
 
-1. In Google Drive eine neue Tabelle anlegen, z. B. „Hochzeit – Gästeliste“.
-2. **Erweiterungen → Apps Script** öffnen, den Inhalt von `apps-script/Code.gs` hineinkopieren, speichern.
-3. **Projekteinstellungen → Skripteigenschaften**:
-   - `TOKEN` = ein langer Zufallswert (z. B. von einem Passwortgenerator, 40+ Zeichen). Merken für Schritt 2.
-   - optional `NOTIFY_EMAIL` = eure E-Mail-Adresse(n), kommagetrennt → Mail bei jeder Rückmeldung.
-4. Im Editor die Funktion `einrichten` auswählen und **Ausführen** (legt Kopfzeile und Blatt „Übersicht“ an; Google fragt einmal nach Berechtigungen).
-5. **Bereitstellen → Neue Bereitstellung → Typ: Web-App**, „Ausführen als: Ich“, „Zugriff: Jeder“. Die URL (`https://script.google.com/macros/s/…/exec`) kopieren.
+Das Script hängt an eurer bestehenden Tabelle **„Hochzeitsplanung“** (Konto `juvizimmermann@gmail.com`). Euren Reiter **„Gästeliste“ liest es nur, verändert ihn nie** (ADR 0002). Es legt eigene Reiter an:
+
+| Reiter | Inhalt |
+|---|---|
+| **Gästeliste (Rückmeldungen)** | Eure Gästeliste im gleichen Aufbau + Zusage/Absage/ausstehend, Altersgruppe, Hauptgang, Ernährungswünsche, Unverträglichkeiten. Wird bei jeder Rückmeldung neu geschrieben – **nicht von Hand bearbeiten**. |
+| **Bitte zuordnen** | Personen, deren Name nicht eindeutig in der Gästeliste steht. In der letzten Spalte per Dropdown den passenden Gast wählen → Liste aktualisiert sich sofort. |
+| **Übersicht** | Zusagen, Absagen, ausstehend, je Hauptgang/Altersgruppe/Unverträglichkeit, Musikwünsche, Programmbeiträge. |
+| **Antworten**, **Rohdaten** | Alle Rückmeldungen im Detail (Rohdaten = technische Quelle, nicht ändern). |
+
+**Erst mit einer Kopie testen:** Datei → Kopie erstellen, alle Schritte dort durchspielen (inkl. Test-Rückmeldung und Dropdown in „Bitte zuordnen“), dann für das Original wiederholen.
+
+1. Tabelle „Hochzeitsplanung“ öffnen → **Erweiterungen → Apps Script**, den Inhalt von `apps-script/Code.gs` hineinkopieren, speichern.
+2. **Projekteinstellungen → Skripteigenschaften**:
+
+   | Eigenschaft | Wert |
+   |---|---|
+   | `TOKEN` | langer Zufallswert (Passwortgenerator, 40+ Zeichen) – merken für Schritt 2 |
+   | `NOTIFY_EMAIL` | optional, z. B. `juvizimmermann@gmail.com` → Mail bei jeder Rückmeldung |
+   | `GAESTE_BLATT` | optional, Default `Gästeliste` |
+   | `GAESTE_KOPFZEILE` | optional, Default `5` |
+   | `GAESTE_NAME_SPALTEN` | optional, Default `Vorname` + `Nachname` |
+   | `GAESTE_SPALTE_HAUSHALT` / `_KINDER` / `_HOTEL` | optional, Defaults `Gäste` / `Kinder` / `Hotel` |
+
+3. Im Editor die Funktion `einrichten` auswählen und **Ausführen** (Google fragt einmal nach Berechtigungen). Danach gibt es in der Tabelle das Menü **„Hochzeit“** (Einrichten, Parallele Liste aktualisieren).
+4. **Bereitstellen → Neue Bereitstellung → Typ: Web-App**, „Ausführen als: Ich“, „Zugriff: Jeder“. Die URL (`https://script.google.com/macros/s/…/exec`) kopieren.
    „Jeder“ ist nötig, damit Cloudflare schreiben kann; ohne das `TOKEN` lehnt das Script jede Anfrage ab.
 
 > Nach Änderungen an `Code.gs`: **Bereitstellen → Bereitstellungen verwalten → Bearbeiten → Neue Version**, sonst läuft die alte Version weiter.

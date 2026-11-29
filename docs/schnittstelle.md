@@ -111,10 +111,13 @@ Validierung (Server ist maßgeblich, Client prüft zusätzlich):
 - `{ "token": "...", "action": "get", "id": "..." }` → `{ "ok": true, "rsvp": … }` oder `{ "ok": false, "error": "not_found" }`
 - Falscher Token → `{ "ok": false, "error": "unauthorized" }`
 
-Blatt `Rohdaten` (`ID | Aktualisiert | JSON`) ist die Quelle für `get`.
-Blatt `Antworten` (für Menschen), **eine Zeile pro Person**:
-`ID | Aktualisiert | Einladung | E-Mail | Telefon | Person | Kommt | Altersgruppe | Hauptgang | Unverträglichkeiten | Hinweise | Musikwunsch | Programmbeitrag | Nachricht`
-(`Kommt` als `ja`/`nein`, Labels deutsch, Unverträglichkeiten in Klartext; Musikwunsch/Programmbeitrag/Nachricht nur in der ersten Zeile der Einladung). Upsert = Zeilen dieser ID ersetzen (mit `LockService`). Blatt `Übersicht`: Zählungen je Zusage, Altersgruppe, Hauptgang, Unverträglichkeit. Optional Script Properties `NOTIFY_EMAIL`, `TRAUZEUGEN_EMAIL` (Mail bei Programmbeitrag).
+Blätter (Apps Script an Tabelle „Hochzeitsplanung“ gebunden; Reiter `Gästeliste` wird **nur gelesen**, Kopfzeile 5, Spalten Vorname/Nachname/…/Gäste/Kinder, Haushalt = Zeilen ab gesetzter Spalte „Gäste“):
+- `Rohdaten` (`ID | Aktualisiert | JSON`) – Quelle für `get`.
+- `Antworten` – eine Zeile pro Person: `ID | Aktualisiert | Einladung | E-Mail | Telefon | Person | Kommt | Altersgruppe | Hauptgang | Unverträglichkeiten | Hinweise | Musikwunsch | Programmbeitrag | Nachricht | Zuordnung`.
+- `Gästeliste (Rückmeldungen)` – parallele Liste, bei jedem upsert neu aufgebaut: `Vorname | Nachname | Haushalt (Gäste) | Kinder | Hotel | Antwort | Altersgruppe | Hauptgang | Ernährungswünsche | Unverträglichkeiten | Hinweise | Rückmeldung von | Aktualisiert | Zeile in Gästeliste`, darunter nicht zugeordnete Personen.
+- `Bitte zuordnen` – offene Fälle + manuelle Zuordnung per Dropdown (Schlüssel: Rückmeldungs-ID + normalisierter Name; Vorrang vor Automatik).
+- `Übersicht` – Zählungen.
+Script Properties: `TOKEN`, `NOTIFY_EMAIL`, `GAESTE_BLATT`, `GAESTE_KOPFZEILE`, `GAESTE_NAME_SPALTEN`, `GAESTE_SPALTE_HAUSHALT`, `GAESTE_SPALTE_KINDER`, `GAESTE_SPALTE_HOTEL` (siehe README).
 
 ## Frontend-Inhalte (`public/inhalt.js`)
 
