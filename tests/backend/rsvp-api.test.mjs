@@ -40,7 +40,7 @@ const daten = () => ({
   kontakt: { name: "Familie Muster" },
   personen: [
     { name: "Erika", kommt: true, hauptgang: "vegetarisch", unvertraeglichkeiten: ["laktose"] },
-    { name: "Paul", kommt: true, altersgruppe: "3-11", hauptgang: "kinder" },
+    { name: "Paul", kommt: true, altersgruppe: "3-10", hauptgang: "kinder" },
     { name: "Ida", kommt: true, altersgruppe: "0-2" },
   ],
   musikwunsch: "Abba",
@@ -62,7 +62,7 @@ test("anlegen, lesen, ändern", async () => {
   const { rsvp: gelesen } = await res.json();
   assert.equal(gelesen.id, id);
   assert.equal(gelesen.aktualisiert, aktualisiert);
-  assert.equal(gelesen.personen[1].altersgruppe, "3-11");
+  assert.equal(gelesen.personen[1].altersgruppe, "3-10");
   assert.equal(gelesen.personen[1].hauptgang, "kinder");
   assert.equal(gelesen.personen[2].hauptgang, "");
   assert.equal(gelesen.programmbeitrag, "Diashow");
@@ -208,8 +208,8 @@ test("Upsert-Payload enthält deutsche Anzeige-Labels", async () => {
   assert.equal(res.status, 200);
   const [payload] = mock.upserts;
   assert.deepEqual(payload.personen.map((p) => p.anzeige), [
-    { altersgruppe: "Erwachsen (ab 12 Jahren)", hauptgang: "Vegetarisch", unvertraeglichkeiten: "Laktose" },
-    { altersgruppe: "Kind (3–11 Jahre)", hauptgang: "Kindermenü", unvertraeglichkeiten: "" },
+    { altersgruppe: "Erwachsen (ab 11 Jahren)", hauptgang: "Vegetarisch", unvertraeglichkeiten: "Laktose" },
+    { altersgruppe: "Kind (3–10 Jahre)", hauptgang: "Kindermenü", unvertraeglichkeiten: "" },
     { altersgruppe: "Kleinkind (0–2 Jahre)", hauptgang: "", unvertraeglichkeiten: "" },
   ]);
   assert.equal(payload.programmbeitrag, "Diashow");

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { onRequest as middleware } from "../../functions/_middleware.js";
 import { onRequest as login } from "../../functions/api/login.js";
-import { TEXTE, spracheAusHeader } from "../../functions/_lib/loginseite.js";
+import { HOCHZEIT, TEXTE, UMSCHLAG_KEY, spracheAusHeader } from "../../functions/_lib/loginseite.js";
 
 const env = { SITE_PASSWORD: "hochzeit2027", SESSION_SECRET: "geheim" };
 const BASIS = "https://hochzeit.example";
@@ -60,7 +60,11 @@ test("Umschalter erhält next, lang landet nicht in next", async () => {
 test("Texte in allen Sprachen, korrekte Diakritika", async () => {
   for (const [lang, tx] of Object.entries(TEXTE)) {
     const { html } = await seite(`/?lang=${lang}`);
-    for (const k of ["titel", "hinweis", "label", "button"]) assert.ok(html.includes(tx[k]), `${lang}.${k}`);
+    for (const k of ["titel", "einladung", "hinweis", "label", "button", "siegel", "tippen", "ueberspringen"]) {
+      assert.ok(html.includes(tx[k]), `${lang}.${k}`);
+    }
+    assert.ok(html.includes(HOCHZEIT.datum[lang]), `${lang}.datum`);
+    assert.ok(html.includes(`aria-label="${tx.siegel}"`), `${lang}: Siegel-Button mit übersetztem aria-label`);
   }
   const ro = Object.values(TEXTE.ro).join(" ");
   assert.ok(ro.includes("ț"), "ț mit Komma (U+021B)");
@@ -68,10 +72,32 @@ test("Texte in allen Sprachen, korrekte Diakritika", async () => {
   assert.match(TEXTE.de.fehler, /Das Passwort stimmt leider nicht\./);
 });
 
-test("SITE_TITLE ist sprachunabhängig", async () => {
-  const { html } = await seite("/?lang=ro", {}, { ...env, SITE_TITLE: "Ana & Max" });
-  assert.match(html, /<h1>Ana &amp; Max<\/h1>/);
+test("SITE_TITLE ist sprachunabhängig (Seitentitel), sonst Namen + Sprache", async () => {
+  let { html } = await seite("/?lang=ro", {}, { ...env, SITE_TITLE: "Ana & Max" });
+  assert.match(html, /<title>Ana &amp; Max<\/title>/);
   assert.match(html, /introduceți parola/);
+  ({ html } = await seite("/?lang=en"));
+  assert.match(html, /<title>Julia &amp; Viktor · Our Wedding<\/title>/);
+});
+
+test("Umschlag: Karte mit Namen, Datum, Ort; echtes Formular", async () => {
+  const { html } = await seite("/programm?lang=de");
+  assert.match(html, /<h1 class="l-names">Julia <span class="amp">&amp;<\/span> Viktor<\/h1>/);
+  assert.ok(html.includes(HOCHZEIT.ort));
+  assert.ok(html.includes("Moarhof Samerberg"));
+  assert.match(html, /<form method="post" action="\/api\/login"/);
+  assert.match(html, /<input class="pw" id="password" name="password" type="password"[^>]* required/);
+  assert.match(html, /<button class="seal" id="siegel" type="button"/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  // normaler Aufruf: Umschlag startet geschlossen (sofern nicht schon in der Sitzung geöffnet)
+  assert.match(html, /data-umschlag="zu"/);
+  assert.ok(html.includes(`sessionStorage.getItem("${UMSCHLAG_KEY}")`));
+  assert.ok(html.includes(`sessionStorage.setItem("${UMSCHLAG_KEY}","1")`));
+  // Ohne JS ist die Karte offen: Standard-Markup trägt die Klasse docked, Umschlag nur mit .zu sichtbar
+  assert.match(html, /class="letter docked" id="karte"/);
+  // keine externen Ressourcen (DSGVO)
+  assert.doesNotMatch(html, /https?:\/\//);
+  assert.doesNotMatch(html, /fonts\.googleapis|gstatic/);
 });
 
 test("Fehlerseite in der Sprache des Formulars", async () => {
@@ -84,6 +110,11 @@ test("Fehlerseite in der Sprache des Formulars", async () => {
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.ok(html.includes(tx.fehler), lang);
     assert.match(html, /href="\/x\?lang=/); // Umschalter zeigt auf next, nicht auf /api/login
+    assert.match(html, /data-umschlag="offen"/, `${lang}: Fehlerseite startet mit offener Karte`);
+    assert.match(html, /class="letter docked fehler"/);
+    assert.match(html, /aria-describedby="pw-hinweis fehler" aria-invalid="true"/);
+    assert.match(html, /name="lang" value="/);
+    assert.match(html, /name="next" value="\/x"/);
   }
   // ohne lang-Feld: Cookie bzw. Accept-Language
   let html = await (await ruf({ password: "falsch" }, { Cookie: "hz_lang=ro" })).text();

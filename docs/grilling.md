@@ -22,7 +22,7 @@ Interview nach Matt Pococks Skill `grill-with-docs`: Entscheidungen werden in Ru
 
 | # | Frage | Entscheidung | Status |
 |---|---|---|---|
-| R2.1 | Kinder? | Ja, eingeladen; **Altersgruppe** pro Gast (erwachsen ab 12, Kind 3–11, Kleinkind 0–2; „Jugendlich“ bewusst gestrichen) | ✅ |
+| R2.1 | Kinder? | Ja, eingeladen; **Altersgruppe** pro Gast (erwachsen ab 11, Kind 3–10, Kleinkind 0–2; Grenze 10 Jahre, weil der Caterer Kinder bis 10 kostenfrei übernimmt) | ✅ |
 | R2.2 | Begleitung, die nicht auf der Einladung steht? | Nein, nur Eingeladene (FAQ-Hinweis) | ✅ |
 | R2.3 | Menüwahl? | Ja: **Hauptgang** pro Gast + Unverträglichkeiten (werden mit Caterer geklärt); Ernährungsform entfällt | ✅ (Gerichte folgen) |
 | R2.4 | Zusatzfragen | Musikwunsch, Programmbeitrag; kein Hotel/Shuttle im Formular | ✅ |

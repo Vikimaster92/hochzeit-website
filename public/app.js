@@ -21,7 +21,7 @@ const ALTERSGRUPPEN = Array.isArray(EINSTELLUNGEN && EINSTELLUNGEN.altersgruppen
   : [{ id: "erwachsen", name: { de: "Erwachsene Person", ro: "Adult", en: "Adult" } }];
 const ALTER_STANDARD = ALTERSGRUPPEN.some((a) => a.id === "erwachsen") ? "erwachsen" : ALTERSGRUPPEN[0].id;
 const KLEINKIND = "0-2";
-const KINDERALTER = "3-11";
+const KINDERALTER = "3-10";
 const KINDERMENUE = "kinder";
 
 let sprache = "de";
@@ -864,7 +864,7 @@ const gewaehlt = (karte, name) => {
   return r ? r.value : "";
 };
 
-/** Essensfelder nur bei Zusage; Hauptgang nicht bei Kleinkindern; Kindermenü nur für 3–11 (dort vorausgewählt). */
+/** Essensfelder nur bei Zusage; Hauptgang nicht bei Kleinkindern; Kindermenü nur für 3–10 (dort vorausgewählt). */
 function essenAktualisieren(karte, altersWechsel) {
   const kommt = kommtWert(karte) === true;
   zeigen(karte.querySelector("[data-essen]"), kommt);

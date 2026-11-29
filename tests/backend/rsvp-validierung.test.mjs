@@ -8,7 +8,7 @@ const E = {
   hauptgaenge: [{ id: "fleisch", name: { de: "Fleisch" } }, { id: "fisch", name: { de: "Fisch" } }, { id: "kinder", name: { de: "Kindermenü" } }],
   altersgruppen: [
     { id: "erwachsen", name: { de: "Erwachsene Person" } },
-    { id: "3-11", name: { de: "Kind (3–11 Jahre)" } },
+    { id: "3-10", name: { de: "Kind (3–10 Jahre)" } },
     { id: "0-2", name: { de: "Kleinkind (0–2 Jahre)" } },
   ],
 };
@@ -56,7 +56,7 @@ test("alte Felder ernaehrung/kind werden ignoriert", () => {
 });
 
 test("Hauptgang: Pflicht bei Zusage ab 3 Jahren", () => {
-  for (const altersgruppe of [undefined, "erwachsen", "3-11"]) {
+  for (const altersgruppe of [undefined, "erwachsen", "3-10"]) {
     const x = gueltig();
     x.personen[0] = { name: "Erika", kommt: true, altersgruppe };
     const r = pruefe(x);
@@ -200,8 +200,8 @@ test("Nicht-Objekt als Eingabe → 400", () => {
 test("mitAnzeige: deutsche Labels pro Person", () => {
   const r = mitAnzeige(pruefe(gueltig(), EINSTELLUNGEN).rsvp, EINSTELLUNGEN);
   assert.deepEqual(r.personen.map((p) => p.anzeige), [
-    { altersgruppe: "Erwachsen (ab 12 Jahren)", hauptgang: "Fisch", unvertraeglichkeiten: "Gluten, Ei" },
-    { altersgruppe: "Erwachsen (ab 12 Jahren)", hauptgang: "", unvertraeglichkeiten: "" },
+    { altersgruppe: "Erwachsen (ab 11 Jahren)", hauptgang: "Fisch", unvertraeglichkeiten: "Gluten, Ei" },
+    { altersgruppe: "Erwachsen (ab 11 Jahren)", hauptgang: "", unvertraeglichkeiten: "" },
     { altersgruppe: "Kleinkind (0–2 Jahre)", hauptgang: "", unvertraeglichkeiten: "" },
   ]);
   // unbekanntes Label → id als Rückfall
