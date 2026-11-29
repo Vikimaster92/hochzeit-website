@@ -120,14 +120,14 @@ Vorschau zu dieser Runde: `docs/konzept/ideen-runde-11.html` (im Browser öffnen
 | # | Frage | Entscheidung | Status |
 |---|---|---|---|
 | R11.1 | Startbereich dunkelgrün (Demo) oder hell (R7.4)? | **Hell**: cremeweißes Papier, Namen dunkelgrün, Monogramm und Linien in Gold. Dunkelgrün bleibt der Rückmelde-Kachel und dem Rückmelde-Kapitel vorbehalten | ✅ |
-| R11.2 | Anspruch an Animationen | **Realistisch statt symbolisch**: eigens gezeichnete und animierte Motive, z. B. ein Blumenrahmen, aus dem wirklich Zweige, Blätter und Blüten herauswachsen (keine Strichsymbole). Weiter ohne Bibliothek, nur `transform`/`opacity`, `prefers-reduced-motion` beachten | ✅ (Vorschau) |
+| R11.2 | Anspruch an Animationen | **Realistisch statt symbolisch**: eigens gezeichnete und animierte Motive, z. B. ein Blumenrahmen, aus dem wirklich Zweige, Blätter und Blüten herauswachsen (keine Strichsymbole). Weiter ohne Bibliothek, nur `transform`/`opacity`, `prefers-reduced-motion` beachten. **Stil der Vorschau bestätigt**; er gilt für alle Motive der Seite (Kranz am Monogramm, Ranken an den Kapitelüberschriften, Rahmen im Rückmelde-Kapitel) | ✅ |
 | R11.3 | Hauptnavigation + Kapitel-Leiste | **Eine einzige klebende Leiste**: links Monogramm (führt nach oben), Mitte Kapitel-Chips (am Handy seitlich wischbar), rechts DE/RO/EN | ✅ |
 | R11.4 | Fotos in der Zeitleiste | **Alle Stationen mit Foto.** Vorhanden: Moarhof-Bilder für Ankunft, Trauung, Sektempfang, Platz nehmen, Abendessen, Ausklang | ⏳ Paar liefert Fotos für Torte und Eröffnungstanz |
-| R11.5 | Kalender-Knopf „Termin speichern“ (.ics, lokal erzeugt) | Als Vorschau ausarbeiten | ⏳ Vorschau |
-| R11.6 | Status der Rückmeldung auf Kachel und Pille (nur im eigenen Browser gemerkt) | Als Vorschau ausarbeiten | ⏳ Vorschau |
-| R11.7 | Countdown am und nach dem Hochzeitstag | Als Vorschau ausarbeiten | ⏳ Vorschau |
-| R11.8 | Kapitel „Unsere Geschichte“ | Ja, als **Wisch-Karten** (links/rechts wie bei einer Dating-App, weil sich das Paar in der Corona-Zeit auf Tinder kennengelernt hat): Gäste wischen sich durch die Stationen, „gefällt mir / gefällt mir nicht“ ist ein reiner Gag und wird nicht gespeichert. Eigene Gestaltung, kein fremdes Logo oder Markenbild | ⏳ Vorschau, Stationen und Texte vom Paar |
-| R11.9 | Essenswahl als Wisch-Karten | Idee des Paars: Hauptgang im Formular per Wischen wählen, mit kleinen Animationen. Tasten und Tastatur als gleichwertiger Weg; pro Gast eine Wahl; Datenmodell und API unverändert | ⏳ Vorschau |
+| R11.5 | Kalender-Knopf „Termin speichern“ (.ics, lokal erzeugt) | Wird umgesetzt | ✅ |
+| R11.6 | Status der Rückmeldung auf Kachel und Pille (nur im eigenen Browser gemerkt) | Wird umgesetzt | ✅ |
+| R11.7 | Countdown am und nach dem Hochzeitstag | Wird umgesetzt: am Tag „Heute ist es so weit“, danach „Verheiratet seit … Tagen“, Fotos-Kachel rückt nach vorn | ✅ |
+| R11.8 | Kapitel „Unsere Geschichte“ | Ja, als **Wisch-Karten** (links/rechts wie bei einer Dating-App, weil sich das Paar in der Corona-Zeit auf Tinder kennengelernt hat): Gäste wischen sich durch die Stationen, „gefällt mir / gefällt mir nicht“ ist ein reiner Gag und wird nicht gespeichert. Eigene Gestaltung, kein fremdes Logo oder Markenbild. **Bestätigt**, mit drei Ergänzungen: kurzer Wisch genügt (nicht weit schieben), Karten detaillierter (Zähler, Fortschrittspunkte), dazu ein Knopf „Lieber als Liste lesen“ für alle, die nicht wischen möchten. **Platz: direkt nach dem Start**, vor dem Tagesablauf | ✅ (Stationen, Texte, Fotos vom Paar) |
+| R11.9 | Essenswahl als Wisch-Karten? | **Nein, verworfen.** Normale Auswahl mit Gericht-Karten und einer kleinen Animation beim Antippen; pro Gast genau ein Hauptgang; nur im Rückmeldeformular, nirgends sonst auf der Seite. Datenmodell und API unverändert | ✅ |
 
 ## Noch offen
 

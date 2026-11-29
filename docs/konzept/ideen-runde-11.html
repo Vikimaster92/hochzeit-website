@@ -141,6 +141,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .funke{animation:funke 1s ease-out both;transform-origin:75px 75px}
 @keyframes funke{from{transform:scale(.3);opacity:1}to{transform:scale(1.25);opacity:0}}
 
+.punkte{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.punkte i{width:8px;height:8px;border-radius:50%;border:1px solid var(--gold)} .punkte i.weg{background:var(--gold)} .punkte i.da{background:var(--gruen);border-color:var(--gruen)}
+.liste{list-style:none;padding:0;margin:0 auto;max-width:620px;display:grid;gap:14px}
+.liste li{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;background:var(--papier);border:1px solid var(--linie);border-radius:12px;padding:12px}
+.liste .lb{aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--salbei-flaeche);display:grid;place-items:center}
+.liste .lb img{width:100%;height:100%;object-fit:cover;display:block}
+.liste svg.mot{width:60%;fill:none;stroke:var(--gruen);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.liste .jahr{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-schrift)}
+.liste h3{font-size:26px;line-height:1.1} .liste p{margin:4px 0 0;font-size:15px;color:var(--neben)}
+.gastwahl{border:0;padding:0;margin:0 auto 26px;max-width:780px;min-width:0}
+.gastwahl legend{font:500 26px var(--serif);color:var(--weiss);padding:0;margin-bottom:10px}
+.gerichte{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.gerichte{grid-template-columns:repeat(2,1fr)}}
+.gericht{position:relative;background:var(--papier);color:var(--text);border:2px solid transparent;border-radius:12px;padding:18px 10px 14px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),border-color .3s,box-shadow .3s}
+.gericht input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.gericht svg.mot{width:60px;height:60px;fill:none;stroke:var(--gruen);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transform-origin:center}
+.gericht b{font:500 23px var(--serif);color:var(--gruen)} .gericht span{font-size:12px;color:var(--neben)}
+.gericht .hk{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--gruen);fill:none;stroke:var(--weiss);stroke-width:2.4;padding:4px;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.gericht:has(input:checked){border-color:#E3CC98;transform:translateY(-5px);box-shadow:0 12px 22px rgba(0,0,0,.25)}
+.gericht:has(input:checked) .hk{transform:scale(1)}
+.gericht:has(input:checked) svg.mot{animation:wipp .7s cubic-bezier(.2,1.4,.4,1)}
+.gericht:has(input:focus-visible){outline:2px solid var(--weiss);outline-offset:3px}
+@keyframes wipp{0%{transform:scale(.6) rotate(-14deg)}60%{transform:scale(1.12) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.gericht,.gericht .hk{transition:none}.gericht:has(input:checked) svg.mot{animation:none}}
 /* Pille + Meldung */
 .pille{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;box-shadow:0 10px 24px rgba(47,74,58,.3);text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
 .meldung{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--gruen);color:var(--weiss);padding:12px 18px;border-radius:10px;font-size:14px;max-width:min(440px,calc(100vw - 32px));opacity:0;pointer-events:none;transition:.3s;z-index:11;text-align:center}
@@ -170,7 +194,7 @@ footer{padding-block:28px;text-align:center;font-size:13px;color:var(--neben)}
 <header class="leiste"><div class="innen">
   <a class="mono" href="#start" aria-label="Nach oben">J<i>&amp;</i>V</a>
   <nav class="chips" aria-label="Kapitel">
-    <a href="#ablauf">Tagesablauf</a><a href="#geschichte">Unsere Geschichte</a><a href="#essen">Rückmeldung</a>
+    <a href="#geschichte">Unsere Geschichte</a><a href="#ablauf">Tagesablauf</a><a href="#essen">Rückmeldung</a>
   </nav>
   <div class="sprache" role="group" aria-label="Sprache">
     <button aria-pressed="true">DE</button><button aria-pressed="false">RO</button><button aria-pressed="false">EN</button>
@@ -200,12 +224,8 @@ footer{padding-block:28px;text-align:center;font-size:13px;color:var(--neben)}
     <button data-rsvp="0" aria-pressed="true">noch nicht</button><button data-rsvp="1" aria-pressed="false">ja</button></div>
 </div></section>
 
-<section class="kap sal" id="ablauf">
-  <div class="innen kopf"><div class="ueber">Der Tag</div>
-    <svg class="ranke fl" viewBox="-170 -34 340 68" aria-hidden="true"></svg>
-    <h2>Tagesablauf</h2><p>Jede Station mit Foto. Zwei Bilder fehlen noch und sind hier markiert. Auf der echten Seite läuft die Leiste am Desktop beim Scrollen seitwärts, hier wischt ihr.</p></div>
-  <div class="band" id="band" tabindex="0" aria-label="Tagesablauf, seitlich wischbar"></div>
-</section>
+
+
 
 <section class="kap" id="geschichte"><div class="innen">
   <div class="kopf"><div class="ueber">Seit einem Wisch nach rechts</div>
@@ -214,17 +234,22 @@ footer{padding-block:28px;text-align:center;font-size:13px;color:var(--neben)}
   <div class="stapelwrap"><div class="stapel" id="stapel1" tabindex="0" aria-label="Stationen. Pfeiltaste rechts: gefällt mir, Pfeiltaste links: weiter"></div>
     <div class="tasten"><button class="rund nein" data-s="1" data-r="-1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <button class="rund ja" data-s="1" data-r="1" aria-label="Gefällt mir"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0112 8a4 4 0 017 2.4C19 15.600 12 20 12 20z"/></svg></button></div>
+    <div class="punkte" id="punkte1" aria-hidden="true"></div>
     <p class="hinweis">Reiner Spaß, nichts davon wird gespeichert. Texte und Bilder sind Beispiele, bis eure Stationen da sind.</p></div>
+  <ol class="liste" id="liste1" hidden></ol>
+  <p style="text-align:center;margin:18px 0 0"><button class="knopf" id="ansicht1">Lieber als Liste lesen</button></p>
 </div></section>
-
+<section class="kap sal" id="ablauf">
+  <div class="innen kopf"><div class="ueber">Der Tag</div>
+    <svg class="ranke fl" viewBox="-170 -34 340 68" aria-hidden="true"></svg>
+    <h2>Tagesablauf</h2><p>Jede Station mit Foto. Zwei Bilder fehlen noch und sind hier markiert. Auf der echten Seite läuft die Leiste am Desktop beim Scrollen seitwärts, hier wischt ihr.</p></div>
+  <div class="band" id="band" tabindex="0" aria-label="Tagesablauf, seitlich wischbar"></div>
+</section>
 <section class="kap dunkel" id="essen"><div class="innen">
-  <div class="kopf"><div class="ueber">Rückmeldung · Schritt Hauptgang</div><h2>Was darf es sein?</h2>
-    <p>Nach rechts wischen heißt „das nehme ich“, nach links „lieber etwas anderes“. Pro Gast eine Wahl. Die Gerichte sind Platzhalter, bis der Caterer sie bestätigt.</p></div>
-  <div class="gaeste" id="gaeste"></div>
-  <div class="stapelwrap"><div class="stapel" id="stapel2" tabindex="0" aria-label="Hauptgänge. Pfeiltaste rechts: wählen, Pfeiltaste links: nächstes Gericht"></div>
-    <div class="tasten"><button class="rund nein" data-s="2" data-r="-1" aria-label="Lieber etwas anderes"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <button class="rund ja" data-s="2" data-r="1" aria-label="Das nehme ich" style="background:var(--papier);border-color:var(--papier)"><svg viewBox="0 0 24 24" style="stroke:var(--gruen)"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>
-    <p class="hinweis">Kinder von 3 bis 10 bekommen das Kindermenü, Kleinkinder kein Gericht. Die Wahl landet im selben Feld wie bisher.</p></div>
+  <div class="kopf"><div class="ueber">Rückmeldung · Hauptgang</div><h2>Was darf es sein?</h2>
+    <p>Nur im Rückmeldeformular: Jeder Gast wählt genau einen Hauptgang, antippen genügt. Die Gerichte sind Platzhalter, bis der Caterer sie bestätigt.</p></div>
+  <div id="wahl"></div>
+  <p class="hinweis">Kinder von 3 bis 10 bekommen das Kindermenü, Kleinkinder kein Gericht. Die Wahl landet im selben Feld wie bisher.</p>
 </div></section>
 
 <footer><div class="innen">Vorschau zu Runde 11 · Julia &amp; Viktor · Fotos: hflaviusart · Fotos Location: Moarhof Samerberg</div></footer>
@@ -369,7 +394,7 @@ $('#kalender').onclick=function(){melde('Auf der echten Seite lädt hier eine Ka
 var hatRsvp=false;
 var IC={ablauf:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/>',herz:'<path d="M12 20s-7-4.4-7-9.6A4 4 0 0112 8a4 4 0 017 2.4C19 15.600 12 20 12 20z"/>',ort:'<path d="M12 21s6-6.300 6-11a6 6 0 10-12 0c0 4.700 6 11 6 11z"/><circle cx="12" cy="10" r="2"/>',bett:'<path d="M3 18v-9M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.600"/>',info:'<path d="M9 3h6l-1 5 4 12H6l4-12z"/>',leute:'<circle cx="12" cy="8" r="3.500"/><path d="M5 20a7 7 0 0114 0"/>',foto:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.500" r="3.500"/><path d="M9 7l1.500-3h3L15 7"/>',haken:'<path d="M5 12.500l4.500 4.500L19 7.500"/>'};
 function kacheln(){
-  var k=[['#ablauf','ablauf','Tagesablauf','8 Stationen'],['#geschichte','herz','Unsere Geschichte','Zum Durchwischen'],['#start','ort','Der Ort','Moarhof Samerberg'],['#start','bett','Übernachten','5 Hotels'],['#start','info','Gut zu wissen','Dresscode & Geschenke'],['#start','leute','Trauzeugen','Eure Ansprechpartner'],['#start','foto','Fotos',zeit==='nach'?'Das Album ist da':'Lieblingsbilder']];
+  var k=[['#geschichte','herz','Unsere Geschichte','Zum Durchwischen'],['#ablauf','ablauf','Tagesablauf','8 Stationen'],['#start','ort','Der Ort','Moarhof Samerberg'],['#start','bett','Übernachten','5 Hotels'],['#start','info','Gut zu wissen','Dresscode & Geschenke'],['#start','leute','Trauzeugen','Eure Ansprechpartner'],['#start','foto','Fotos',zeit==='nach'?'Das Album ist da':'Lieblingsbilder']];
   if(zeit==='nach') k.unshift(k.pop());
   var h=k.map(function(q){return '<a class="kachel" href="'+q[0]+'"><svg viewBox="0 0 24 24">'+IC[q[1]]+'</svg><b>'+q[2]+'</b><span>'+q[3]+'</span></a>'}).join('');
   if(zeit==='vor') h+='<a class="kachel rsvp" href="#essen" style="grid-column:1/-1"><svg viewBox="0 0 24 24">'+IC[hatRsvp?'haken':'herz']+'</svg><b>'+(hatRsvp?'Eure Rückmeldung ist da':'Rückmeldung')+'</b><span>'+(hatRsvp?'Ansehen oder ändern bis 12. April 2027':'bis 12. April 2027')+'</span></a>';
@@ -398,12 +423,12 @@ function Stapel(el,o){
   };
   function lege(){karten.forEach(function(k,i){k.style.transform='translateY('+Math.min(i,2)*10+'px) scale('+(1-Math.min(i,2)*0.04)+')';k.style.opacity=i>2?0:1;k.classList.toggle('oben',i===0)});if(karten[0])greif(karten[0])}
   function zeig(k,dx){k.style.transform='translate('+dx+'px,'+Math.abs(dx)*0.08+'px) rotate('+dx/16+'deg)';
-    $('.ja',k).style.opacity=Math.max(0,Math.min(1,dx/80));$('.nein',k).style.opacity=Math.max(0,Math.min(1,-dx/80))}
+    $('.ja',k).style.opacity=Math.max(0,Math.min(1,dx/36));$('.nein',k).style.opacity=Math.max(0,Math.min(1,-dx/36))}
   function greif(k){
     if(k.greifbar)return;k.greifbar=1;var x0=null,dx=0;
     k.addEventListener('pointerdown',function(e){if(k!==karten[0])return;x0=e.clientX;dx=0;k.classList.remove('ruhe');k.classList.add('zieht');k.setPointerCapture(e.pointerId)});
     k.addEventListener('pointermove',function(e){if(x0===null)return;dx=e.clientX-x0;zeig(k,dx)});
-    function los(){if(x0===null)return;x0=null;k.classList.add('ruhe');k.classList.remove('zieht');if(Math.abs(dx)>90)self.wisch(dx>0?1:-1);else{zeig(k,0);lege()}}
+    function los(){if(x0===null)return;x0=null;k.classList.add('ruhe');k.classList.remove('zieht');if(Math.abs(dx)>42)self.wisch(dx>0?1:-1);else{zeig(k,0);lege()}}
     k.addEventListener('pointerup',los);k.addEventListener('pointercancel',los);
   }
   this.wisch=function(r){
@@ -428,33 +453,20 @@ var STATIONEN=[
  {jahr:'Standesamt',titel:'Ja gesagt',text:'Am See, mit Hund und Hut. Offiziell sind wir es also schon.',bild:'kuss-see',alt:'Ein Kuss am See, im Hintergrund die Berge'}];
 var herzen=0;
 var s1=new Stapel($('#stapel1'),{ja:'Gefällt mir',nein:'Weiter',
-  zeichne:function(d){return '<div class="bild">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'">':'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg>')+'</div><div class="txt"><div class="jahr">'+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div>'},
-  gewischt:function(d,r,rest){if(r>0)herzen++;
+  zeichne:function(d){return '<div class="bild">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'">':'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg>')+'</div><div class="txt"><div class="jahr">Station '+(STATIONEN.indexOf(d)+1)+' von '+STATIONEN.length+' · '+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div>'},
+  gewischt:function(d,r,rest){if(r>0)herzen++;punkte(STATIONEN.length-rest);
     if(!rest)setTimeout(function(){s1.zeige(strauss()+'<h3>'+(herzen?'Es ist ein Match!':'Ganz schön wählerisch.')+'</h3><p>'+(herzen?herzen+' von 5 Stationen haben euch gefallen. Die nächste schreiben wir gemeinsam mit euch, am 12. Juni 2027.':'Wir heiraten trotzdem. Und ihr kommt hoffentlich auch.')+'</p><button class="knopf" id="neu1" style="margin-top:10px">Noch einmal von vorn</button>');
-      $('#neu1').onclick=function(){herzen=0;s1.fuelle(STATIONEN)}},300)}});
-s1.fuelle(STATIONEN);
+      $('#neu1').onclick=function(){herzen=0;s1.fuelle(STATIONEN);punkte(0)}},300)}});
+function punkte(n){$('#punkte1').innerHTML=STATIONEN.map(function(_,i){return '<i class="'+(i<n?'weg':i===n?'da':'')+'"></i>'}).join('')}
+s1.fuelle(STATIONEN);punkte(0);
+$('#liste1').innerHTML=STATIONEN.map(function(d){return '<li><div class="lb">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'">':'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg>')+'</div><div><div class="jahr">'+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div></li>'}).join('');
+$('#ansicht1').onclick=function(){var l=$('#liste1'),k=$('#geschichte .stapelwrap');l.hidden=!l.hidden;k.hidden=!l.hidden;this.textContent=l.hidden?'Lieber als Liste lesen':'Zurück zu den Karten'};
 
 /* Essenswahl */
 var ESS={fleisch:'<path d="M14 36c-2-12 8-22 20-20s18 12 14 22-18 12-26 8-7-6-8-10z"/><circle cx="36" cy="30" r="5"/><path d="M20 34c2 4 6 6 10 6"/>',fisch:'<path d="M8 32c8-12 26-14 38-2 2 2 2 2 0 4-12 12-30 10-38-2zM46 32l10-8v16zM18 30h.010M24 26c4 4 4 8 0 12"/>',vegetarisch:'<path d="M30 22c10 2 12 14 6 26-4 8-10 8-12 0-3-12-2-24 6-26zM30 22c-4-6-10-8-14-6M32 22c0-6 4-10 10-10M30 22c2-5 0-10-2-12"/>',vegan:'<path d="M12 46c0-20 14-32 40-32 0 22-10 36-30 36M12 52c6-14 16-22 30-28"/>'};
 var GERICHTE=[{id:'fleisch',name:'Fleisch'},{id:'fisch',name:'Fisch'},{id:'vegetarisch',name:'Vegetarisch'},{id:'vegan',name:'Vegan'}];
-var GAESTE=[{n:'Julia Beispiel',w:null},{n:'Max Beispiel',w:null}],akt=0;
-function gaeste(){$('#gaeste').innerHTML=GAESTE.map(function(g,i){return '<button class="gast" aria-pressed="'+(i===akt)+'" data-g="'+i+'">'+g.n+(g.w?'<em>'+g.w.name+'</em>':'')+'</button>'}).join('');
-  $$('.gast').forEach(function(b){b.onclick=function(){akt=+b.dataset.g;gaeste();runde()}})}
-function fertig(g){
-  var fu='';for(var i=0;i<8;i++){var a=i*Math.PI/4;fu+='<circle class="funke" cx="'+f(75+Math.cos(a)*62)+'" cy="'+f(75+Math.sin(a)*62)+'" r="3" fill="#B8975A"/>'}
-  var alle=GAESTE.every(function(x){return x.w});
-  s2.zeige('<svg class="teller" viewBox="0 0 150 150" aria-hidden="true">'+fu+'<g class="hüpf"><circle cx="75" cy="75" r="52" fill="#FFFFFF" stroke="#B8975A"/><circle cx="75" cy="75" r="37" fill="none" stroke="#E4DAC2"/><g transform="translate(43,43)" fill="none" stroke="#2F4A3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ESS[g.w.id]+'</g></g></svg><h3>'+g.w.name+'</h3><p>für '+g.n+'. '+(alle?'Alle Gäste haben gewählt.':'Gleich geht es mit dem nächsten Gast weiter.')+'</p><button class="knopf" id="neu2" style="margin-top:10px">Wahl ändern</button>');
-  $('#neu2').onclick=function(){g.w=null;gaeste();runde()};
-}
-var s2=new Stapel($('#stapel2'),{ja:'Das nehme ich',nein:'Lieber nicht',
-  zeichne:function(d){return '<div class="bild" style="background:var(--elfenbein)"><svg class="mot" viewBox="0 0 64 64">'+ESS[d.id]+'</svg></div><div class="txt"><div class="jahr">Hauptgang für '+GAESTE[akt].n+'</div><h3>'+d.name+'</h3><p>Gericht folgt nach Absprache mit dem Caterer.</p></div>'},
-  gewischt:function(d,r,rest){var g=GAESTE[akt];
-    if(r>0){g.w=d;gaeste();var naechster=GAESTE.findIndex(function(x){return !x.w});
-      setTimeout(function(){fertig(g);if(naechster>-1)setTimeout(function(){if(GAESTE[naechster].w)return;akt=naechster;gaeste();runde()},2200)},300);return true}
-    if(!rest)setTimeout(function(){melde('Ein Gericht braucht jeder Gast. Die Karten kommen noch einmal.');runde()},350)}});
-function runde(){var g=GAESTE[akt];s2.fuelle(g.w?[]:GERICHTE);if(g.w)fertig(g)}
-gaeste();runde();
-$$('.rund').forEach(function(b){b.onclick=function(){(b.dataset.s==='1'?s1:s2).wisch(+b.dataset.r)}});
+$('#wahl').innerHTML=['Julia Beispiel','Max Beispiel'].map(function(n,i){return '<fieldset class="gastwahl"><legend>'+n+'</legend><div class="gerichte">'+GERICHTE.map(function(g){return '<label class="gericht"><input type="radio" name="hauptgang'+i+'" id="hg'+i+g.id+'" value="'+g.id+'"><svg class="mot" viewBox="0 0 64 64">'+ESS[g.id]+'</svg><b>'+g.name+'</b><span>Gericht folgt</span><svg class="hk" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></label>'}).join('')+'</div></fieldset>'}).join('');
+$$('.rund').forEach(function(b){b.onclick=function(){s1.wisch(+b.dataset.r)}});
 
 /* ---------- Leiste: aktives Kapitel, Sprache ---------- */
 $$('.sprache button').forEach(function(b){b.onclick=function(){$$('.sprache button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});melde('Die Vorschau gibt es nur auf Deutsch. Auf der echten Seite schaltet der Knopf alle Texte um.')}});
