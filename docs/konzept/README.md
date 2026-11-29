@@ -11,3 +11,5 @@ Die Demo-Leiste oben, die Platzhalterflächen, die Demo-Schriften (Jost von Goog
 `ideen-runde-11.html` zeigt die Details aus `docs/grilling.md` Runde 11 zum Anklicken: heller Startbereich mit wachsendem Blumenkranz, eine gemeinsame Leiste, Zeitleiste mit Fotos, Wisch-Karten für „Unsere Geschichte“ und die Essenswahl, Kalender-Knopf, Rückmelde-Status, Countdown am und nach dem Hochzeitstag. Die gestrichelten „Vorschau-Schalter“ gehören nicht in die echte Seite. Schriften und Bilder kommen direkt aus `public/`.
 
 Die Vorschau beginnt mit dem Umschlag. Er ist eine Kopie aus `functions/_lib/loginseite.js` (Stand dieser Runde); das Passwort wird in der Vorschau nicht geprüft und steht nirgends in der Datei.
+
+Fotos für „Unsere Geschichte“ kommen aus dem Drive-Ordner „Website-Fotos / Unsere Geschichte“ (Dateinamen siehe `docs/grilling.md` R11.17) und werden mit `tools/bilder.py --name geschichte` aufbereitet.
