@@ -5,3 +5,7 @@
 **Gewählt: Konzept 4 „Mischung“, Animationsstufe „dezent“** (ADR 0005). Für die Umsetzung zählen Konzept 4 und alles, was Konzept 4 aus Konzept 1 übernimmt (Kapitel, waagrechte Zeitleiste, Parallax, Fächer-Galerie, schwebende Rückmelde-Pille). Konzept 2 und 3 sowie die Stufen „verspielt“/„wenig“ sind nur Vergleich – „wenig“ bleibt aber als Verhalten bei `prefers-reduced-motion` erhalten.
 
 Die Demo-Leiste oben, die Platzhalterflächen, die Demo-Schriften (Jost von Google Fonts) und das Demo-Formular gehören **nicht** in die echte Seite (dort: selbst gehostete Schriften, echte Fotos, echtes Formular).
+
+## Ideen-Vorschau Runde 11
+
+`ideen-runde-11.html` zeigt die Details aus `docs/grilling.md` Runde 11 zum Anklicken: heller Startbereich mit wachsendem Blumenkranz, eine gemeinsame Leiste, Zeitleiste mit Fotos, Wisch-Karten für „Unsere Geschichte“ und die Essenswahl, Kalender-Knopf, Rückmelde-Status, Countdown am und nach dem Hochzeitstag. Die gestrichelten „Vorschau-Schalter“ gehören nicht in die echte Seite. Schriften und Bilder kommen direkt aus `public/`.
