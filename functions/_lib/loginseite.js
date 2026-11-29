@@ -183,39 +183,43 @@ const FONTS = [
 const CSS = `${FONTS}
 :root{
   /* ===== Farben der Login-Seite – alle an dieser einen Stelle (zum Austauschen) ===== */
-  --seite:#faf7f2;            /* Hintergrund (Cremeweiß, wie --bg der Website) */
-  --seite-licht:#fffdf8;      /* heller Schein in der Mitte */
-  --text:#2b2a28;             /* Schrift (wie --text der Website) */
-  --text-leise:#6f6a62;       /* Nebentext, 5,2:1 auf Karte */
-  --gold:#b08d57;             /* feine Linien/Ornamente (nicht für Text) */
-  --gold-text:#7e5f28;        /* Gold als Schrift, 5,7:1 auf Karte */
-  --fokus:#6d5639;            /* Fokusrahmen, ≥ 3:1 auf Creme */
-  --fehler:#a3362b;
-  --schatten:#3a3324;         /* Schattenfarbe für Umschlag, Siegel, Karte */
+  /* Regeln weiter unten verwenden nur diese Custom Properties (keine Hexwerte). */
+  --seite:#fefdf9;            /* Hintergrund (cremeweiß, wie --cream der Website) */
+  --seite-licht:#ffffff;      /* heller Schein in der Mitte */
+  --text:#2a2b26;             /* Schrift (wie --ink der Website) */
+  --text-leise:#5d5f57;       /* Nebentext, ≥ 6:1 auf Karte */
+  --gold:#b8975a;             /* feine Linien/Ornamente (nicht für Text) */
+  --gold-text:#7e5f28;        /* Gold als Schrift, 5,6:1 auf Karte */
+  --fokus:#7e5f28;            /* Fokusrahmen, ≥ 3:1 auf Creme */
+  --fehler:#9b2f25;
+  --schatten:#2a2414;         /* Schattenfarbe für Umschlag, Siegel, Karte */
+  --blatt:#7e9672;            /* Salbeiblätter im Ornament auf der Karte */
   /* Umschlag */
-  --env-papier:#f7f0e0;
-  --env-schatten:#e7dbc2;
-  --env-kante:#cdbb95;
-  /* Futter (Innenseite): Champagner mit feinem Salbei-/Goldmuster */
-  --futter-grund:#f1e6cc;
-  --futter-linie:#c9a96a;
-  --futter-punkt:#93a585;
-  /* Wachssiegel: Salbei-/Olivgrün mit kräftigem Goldschimmer */
-  --wachs-hell:#b3c39a;
-  --wachs:#6f8158;
-  --wachs-dunkel:#3d4b2f;
-  --wachs-glanz:#f2d58c;
-  --glanz-staerke:.8;
+  --env-papier:#fbf6ea;
+  --env-schatten:#eee4cf;
+  --env-kante:#d3c29c;
+  /* Futter (Innenseite): Champagner mit feinem Salbeimuster und Goldpunkten */
+  --futter-grund:#f3ead3;
+  --futter-linie:#a3a77a;
+  --futter-punkt:#b8975a;
+  /* Wachssiegel „Salbei“ (Licht / Grund / Schatten / Schimmer)
+     Alternative „Gold“: --wachs-hell:#f7e6b4; --wachs:#c6a55e; --wachs-dunkel:#6b6630; --wachs-glanz:#fff4d2; --glanz-staerke:.55 */
+  --wachs-hell:#d6dbb0;
+  --wachs:#8a9a6b;
+  --wachs-dunkel:#46512e;
+  --wachs-glanz:#f3d98f;
+  --glanz-staerke:.75;
   /* Karte */
   --karte:#fffcf4;
   --karte-linie:#c9a96a;
   --feld:#ffffff;
-  --feld-rand:#8f877b;        /* ≥ 3:1 zu Weiß */
-  /* Button: hell mit goldenem Rand, dunkle Schrift */
-  --btn-grund:#fbf3e1;
-  --btn-grund-hover:#f3e5c4;
-  --btn-rand:#9c7a45;
-  --btn-text:#2b2a28;
+  --feld-rand:#9a927f;        /* ≥ 3:1 zu Weiß */
+  /* Button – Palette 1 der Website: weiß, Goldrahmen + innere Goldlinie, dunkle Schrift */
+  --btn-grund:#ffffff;
+  --btn-grund-hover:#fbf5e6;
+  --btn-rand:#a07f42;
+  --btn-innenlinie:#b8975a;
+  --btn-text:#2a2b26;
   /* ===== Maße ===== */
   --env-w:min(88vw,500px,max(280px,calc((100vh - 150px) * .73)));
   --env-h:calc(var(--env-w) / 1.4211);
@@ -283,20 +287,20 @@ a{color:inherit}
 
 /* Karte */
 .letter{position:absolute;z-index:2;left:5%;top:5%;width:90%;transition:transform .8s cubic-bezier(.3,.1,.2,1),opacity .4s ease;color:var(--text)}
-.letter-sheet{position:relative;--lr:3px;filter:drop-shadow(0 1px 1px rgba(58,51,36,.10)) drop-shadow(0 14px 22px rgba(58,51,36,.2))}
+.letter-sheet{position:relative;--lr:3px;filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--schatten) 10%,transparent)) drop-shadow(0 14px 22px color-mix(in srgb,var(--schatten) 20%,transparent))}
 .letter-top,.letter-fold{background-color:var(--karte)}
 .letter-top{position:relative;min-height:calc(var(--env-h) * .86);display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;padding:16px 18px;
-  border-radius:var(--lr) var(--lr) 0 0;background-image:radial-gradient(140% 100% at 50% 0%,rgba(255,255,255,.7),transparent 60%)}
+  border-radius:var(--lr) var(--lr) 0 0;background-image:radial-gradient(140% 100% at 50% 0%,color-mix(in srgb,var(--seite-licht) 70%,transparent),transparent 60%)}
 .stage .letter-top{border-radius:var(--lr)}
 .letter-top::before{content:"";position:absolute;inset:8px;border:1px solid var(--karte-linie);pointer-events:none}
 .l-eyebrow{font-size:clamp(.62rem,1.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-text)}
 .l-names{font-family:var(--serif);font-size:calc(var(--env-w) * .1);line-height:1.05;font-weight:500;letter-spacing:.005em}
 .l-names .amp{font-style:italic;color:var(--gold-text);padding:0 .04em}
-.l-rule{width:48px;height:1px;background:var(--karte-linie);margin:4px 0}
+.l-sprig{width:96px;height:auto;aspect-ratio:240/20;margin:2px 0;--orn-bg:var(--karte)}
 .l-date{font-family:var(--serif);font-size:max(1rem,calc(var(--env-w) * .044));letter-spacing:.05em;font-weight:500}
 .l-place{font-size:clamp(.72rem,1.9vw,.8rem);color:var(--text-leise);letter-spacing:.04em}
-.letter-fold{border-radius:0 0 var(--lr) var(--lr);border-top:1px dashed rgba(126,95,40,.4);padding:10px clamp(16px,4vw,28px) 22px;display:grid;gap:12px;
-  background-image:linear-gradient(180deg,rgba(58,51,36,.05),transparent 26px);
+.letter-fold{border-radius:0 0 var(--lr) var(--lr);border-top:1px dashed color-mix(in srgb,var(--gold-text) 40%,transparent);padding:10px clamp(16px,4vw,28px) 22px;display:grid;gap:12px;
+  background-image:linear-gradient(180deg,color-mix(in srgb,var(--schatten) 5%,transparent),transparent 26px);
   transform-origin:50% 0;transform:perspective(900px) rotateX(-90deg);opacity:0;visibility:hidden;
   transition:transform .55s cubic-bezier(.3,.1,.2,1) .25s,opacity .3s ease .25s,visibility 0s linear .25s}
 .letter.docked .letter-fold{transform:none;opacity:1;visibility:visible}
@@ -310,15 +314,15 @@ a{color:inherit}
 form{display:grid;gap:10px;margin:0}
 label{font-weight:600;font-size:.9rem;color:var(--text)}
 .l-hint{font-size:.875rem;color:var(--text-leise);margin-top:-6px;line-height:1.45}
-.pw{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--feld-rand);border-radius:4px;background:var(--feld);color:var(--text);font:inherit;font-size:1rem}
+.pw{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--feld-rand);border-radius:2px;background:var(--feld);color:var(--text);font:inherit;font-size:1rem}
 .pw:focus{outline:2px solid var(--fokus);outline-offset:1px}
 .pw[aria-invalid="true"]{border-color:var(--fehler)}
 .l-error{color:var(--fehler);font-size:.875rem;font-weight:600;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
 .l-error svg{width:16px;height:16px;flex:none;margin-top:1px}
-.l-submit{margin-top:4px;min-height:48px;width:100%;border:1px solid var(--btn-rand);border-radius:4px;background:var(--btn-grund);color:var(--btn-text);
-  font:inherit;font-weight:600;letter-spacing:.06em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;
-  box-shadow:inset 0 0 0 3px var(--karte),inset 0 0 0 4px rgba(176,141,87,.35);transition:background-color .2s}
-.l-submit:hover{background:var(--btn-grund-hover)}
+.l-submit{margin-top:4px;min-height:48px;width:100%;border:1px solid var(--btn-rand);border-radius:2px;background:var(--btn-grund);color:var(--btn-text);
+  font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;
+  box-shadow:inset 0 0 0 3px var(--btn-grund),inset 0 0 0 4px var(--btn-innenlinie);transition:background-color .2s,box-shadow .2s}
+.l-submit:hover{background:var(--btn-grund-hover);box-shadow:inset 0 0 0 3px var(--btn-grund-hover),inset 0 0 0 4px var(--btn-innenlinie)}
 .l-submit svg{width:18px;height:18px;flex:none}
 .letter.sendet .letter-sheet{opacity:.6;transform:scale(.985);transition:opacity .3s ease,transform .3s ease}
 .letter.fehler .letter-sheet{animation:shake .45s .15s}
@@ -365,8 +369,10 @@ const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <radialGradient id="waxG" cx="36%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--wachs-hell)"/><stop offset=".5" style="stop-color:var(--wachs)"/><stop offset="1" style="stop-color:var(--wachs-dunkel)"/></radialGradient>
 <radialGradient id="waxPress" cx="62%" cy="68%" r="70%"><stop offset="0" style="stop-color:var(--wachs-hell)" stop-opacity=".55"/><stop offset=".6" style="stop-color:var(--wachs)"/><stop offset="1" style="stop-color:var(--wachs-dunkel)"/></radialGradient>
 <linearGradient id="waxSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--wachs-glanz)" stop-opacity="1"/><stop offset=".3" style="stop-color:var(--wachs-glanz)" stop-opacity=".35"/><stop offset=".55" style="stop-color:var(--wachs-glanz)" stop-opacity="0"/><stop offset=".8" style="stop-color:var(--wachs-glanz)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--wachs-glanz)" stop-opacity=".6"/></linearGradient>
-<radialGradient id="waxGloss" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="waxGloss" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--seite-licht)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--seite-licht)" stop-opacity="0"/></radialGradient>
 <filter id="waxBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+<symbol id="blatt" viewBox="0 -6 24 12"><path d="M0 0C5-6 17-7 24 0C17 7 5 6 0 0Z"/></symbol>
+<symbol id="ornament" viewBox="0 0 240 20"><path d="M0 10H84M156 10H240" style="fill:none;stroke:var(--gold);stroke-width:1"/><use href="#blatt" x="88" y="4.5" width="17" height="8.5" transform="rotate(-24 96 9)" style="fill:var(--blatt)"/><use href="#blatt" x="135" y="4.5" width="17" height="8.5" transform="rotate(204 144 10)" style="fill:var(--blatt)"/><rect x="116" y="6" width="8" height="8" transform="rotate(45 120 10)" style="fill:var(--orn-bg);stroke:var(--gold);stroke-width:1"/></symbol>
 </defs></svg>`;
 
 const UMSCHLAG_TEILE = {
@@ -460,7 +466,8 @@ export function loginSeite({ sprache = "de", siteTitel, next = "/", fehler = fal
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#fefdf9">
+<meta name="color-scheme" content="light">
 <title>${titel}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -487,7 +494,7 @@ ${UMSCHLAG_TEILE.vorn}
 <div class="letter-top">
 <p class="l-eyebrow">${tx.einladung}</p>
 <h1 class="l-names">${name1} <span class="amp">&amp;</span> ${name2}</h1>
-<span class="l-rule" aria-hidden="true"></span>
+<svg class="l-sprig" viewBox="0 0 240 20" aria-hidden="true" focusable="false"><use href="#ornament"/></svg>
 <p class="l-date">${HOCHZEIT.datum[lang]}</p>
 <p class="l-place">${escapeHtml(HOCHZEIT.ort)}</p>
 </div>
