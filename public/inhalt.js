@@ -64,10 +64,23 @@ window.INHALT = {
     // Optional bei jedem Foto: ausschnitt: "oben" | "mitte" | "unten" oder z. B. "50% 30%"
     //   = welcher Teil sichtbar bleibt, wenn das Foto zugeschnitten angezeigt wird (z. B. Gesichter).
     // Hauptbild im Startbereich (über bzw. neben euren Namen). Am besten ein Hochformat-Foto.
+    // zoom (optional, nur Hauptbild): 1 = ganzes Foto in der Breite, 1.5 = 1,5-fach vergrößert.
+    //   Zusammen mit "ausschnitt" lässt sich so eine Personengruppe mittig in den Bogen setzen
+    //   ("0% …" = linker Bildrand, "100% …" = rechter Bildrand, zweite Zahl = oben/unten).
     hauptbild: {
-      datei: "steg-hund", ausschnitt: "50% 70%",
+      datei: "steg-hund", ausschnitt: "0% 60%", zoom: 1.45,
       alt: { de: "Julia und Viktor mit ihrem Hund auf dem Steg am See", ro: "Julia și Viktor cu câinele lor pe ponton, la lac", en: "Julia and Viktor with their dog on the jetty by the lake" }
     },
+    // Optional: sehr helles, dezentes Hintergrundfoto hinter dem Startbereich (leer = keins)
+    startHintergrund: { datei: "moarhof-panorama-abend", ausschnitt: "50% 60%" },
+    // Weitere Hauptbilder NUR zum Vergleichen: Adresse mit ?hauptbild=kuss-see aufrufen
+    // (zurück mit ?hauptbild=steg-hund). Für Gäste gilt immer "hauptbild" oben.
+    hauptbildVorschau: [
+      {
+        datei: "kuss-see", ausschnitt: "50% 30%", zoom: 1,
+        alt: { de: "Ein Kuss am See, im Hintergrund die Berge", ro: "Un sărut la lac, cu munții în fundal", en: "A kiss by the lake with the mountains behind them" }
+      }
+    ],
     // Breite Bildbänder zwischen den Abschnitten (am besten Querformat-Fotos).
     // "nachAbschnitt" = nach welchem Abschnitt das Band erscheint:
     //   "start", "begruessung", "galerie", "ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt"
@@ -95,7 +108,7 @@ window.INHALT = {
     ]
   },
 
-  // Optional: Save-the-Date-Video direkt unter der Startansicht.
+  // Optional: Save-the-Date-Video ganz unten auf der Seite (letzter Abschnitt vor der Fußzeile).
   // anzeigen: false = Video komplett ausblenden. Datei in public/media/ ablegen.
   // Startet nur per Klick (kein Autoplay). Solange die Datei fehlt, erscheint „Video folgt“.
   // Zum Vergleich in der Vorschau: Adresse mit ?video=0 (ohne) bzw. ?video=1 (mit) aufrufen.
@@ -125,16 +138,20 @@ window.INHALT = {
   // Tagesablauf. Reihenfolge = Reihenfolge auf der Seite.
   // "zeit" ist eine Uhrzeit ("14:00") oder ein Text in drei Sprachen (z. B. „Später am Abend“).
   // "ort" und "beschreibung" dürfen leer bleiben ("").
-  // hervorheben: true → der Punkt bekommt eine gefüllte Salbei-Raute (für die Höhepunkte des Tages).
+  // hervorheben: true → der Punkt wird etwas größer dargestellt (für die Höhepunkte des Tages).
+  // "icon" = kleine Zeichnung im Kreis: "ankunft", "trauung", "sekt", "torte", "platz", "essen",
+  //   "tanz", "snack", "ende" (leer oder unbekannt = Raute statt Zeichnung).
   ablauf: [
     {
       zeit: "13:30",
+      icon: "ankunft",
       titel: { de: "Ankunft der Gäste", ro: "Sosirea invitaților", en: "Guests arrive" },
       ort: "Moarhof Samerberg",
       beschreibung: ""
     },
     {
       zeit: "14:00",
+      icon: "trauung",
       titel: { de: "Freie Trauung", ro: "Ceremonia de cununie", en: "Wedding ceremony" },
       ort: "",
       beschreibung: "",
@@ -142,49 +159,64 @@ window.INHALT = {
     },
     {
       zeit: "15:00",
+      icon: "sekt",
       titel: { de: "Sektempfang", ro: "Cocktail de bun venit", en: "Drinks reception" },
       ort: "",
       beschreibung: ""
     },
     {
       zeit: "16:00",
+      icon: "torte",
       titel: { de: "Anschnitt der Hochzeitstorte", ro: "Tăierea tortului de nuntă", en: "Cutting the wedding cake" },
       ort: "",
       beschreibung: { de: "Mit Kaffee & Kuchen.", ro: "Cu cafea și prăjituri.", en: "With coffee and cake." }
     },
     {
       zeit: "18:00",
+      icon: "platz",
       titel: { de: "Platz nehmen zum Abendessen", ro: "Așezarea la mese", en: "Taking our seats for dinner" },
       ort: "",
       beschreibung: ""
     },
     {
       zeit: "18:30",
+      icon: "essen",
       titel: { de: "Abendessen", ro: "Cina", en: "Dinner" },
       ort: "",
       beschreibung: ""
     },
     {
       zeit: "21:00",
+      icon: "tanz",
       titel: { de: "Eröffnungstanz & Party", ro: "Dansul mirilor și petrecerea", en: "First dance & party" },
       ort: "",
       beschreibung: {
-        de: "Wir eröffnen die Tanzfläche – danach wird gefeiert, open end.",
-        ro: "Deschidem ringul de dans – apoi petrecem fără oră de final.",
-        en: "We'll open the dance floor – then the party goes on with no set end time."
+        de: "Wir eröffnen die Tanzfläche – danach wird gefeiert.",
+        ro: "Deschidem ringul de dans – apoi petrecem împreună.",
+        en: "We'll open the dance floor – and then the party begins."
       },
       hervorheben: true
     },
     {
       zeit: { de: "Später am Abend", ro: "Mai târziu în noapte", en: "Later in the evening" },
+      icon: "snack",
       titel: { de: "Mitternachtssnack", ro: "Gustarea de la miezul nopții", en: "Midnight snack" },
+      ort: "",
+      beschreibung: ""
+    },
+    {
+      zeit: "02:00",
+      icon: "ende",
+      titel: { de: "Ende der Feier", ro: "Încheierea petrecerii", en: "End of the celebration" },
       ort: "",
       beschreibung: ""
     }
   ],
 
-  // Orte. "karteUrl" ist ein Link zu Google Maps oder OpenStreetMap
-  // (es wird KEINE Karte eingebettet, nur verlinkt).
+  // Ort. "karteUrl" ist ein Link zu Google Maps oder OpenStreetMap – daraus wird der Button
+  // „Route planen“ (es wird KEINE Karte eingebettet, nur verlinkt). Daneben: „Adresse kopieren“.
+  // "bilder" (optional) = Fotos der Location, gleiches Format wie bei der Galerie:
+  //   [{ datei: "moarhof-01", alt: { de: "…", ro: "…", en: "…" } }]  – leer = ausgeblendet.
   orte: [
     {
       name: "Moarhof Samerberg",
@@ -194,43 +226,81 @@ window.INHALT = {
         ro: "Atât ceremonia, cât și petrecerea au loc aici – în regiunea Chiemgau, Bavaria Superioară.",
         en: "Both the ceremony and the celebration take place here – in the Chiemgau region of Upper Bavaria."
       },
-      karteUrl: "https://www.google.com/maps/search/?api=1&query=Moarhof+Samerberg+Ro%C3%9Fholzen+2+83122+Samerberg"
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=Moarhof+Samerberg+Ro%C3%9Fholzen+2+83122+Samerberg",
+      // "titel" = kurze Bildunterschrift, "alt" = Bildbeschreibung (leer = Bildunterschrift wird genutzt)
+      bilder: [
+        {
+          datei: "moarhof-scheune", ausschnitt: "50% 60%",
+          titel: { de: "Die Hofscheune", ro: "Hambarul", en: "The barn" },
+          alt: { de: "Die Hofscheune des Moarhofs von außen, daneben der Kirchturm", ro: "Hambarul de la Moarhof văzut din exterior, alături de turla bisericii", en: "The Moarhof barn from outside, with the church tower beside it" }
+        },
+        {
+          datei: "moarhof-trauplatz",
+          titel: { de: "Trauplatz unter dem Apfelbaum", ro: "Locul ceremoniei, sub măr", en: "Ceremony spot under the apple tree" },
+          alt: { de: "Der Trauplatz unter dem Apfelbaum mit Blumenbogen und Bänken, hier findet die freie Trauung statt", ro: "Locul ceremoniei sub măr, cu arcadă florală și bănci – aici are loc ceremonia", en: "The ceremony spot under the apple tree with a flower arch and benches – this is where the ceremony takes place" }
+        },
+        {
+          datei: "moarhof-tenne",
+          titel: { de: "Die Tenne", ro: "Sala din șură", en: "The threshing hall" },
+          alt: { de: "Die festlich gedeckte Tenne mit Holzbalken, hier wird gefeiert und gegessen", ro: "Sala din șură, cu grinzi de lemn și mese festive – aici are loc cina și petrecerea", en: "The festively laid threshing hall with wooden beams, where we'll dine and celebrate" }
+        },
+        {
+          datei: "moarhof-apfelbaumgarten",
+          titel: { de: "Apfelbaumgarten", ro: "Livada de meri", en: "Apple orchard" },
+          alt: { de: "Der Apfelbaumgarten mit Stehtischen und Sonnenschirmen, im Hintergrund die Berge", ro: "Livada de meri cu mese înalte și umbrele, cu munții în fundal", en: "The apple orchard with standing tables and parasols, mountains in the background" }
+        },
+        {
+          datei: "moarhof-stubn",
+          titel: { de: "Die Stubn", ro: "Stube-ul", en: "The Stubn" },
+          alt: { de: "Die gemütliche Stubn mit Steinwand und Holztischen", ro: "Stube-ul primitor, cu perete de piatră și mese de lemn", en: "The cosy Stubn with a stone wall and wooden tables" }
+        }
+      ],
+      bilderNachweis: "Fotos Location: Moarhof Samerberg · Landschaft: Rainer Nitzsche"
     }
   ],
-
-  // Anfahrt – jeder Punkt optional.
-  anfahrt: {
-    auto: {
-      de: "Navigationsziel: „Roßholzen 2, 83122 Samerberg“. Weitere Hinweise folgen.",
-      ro: "Destinația pentru navigație: „Roßholzen 2, 83122 Samerberg”. Alte indicații urmează.",
-      en: "Sat nav destination: “Roßholzen 2, 83122 Samerberg”. Further directions to follow."
-    },
-    bahn: {
-      de: "Der nächste größere Bahnhof ist Rosenheim, von dort geht es mit dem Taxi weiter. Details folgen.",
-      ro: "Cea mai apropiată gară mai mare este Rosenheim, iar de acolo continuați cu taxiul. Detaliile urmează.",
-      en: "The nearest major train station is Rosenheim; from there, continue by taxi. Details to follow."
-    },
-    parken: {
-      de: "Infos zum Parken folgen.",
-      ro: "Informațiile despre parcare urmează.",
-      en: "Parking information to follow."
-    }
-  },
+  // Optional: dezentes, stark aufgehelltes Hintergrundfoto für den Abschnitt „Ort“
+  // (z. B. die Location von außen). Leeres "datei" = kein Hintergrundbild.
+  ortBild: { datei: "moarhof-samerberg-landschaft", ausschnitt: "50% 72%" },
 
   // Hotels / Unterkünfte. Alles außer "name" ist optional.
   // "buchenBis" z. B. "2027-03-01" (wird als Datum in der jeweiligen Sprache angezeigt).
   // "hinweis" = kurzer Zusatz auf der Karte (optional).
+  // "karteUrl" = Link zu Google Maps (Button „Route planen“), "url" = Website des Hotels.
   hotels: [
     {
       name: "Hotel Hofwirt",
       adresse: "Marktplatz 5, 83115 Neubeuern",
       entfernung: { de: "ca. 7 Minuten mit dem Auto", ro: "aprox. 7 minute cu mașina", en: "approx. 7 minutes by car" },
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Hofwirt+Neubeuern",
       preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
+    },
+    {
+      name: "Hotel Ariadne",
+      adresse: "Kirchenweg 38, 83026 Rosenheim",
+      entfernung: "",
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Ariadne+Rosenheim",
+      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
+    },
+    {
+      name: "Holiday Inn Express Rosenheim",
+      adresse: "Gießereistraße 2, 83022 Rosenheim",
+      entfernung: "",
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Express+Rosenheim",
+      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "",
+      hinweis: { de: "Nahe am Bahnhof Rosenheim.", ro: "Aproape de gara din Rosenheim.", en: "Close to Rosenheim station." }
     },
     {
       name: "TRYP by Wyndham Rosenheim",
       adresse: "Brixstraße 3, 83022 Rosenheim",
       entfernung: { de: "ca. 22 Minuten mit dem Auto", ro: "aprox. 22 de minute cu mașina", en: "approx. 22 minutes by car" },
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=TRYP+by+Wyndham+Rosenheim",
+      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
+    },
+    {
+      name: "MyHotel Rosenheim",
+      adresse: "Rosenheim",
+      entfernung: "",
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=MyHotel+Rosenheim",
       preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
     }
   ],
@@ -298,9 +368,9 @@ window.INHALT = {
     {
       frage: { de: "Wie kommen wir zum Moarhof?", ro: "Cum ajungem la Moarhof?", en: "How do we get to the Moarhof?" },
       antwort: {
-        de: "Mit dem Auto: Navigationsziel „Roßholzen 2, 83122 Samerberg“. Mit der Bahn bis Rosenheim, von dort weiter mit dem Taxi. Mehr dazu unter „Orte & Anfahrt“.",
-        ro: "Cu mașina: destinația pentru navigație este „Roßholzen 2, 83122 Samerberg”. Cu trenul până la Rosenheim, apoi mai departe cu taxiul. Mai multe găsiți la „Locații și acces”.",
-        en: "By car: set your sat nav to “Roßholzen 2, 83122 Samerberg”. By train: travel to Rosenheim, then continue by taxi. More under “Venues & Travel”."
+        de: "Mit dem Auto: Navigationsziel „Roßholzen 2, 83122 Samerberg“. Mit der Bahn bis Rosenheim, von dort weiter mit dem Taxi. Adresse und Route findet ihr unter „Ort“.",
+        ro: "Cu mașina: destinația pentru navigație este „Roßholzen 2, 83122 Samerberg”. Cu trenul până la Rosenheim, apoi mai departe cu taxiul. Adresa și traseul le găsiți la „Locația”.",
+        en: "By car: set your sat nav to “Roßholzen 2, 83122 Samerberg”. By train: travel to Rosenheim, then continue by taxi. You’ll find the address and route under “Venue”."
       }
     },
     {
@@ -317,7 +387,11 @@ window.INHALT = {
         ro: "Putem face fotografii în timpul ceremoniei?",
         en: "May we take photos during the ceremony?"
       },
-      antwort: { de: "Antwort folgt.", ro: "Răspunsul urmează.", en: "Answer to follow." }
+      antwort: {
+        de: "Unser Fotograf ist vor Ort und hält den Tag für uns fest. Ihr dürft selbstverständlich auch selbst Fotos machen – während der Trauung bitte nur von eurem Platz aus, ohne herumzulaufen.",
+        ro: "Fotograful nostru va fi prezent și va surprinde ziua pentru noi. Desigur, puteți face și voi fotografii – în timpul ceremoniei vă rugăm doar de pe locul vostru, fără să vă plimbați.",
+        en: "Our photographer will be there to capture the day for us. You're of course welcome to take photos yourselves – during the ceremony, please only from your seat, without walking around."
+      }
     }
   ],
 
@@ -325,16 +399,16 @@ window.INHALT = {
   // Leeres telefon/email = wird nicht angezeigt. hervorheben: true = eigene, größere Karte oben.
   kontakte: [
     { rolle: { de: "Brautpaar", ro: "Mirii", en: "The couple" }, name: "Julia & Viktor", telefon: "", email: "juvizimmermann@gmail.com", hervorheben: true },
-    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena", telefon: "", email: "" }
+    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp Ghiță", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena Reitzle", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena Keller", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", telefon: "", email: "" }
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Kontakt“ (leer = ausgeblendet).
   kontakteHinweis: {
-    de: "Ihr plant eine Überraschung oder einen Programmbeitrag? Unsere Trauzeugen helfen gern. Kontaktdaten folgen.",
-    ro: "Pregătiți o surpriză sau o contribuție la program? Martorii noștri vă ajută cu drag. Datele de contact urmează.",
-    en: "Planning a surprise or a contribution to the programme? Our best man and maids of honour are happy to help. Contact details to follow."
+    de: "Ihr plant eine Überraschung oder möchtet etwas zum Programm beitragen? Bitte stimmt euch direkt mit unseren Trauzeugen ab – wir lassen uns gern überraschen.",
+    ro: "Pregătiți o surpriză sau doriți să contribuiți la program? Vă rugăm să vă înțelegeți direct cu martorii noștri – ne lăsăm cu drag surprinși.",
+    en: "Planning a surprise or would you like to contribute to the programme? Please get in touch with our best man and maids of honour directly – we'd love to be surprised."
   },
 
   // Datenschutz-Seite (/datenschutz.html): wer verantwortlich ist und wie man euch erreicht.

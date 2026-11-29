@@ -44,7 +44,7 @@ const daten = () => ({
     { name: "Ida", kommt: true, altersgruppe: "0-2" },
   ],
   musikwunsch: "Abba",
-  programmbeitrag: "Diashow",
+  programmbeitrag: "Diashow", // alter Client – wird verworfen
   nachricht: "Bis bald",
   website: "",
 });
@@ -65,7 +65,7 @@ test("anlegen, lesen, ändern", async () => {
   assert.equal(gelesen.personen[1].altersgruppe, "3-10");
   assert.equal(gelesen.personen[1].hauptgang, "kinder");
   assert.equal(gelesen.personen[2].hauptgang, "");
-  assert.equal(gelesen.programmbeitrag, "Diashow");
+  assert.equal("programmbeitrag" in gelesen, false);
   assert.equal(gelesen.musikwunsch, "Abba");
   assert.equal("anzeige" in gelesen.personen[0], false);
   assert.deepEqual(gelesen.personen[0].unvertraeglichkeiten, ["laktose"]);
@@ -212,7 +212,7 @@ test("Upsert-Payload enthält deutsche Anzeige-Labels", async () => {
     { altersgruppe: "Kind (3–10 Jahre)", hauptgang: "Kindermenü", unvertraeglichkeiten: "" },
     { altersgruppe: "Kleinkind (0–2 Jahre)", hauptgang: "", unvertraeglichkeiten: "" },
   ]);
-  assert.equal(payload.programmbeitrag, "Diashow");
+  assert.equal("programmbeitrag" in payload, false); // erreicht die Tabelle nicht
   assert.match(payload.aktualisiert, /^\d{4}-\d{2}-\d{2}T/);
 });
 

@@ -134,7 +134,7 @@ const rsvp = (extra = {}) => ({
     { name: "Ida", kommt: true, altersgruppe: "0-2", hauptgang: "", unvertraeglichkeiten: [], hinweise: "",
       anzeige: { altersgruppe: "Kleinkind (0–2 Jahre)", hauptgang: "", unvertraeglichkeiten: "" } },
   ],
-  musikwunsch: "Abba", programmbeitrag: "Rede", nachricht: "Hallo",
+  musikwunsch: "Abba", nachricht: "Hallo",
   ...extra,
 });
 
@@ -179,9 +179,10 @@ test("Code.gs: Token, upsert, get (ohne Anzeige-Labels), Antworten-Zeilen", () =
   assert.deepEqual(post({ token: "t", action: "get", id: ID }), { ok: true, rsvp: erwartet });
 
   const a = blaetter.Antworten.zellen;
-  assert.equal(a[0][14], "Zuordnung");
-  assert.deepEqual(a[1].slice(5, 15), ["Erika", "ja", "Erwachsene Person", "Fisch", "Gluten", "", "Abba", "Rede", "Hallo", "kein Abgleich"]);
-  assert.deepEqual(a[2].slice(5, 15), ["Ida", "ja", "Kleinkind (0–2 Jahre)", "", "", "", "", "", "", "kein Abgleich"]);
+  assert.equal(a[0][13], "Zuordnung");
+  assert.deepEqual(a[1].slice(5, 14), ["Erika", "ja", "Erwachsene Person", "Fisch", "Gluten", "", "Abba", "Hallo", "kein Abgleich"]);
+  assert.deepEqual(a[2].slice(5, 14), ["Ida", "ja", "Kleinkind (0–2 Jahre)", "", "", "", "", "", "kein Abgleich"]);
+  assert.equal(a[0].includes("Programmbeitrag"), false);
   assert.match(mails[0].betreff, /^Neue Rückmeldung/);
   assert.match(mails[0].text, /Erika: kommt \(Erwachsene Person; Fisch; Gluten\) – Gästeliste: kein Abgleich/);
 });
@@ -274,7 +275,7 @@ test("Parallele Liste: Aufbau, Reihenfolge, Haushalt nur in erster Zeile, Antwor
   assert.equal(g[1][10], "Sellerie");
   assert.deepEqual(abschnitt(blaetter)[0][0], "– keine –");
   // Zuordnung in Antworten
-  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["Zeile 6", "Zeile 7", "Zeile 8", "Zeile 9"]);
+  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[13]), ["Zeile 6", "Zeile 7", "Zeile 8", "Zeile 9"]);
 
   // Farben: Antwort-Spalte, Haushalte abwechselnd
   const f = blaetter[P].hintergruende;
@@ -313,7 +314,7 @@ test("Nicht gefundene und mehrdeutige Personen: unterer Abschnitt + Bitte zuordn
   assert.equal(v.c, 7);
   assert.deepEqual([...v.v.liste], ["Erika Muster (Zeile 6)", "Erika Muster (Zeile 7)", "– nicht in der Gästeliste –"]);
   assert.deepEqual(gastZeilen(blaetter).map((x) => x[5]), ["ausstehend", "ausstehend"]);
-  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["bitte zuordnen", "bitte zuordnen"]);
+  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[13]), ["bitte zuordnen", "bitte zuordnen"]);
 });
 
 test("Manuelle Zuordnung per Dropdown hat Vorrang und überlebt erneuten upsert", () => {
@@ -330,7 +331,7 @@ test("Manuelle Zuordnung per Dropdown hat Vorrang und überlebt erneuten upsert"
   assert.equal(g.find((x) => x[13] === 10)[5], "Zusage");
   assert.equal(g.find((x) => x[13] === 6)[5], "Zusage");
   assert.deepEqual(abschnitt(blaetter).map((x) => [x[0], x[1]]), [["Gast von", "Paul"]]);
-  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["Zeile 10", "Zeile 6", "nicht in der Gästeliste"]);
+  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[13]), ["Zeile 10", "Zeile 6", "nicht in der Gästeliste"]);
 
   // erneuter upsert (Reihenfolge geändert, Erika entfernt): Auswahl bleibt erhalten
   upsert(rsvp({ personen: [person("Gast von Paul", false), person("Pauli", false)] }));
@@ -360,7 +361,7 @@ test("Mehrere Rückmeldungen für denselben Gast: neueste gewinnt, Konflikt verm
   assert.equal(z.length, 1);
   assert.equal(z[0][1], ID);
   assert.match(z[0][5], /^Konflikt: Paul Berger \(Zeile 10\) steht auch in der neueren Rückmeldung von „Zweite“/);
-  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[14]), ["bitte zuordnen", "Zeile 10"]);
+  assert.deepEqual(blaetter.Antworten.zellen.slice(1).map((x) => x[13]), ["bitte zuordnen", "Zeile 10"]);
 });
 
 test("Fehlendes Gäste-Blatt: übersprungen, einmal vermerkt; manuelle Auswahl bleibt", () => {

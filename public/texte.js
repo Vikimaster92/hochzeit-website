@@ -28,8 +28,8 @@ window.TEXTE = {
     },
     nav: {
       label: "Hauptnavigation",
-      start: "Start", galerie: "Galerie", ablauf: "Ablauf", orte: "Orte & Anfahrt", hotels: "Hotels", infos: "Infos",
-      faq: "FAQ", fotos: "Fotos", kontakt: "Kontakt", rueckmeldung: "Rückmeldung"
+      start: "Start", galerie: "Galerie", ablauf: "Ablauf", orte: "Ort", hotels: "Hotels", infos: "Infos",
+      faq: "FAQ", fotos: "Fotos", kontakt: "Kontakt", video: "Video", rueckmeldung: "Rückmeldung"
     },
     hero: {
       vorzeile: "Wir heiraten",
@@ -55,18 +55,22 @@ window.TEXTE = {
       begruessung: "Begrüßung",
       galerieVor: "In Bildern", galerie: "Galerie",
       ablaufVor: "Der Tag", ablauf: "Ablauf",
-      orteVor: "Wo wir feiern", orte: "Orte & Anfahrt", anfahrt: "Anfahrt",
+      orteVor: "Wo wir feiern", orte: "Ort",
       hotelsVor: "Übernachten", hotels: "Hotels",
       infosVor: "Gut zu wissen", infos: "Infos",
       faqVor: "Fragen & Antworten", faq: "FAQ",
       fotosVor: "Erinnerungen", fotos: "Fotos",
       kontaktVor: "Fragen & Überraschungen", kontakt: "Kontakt",
+      videoVor: "Zum Schluss",
       rsvpVor: "Seid ihr dabei?", rsvp: "Rückmeldung"
     },
     info: {
-      karte: "In Karten öffnen",
+      karte: "Route planen",
+      adresseKopieren: "Adresse kopieren",
+      adresseKopiert: "Adresse kopiert.",
+      adresseFehler: "Kopieren ging nicht automatisch – bitte markiert die Adresse von Hand.",
+      ortFoto: "Foto: {ort}",
       website: "Zur Website",
-      auto: "Mit dem Auto", bahn: "Mit Bahn & Taxi", parken: "Parken",
       entfernung: "Entfernung", preis: "Preis", stichwort: "Stichwort", buchenBis: "Buchen bis", telefon: "Telefon",
       dresscode: "Dresscode", geschenke: "Geschenke"
     },
@@ -117,8 +121,6 @@ window.TEXTE = {
       maxErreicht: "Mehr als {max} Personen passen nicht in eine Rückmeldung – bitte schickt für weitere Gäste eine eigene.",
       nochEtwas: "Noch etwas?",
       musikwunsch: "Welches Lied darf auf der Party nicht fehlen?",
-      programmbeitrag: "Programmbeitrag",
-      programmbeitragHilfe: "Möchtet ihr etwas zum Programm beitragen (Rede, Lied, Spiel …)? Wir melden uns bei euch bzw. stimmen es mit dem Ablauf ab.",
       nachricht: "Nachricht an uns",
       nachrichtHilfe: "Grüße, Fragen – was immer ihr loswerden möchtet.",
       honeypot: "Website (bitte leer lassen)",
@@ -145,7 +147,6 @@ window.TEXTE = {
     lesen: {
       titel: "Eure Rückmeldung",
       musikwunsch: "Musikwunsch",
-      programmbeitrag: "Programmbeitrag",
       nachricht: "Nachricht"
     },
     fehler: {
@@ -160,7 +161,6 @@ window.TEXTE = {
       hauptgang: "Bitte wählt einen Hauptgang.",
       hinweise: "Die Hinweise zum Essen sind zu lang (höchstens 300 Zeichen).",
       musikwunsch: "Der Musikwunsch ist zu lang (höchstens 200 Zeichen).",
-      programmbeitrag: "Der Programmbeitrag ist zu lang (höchstens 500 Zeichen).",
       nachricht: "Die Nachricht ist zu lang (höchstens 1000 Zeichen).",
       personen: "Bitte tragt zwischen 1 und 12 Personen ein.",
       feldUngueltig: "Bitte prüft dieses Feld.",
@@ -218,7 +218,7 @@ window.TEXTE = {
             "die Namen der eingetragenen Personen und ob sie dabei sind,",
             "Altersgruppe und gewünschten Hauptgang,",
             "Unverträglichkeiten und Hinweise zum Essen,",
-            "euren Musikwunsch, Programmbeitrag und eure Nachricht an uns, wenn ihr etwas eintragt."
+            "euren Musikwunsch und eure Nachricht an uns, wenn ihr etwas eintragt."
           ],
           "nachsatz": [
             "Angaben zu Unverträglichkeiten sind Gesundheitsdaten. Sie sind freiwillig: Mit dem Absenden des Formulars willigt ihr ein, dass wir sie für die Planung des Essens verwenden. Diese Einwilligung könnt ihr jederzeit formlos bei uns widerrufen."
@@ -238,8 +238,7 @@ window.TEXTE = {
           "liste": [
             "**Google:** Die Gästeliste liegt in einer Google-Tabelle in unserem Google-Konto.",
             "**Cloudflare:** Über Cloudflare wird diese Website bereitgestellt (Hosting). Dabei werden technisch nötige Verbindungsdaten wie eure IP-Adresse kurz verarbeitet.",
-            "**Caterer und Location:** Sie bekommen nur die Angaben zum Essen (Altersgruppe, Hauptgang, Unverträglichkeiten, Hinweise) – ohne Kontaktdaten.",
-            "**Trauzeugen:** Einen Programmbeitrag geben wir an unsere Trauzeugen weiter, damit sie ihn mit dem Ablauf abstimmen können."
+            "**Caterer und Location:** Sie bekommen nur die Angaben zum Essen (Altersgruppe, Hauptgang, Unverträglichkeiten, Hinweise) – ohne Kontaktdaten."
           ],
           "nachsatz": []
         },
@@ -298,8 +297,8 @@ window.TEXTE = {
     },
     nav: {
       label: "Navigare principală",
-      start: "Acasă", galerie: "Galerie", ablauf: "Program", orte: "Locații și acces", hotels: "Cazare", infos: "Informații",
-      faq: "Întrebări", fotos: "Fotografii", kontakt: "Contact", rueckmeldung: "Confirmare"
+      start: "Acasă", galerie: "Galerie", ablauf: "Program", orte: "Locația", hotels: "Cazare", infos: "Informații",
+      faq: "Întrebări", fotos: "Fotografii", kontakt: "Contact", video: "Video", rueckmeldung: "Confirmare"
     },
     hero: {
       vorzeile: "Ne căsătorim",
@@ -325,18 +324,22 @@ window.TEXTE = {
       begruessung: "Bun venit",
       galerieVor: "În imagini", galerie: "Galerie foto",
       ablaufVor: "Ziua cea mare", ablauf: "Program",
-      orteVor: "Unde sărbătorim", orte: "Locații și acces", anfahrt: "Cum ajungeți",
+      orteVor: "Unde sărbătorim", orte: "Locația",
       hotelsVor: "Unde vă puteți caza", hotels: "Cazare",
       infosVor: "Bine de știut", infos: "Informații",
       faqVor: "Întrebări și răspunsuri", faq: "Întrebări frecvente",
       fotosVor: "Amintiri", fotos: "Fotografii",
       kontaktVor: "Întrebări și surprize", kontakt: "Contact",
+      videoVor: "La final",
       rsvpVor: "Sărbătoriți alături de noi?", rsvp: "Confirmare"
     },
     info: {
-      karte: "Deschideți harta",
+      karte: "Planificați traseul",
+      adresseKopieren: "Copiați adresa",
+      adresseKopiert: "Adresa a fost copiată.",
+      adresseFehler: "Copierea automată nu a funcționat – vă rugăm să selectați adresa manual.",
+      ortFoto: "Fotografie: {ort}",
       website: "Către site",
-      auto: "Cu mașina", bahn: "Cu trenul și taxiul", parken: "Parcare",
       entfernung: "Distanță", preis: "Preț", stichwort: "Cod de rezervare", buchenBis: "Rezervare până la", telefon: "Telefon",
       dresscode: "Ținuta", geschenke: "Cadouri"
     },
@@ -387,8 +390,6 @@ window.TEXTE = {
       maxErreicht: "O confirmare poate cuprinde cel mult {max} persoane – pentru alți invitați, vă rugăm să trimiteți o confirmare separată.",
       nochEtwas: "Mai doriți să ne spuneți ceva?",
       musikwunsch: "Ce melodie nu trebuie să lipsească de la petrecere?",
-      programmbeitrag: "Contribuție la program",
-      programmbeitragHilfe: "Doriți să contribuiți cu ceva la program (un discurs, un cântec, un joc …)? Vă vom contacta noi sau o vom potrivi în programul zilei.",
       nachricht: "Mesaj pentru noi",
       nachrichtHilfe: "Urări, întrebări – orice doriți să ne transmiteți.",
       honeypot: "Site web (lăsați gol)",
@@ -415,7 +416,6 @@ window.TEXTE = {
     lesen: {
       titel: "Confirmarea voastră",
       musikwunsch: "Melodia dorită",
-      programmbeitrag: "Contribuție la program",
       nachricht: "Mesaj"
     },
     fehler: {
@@ -430,7 +430,6 @@ window.TEXTE = {
       hauptgang: "Vă rugăm să alegeți felul principal.",
       hinweise: "Mențiunile despre mâncare sunt prea lungi (cel mult 300 de caractere).",
       musikwunsch: "Textul despre melodia dorită este prea lung (cel mult 200 de caractere).",
-      programmbeitrag: "Textul despre contribuția la program este prea lung (cel mult 500 de caractere).",
       nachricht: "Mesajul este prea lung (cel mult 1000 de caractere).",
       personen: "Vă rugăm să treceți între 1 și 12 persoane.",
       feldUngueltig: "Vă rugăm să verificați acest câmp.",
@@ -488,7 +487,7 @@ window.TEXTE = {
             "numele persoanelor trecute în formular și dacă participă,",
             "grupa de vârstă și felul principal ales,",
             "intoleranțele alimentare și mențiunile legate de meniu,",
-            "melodia dorită, contribuția la program și mesajul vostru pentru noi, dacă ne scrieți ceva."
+            "melodia dorită și mesajul vostru pentru noi, dacă ne scrieți ceva."
           ],
           "nachsatz": [
             "Informațiile despre intoleranțe sunt date privind sănătatea. Completarea lor este voluntară: prin trimiterea formularului sunteți de acord să le folosim pentru planificarea meniului. Vă puteți retrage oricând acordul printr-un simplu mesaj."
@@ -508,8 +507,7 @@ window.TEXTE = {
           "liste": [
             "**Google:** Lista invitaților se află într-un tabel Google în contul nostru Google.",
             "**Cloudflare:** Acest site este găzduit prin Cloudflare. În acest scop sunt prelucrate pentru scurt timp datele tehnice de conexiune, cum ar fi adresa IP.",
-            "**Firma de catering și locația:** Primesc doar informațiile despre meniu (grupa de vârstă, felul principal, intoleranțe, mențiuni) – fără date de contact.",
-            "**Martorii:** O contribuție la program o transmitem martorilor noștri, ca să o poată corela cu desfășurarea zilei."
+            "**Firma de catering și locația:** Primesc doar informațiile despre meniu (grupa de vârstă, felul principal, intoleranțe, mențiuni) – fără date de contact."
           ],
           "nachsatz": []
         },
@@ -568,8 +566,8 @@ window.TEXTE = {
     },
     nav: {
       label: "Main navigation",
-      start: "Home", galerie: "Gallery", ablauf: "Schedule", orte: "Venues & Travel", hotels: "Hotels", infos: "Info",
-      faq: "FAQ", fotos: "Photos", kontakt: "Contact", rueckmeldung: "RSVP"
+      start: "Home", galerie: "Gallery", ablauf: "Schedule", orte: "Venue", hotels: "Hotels", infos: "Info",
+      faq: "FAQ", fotos: "Photos", kontakt: "Contact", video: "Video", rueckmeldung: "RSVP"
     },
     hero: {
       vorzeile: "We're getting married",
@@ -595,18 +593,22 @@ window.TEXTE = {
       begruessung: "Welcome",
       galerieVor: "In pictures", galerie: "Gallery",
       ablaufVor: "The day", ablauf: "Schedule",
-      orteVor: "Where we celebrate", orte: "Venues & Travel", anfahrt: "Getting there",
+      orteVor: "Where we celebrate", orte: "Venue",
       hotelsVor: "Where to stay", hotels: "Hotels",
       infosVor: "Good to know", infos: "Info",
       faqVor: "Questions & answers", faq: "FAQ",
       fotosVor: "Memories", fotos: "Photos",
       kontaktVor: "Questions & surprises", kontakt: "Contact",
+      videoVor: "One last thing",
       rsvpVor: "Will you join us?", rsvp: "RSVP"
     },
     info: {
-      karte: "Open in maps",
+      karte: "Plan your route",
+      adresseKopieren: "Copy address",
+      adresseKopiert: "Address copied.",
+      adresseFehler: "Copying didn't work automatically – please select the address by hand.",
+      ortFoto: "Photo: {ort}",
       website: "Visit website",
-      auto: "By car", bahn: "By train & taxi", parken: "Parking",
       entfernung: "Distance", preis: "Price", stichwort: "Booking code", buchenBis: "Book by", telefon: "Phone",
       dresscode: "Dress code", geschenke: "Gifts"
     },
@@ -657,8 +659,6 @@ window.TEXTE = {
       maxErreicht: "One RSVP can include up to {max} guests – please send a separate one for additional guests.",
       nochEtwas: "Anything else?",
       musikwunsch: "Which song absolutely has to be played at the party?",
-      programmbeitrag: "Contribution to the programme",
-      programmbeitragHilfe: "Would you like to contribute something to the programme (a speech, a song, a game …)? We'll get in touch with you or fit it into the schedule.",
       nachricht: "Message to us",
       nachrichtHilfe: "Greetings, questions – whatever you'd like to tell us.",
       honeypot: "Website (please leave empty)",
@@ -685,7 +685,6 @@ window.TEXTE = {
     lesen: {
       titel: "Your RSVP",
       musikwunsch: "Song request",
-      programmbeitrag: "Programme contribution",
       nachricht: "Message"
     },
     fehler: {
@@ -700,7 +699,6 @@ window.TEXTE = {
       hauptgang: "Please choose a main course.",
       hinweise: "The dietary notes are too long (300 characters max.).",
       musikwunsch: "The song request is too long (200 characters max.).",
-      programmbeitrag: "The programme contribution is too long (500 characters max.).",
       nachricht: "The message is too long (1000 characters max.).",
       personen: "Please add between 1 and 12 guests.",
       feldUngueltig: "Please check this field.",
@@ -758,7 +756,7 @@ window.TEXTE = {
             "the names of the guests you add and whether they are attending,",
             "age group and chosen main course,",
             "food intolerances and dietary notes,",
-            "your song request, programme contribution and message to us, if you add any."
+            "your song request and message to us, if you add any."
           ],
           "nachsatz": [
             "Information about intolerances is health data. Providing it is voluntary: by sending the form, you agree that we may use it to plan the food. You can withdraw this consent at any time with a quick message to us."
@@ -778,8 +776,7 @@ window.TEXTE = {
           "liste": [
             "**Google:** The guest list is kept in a Google Sheet in our Google account.",
             "**Cloudflare:** This website is hosted via Cloudflare. Technically necessary connection data such as your IP address is processed briefly in the process.",
-            "**Caterer and venue:** They only receive the food details (age group, main course, intolerances, notes) – without any contact details.",
-            "**Best man and maid of honour:** We pass programme contributions on to them so they can fit them into the schedule."
+            "**Caterer and venue:** They only receive the food details (age group, main course, intolerances, notes) – without any contact details."
           ],
           "nachsatz": []
         },

@@ -26,7 +26,7 @@ const UE_TITEL = 'Übersicht der Rückmeldungen'; // Kennzeichen: dieses Blatt g
 const P_TITEL = 'Gästeliste mit Rückmeldungen (automatisch – bitte nicht von Hand bearbeiten)';
 const ROH_KOPF = ['ID', 'Aktualisiert', 'JSON'];
 const KOPF = ['ID', 'Aktualisiert', 'Einladung', 'E-Mail', 'Telefon', 'Person', 'Kommt', 'Altersgruppe',
-  'Hauptgang', 'Unverträglichkeiten', 'Hinweise', 'Musikwunsch', 'Programmbeitrag', 'Nachricht', 'Zuordnung'];
+  'Hauptgang', 'Unverträglichkeiten', 'Hinweise', 'Musikwunsch', 'Nachricht', 'Zuordnung'];
 const ZU_KOPF = ['Aktualisiert', 'Rückmeldungs-ID', 'Einladung', 'Person', 'Kommt', 'Grund', 'Gast in Gästeliste'];
 const P_KOPF = ['Vorname', 'Nachname', 'Haushalt (Gäste)', 'Kinder', 'Hotel', 'Antwort', 'Altersgruppe', 'Hauptgang',
   'Ernährungswünsche', 'Unverträglichkeiten', 'Hinweise', 'Rückmeldung von', 'Aktualisiert', 'Zeile in Gästeliste'];
@@ -206,7 +206,6 @@ function speichern(r) {
         alsText(a.unvertraeglichkeiten || (p.unvertraeglichkeiten || []).join(', ')),
         alsText(p.hinweise),
         erste ? alsText(r.musikwunsch) : '',
-        erste ? alsText(r.programmbeitrag) : '',
         erste ? alsText(r.nachricht) : '',
         '',
       ];
@@ -584,7 +583,6 @@ function benachrichtigen(r, vorher, zuordnung) {
     const text = [art + ' Rückmeldung von ' + k.name, 'Zusagen: ' + zusagen + ' von ' + r.personen.length, '']
       .concat(personen, ['', kontakt,
         r.musikwunsch ? '\nMusikwunsch: ' + r.musikwunsch : '',
-        r.programmbeitrag ? '\nProgrammbeitrag:\n' + r.programmbeitrag : '',
         r.nachricht ? '\nNachricht:\n' + r.nachricht : '',
         zuordnung && zuordnung.indexOf('bitte zuordnen') > -1 ? '\nHinweis: Bitte das Blatt „' + ZUORDNEN + '“ prüfen.' : ''])
       .join('\n');
@@ -629,7 +627,7 @@ function einrichten() {
   sh.setColumnWidth(1, 120);
   sh.setColumnWidth(3, 180);
   sh.setColumnWidths(8, 3, 170);
-  sh.setColumnWidths(11, 4, 260);
+  sh.setColumnWidths(11, 3, 260);
   const zu = blatt(ZUORDNEN, ZU_KOPF);
   zu.setColumnWidths(3, 2, 180);
   zu.setColumnWidth(6, 360);
@@ -682,8 +680,7 @@ function uebersichtSchreiben(ue) {
   const bloecke = [
     ['D', 'Altersgruppen (Zusagen)', query("select H, count(A) where G = 'ja' group by H label H 'Altersgruppe', count(A) 'Anzahl'")],
     ['G', 'Hauptgänge (Zusagen)', query("select I, count(A) where G = 'ja' and I <> '' group by I label I 'Hauptgang', count(A) 'Anzahl'")],
-    ['J', 'Programmbeiträge', query("select C, M where M <> '' label C 'Einladung', M 'Programmbeitrag'")],
-    ['M', 'Musikwünsche', query("select C, L where L <> '' label C 'Einladung', L 'Musikwunsch'")],
+    ['J', 'Musikwünsche', query("select C, L where L <> '' label C 'Einladung', L 'Musikwunsch'")],
   ];
   bloecke.forEach(function (b) {
     ue.getRange(b[0] + '1').setValue(b[1]).setFontWeight('bold');
@@ -693,7 +690,7 @@ function uebersichtSchreiben(ue) {
   ue.getRange('A1').setFontSize(14).setFontWeight('bold');
   ue.getRange(unvZeile, 1, 1, 1).setFontWeight('bold');
   ue.setColumnWidth(1, 280);
-  [4, 7, 10, 13].forEach(function (c) { ue.setColumnWidth(c, 200); });
-  [11, 14].forEach(function (c) { ue.setColumnWidth(c, 320); });
+  [4, 7, 10].forEach(function (c) { ue.setColumnWidth(c, 200); });
+  [11].forEach(function (c) { ue.setColumnWidth(c, 320); });
   ue.setFrozenRows(1);
 }

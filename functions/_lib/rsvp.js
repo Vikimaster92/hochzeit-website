@@ -127,7 +127,7 @@ export function pruefeRueckmeldung(eingabe, einstellungen = {}) {
       kontakt,
       personen: liste.map((p, i) => person(p, i, listen)),
       musikwunsch: text(eingabe.musikwunsch, "musikwunsch", { max: 200, bezeichnung: "euren Musikwunsch" }),
-      programmbeitrag: text(eingabe.programmbeitrag, "programmbeitrag", { max: 500, bezeichnung: "euren Programmbeitrag" }),
+      // „programmbeitrag“ gibt es nicht mehr (läuft direkt über die Trauzeugen): alte Clients → still verworfen.
       nachricht: text(eingabe.nachricht, "nachricht", { max: 1000, bezeichnung: "eure Nachricht" }),
     };
     if (!leer(eingabe.id)) rsvp.id = eingabe.id;
@@ -169,7 +169,6 @@ export function fuerClient(r) {
       hinweise: str(p.hinweise),
     })),
     musikwunsch: str(r.musikwunsch),
-    programmbeitrag: str(r.programmbeitrag),
     nachricht: str(r.nachricht),
     aktualisiert: str(r.aktualisiert),
   };

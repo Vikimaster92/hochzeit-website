@@ -22,7 +22,7 @@ const gueltig = () => ({
     { name: "Mia", kommt: true, altersgruppe: "0-2", hauptgang: "kinder" },
   ],
   musikwunsch: " Abba ",
-  programmbeitrag: "Rede",
+  programmbeitrag: "Rede", // alter Client: Feld gibt es nicht mehr, wird still verworfen
   nachricht: "Wir freuen uns!",
   website: "",
 });
@@ -39,9 +39,9 @@ test("gültige Rückmeldung wird normalisiert", () => {
       { name: "Mia", kommt: true, altersgruppe: "0-2", hauptgang: "", unvertraeglichkeiten: [], hinweise: "" },
     ],
     musikwunsch: "Abba",
-    programmbeitrag: "Rede",
     nachricht: "Wir freuen uns!",
   });
+  assert.equal("programmbeitrag" in r.rsvp, false);
   assert.equal("website" in r.rsvp, false);
 });
 
@@ -112,7 +112,7 @@ test("Grenzen: Längen genau am Limit sind ok, eins drüber nicht", () => {
   d.personen[0].hinweise = "c".repeat(300);
   d.nachricht = "d".repeat(1000);
   d.musikwunsch = "m".repeat(200);
-  d.programmbeitrag = "p".repeat(500);
+  d.programmbeitrag = "p".repeat(5000); // wird ignoriert, egal wie lang
   d.personen = Array.from({ length: 12 }, () => ({ ...d.personen[0] }));
   assert.equal(pruefe(d).ok, true);
 
@@ -122,7 +122,6 @@ test("Grenzen: Längen genau am Limit sind ok, eins drüber nicht", () => {
     ["personen[0].hinweise", (x) => (x.personen[0].hinweise = "c".repeat(301))],
     ["nachricht", (x) => (x.nachricht = "d".repeat(1001))],
     ["musikwunsch", (x) => (x.musikwunsch = "m".repeat(201))],
-    ["programmbeitrag", (x) => (x.programmbeitrag = "p".repeat(501))],
     ["kontakt.email", (x) => (x.kontakt.email = "a".repeat(196) + "@x.de")],
     ["kontakt.telefon", (x) => (x.kontakt.telefon = "1".repeat(51))],
   ]) {
@@ -217,5 +216,5 @@ test("fuerClient filtert unbekannte Felder", () => {
   assert.equal("geheim" in c, false);
   assert.deepEqual(c.personen[0], { name: "B", kommt: true, altersgruppe: "erwachsen", hauptgang: "fisch", unvertraeglichkeiten: ["ei"], hinweise: "" });
   assert.equal(c.musikwunsch, "");
-  assert.equal(c.programmbeitrag, "");
+  assert.equal("programmbeitrag" in c, false);
 });

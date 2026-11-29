@@ -453,7 +453,6 @@ async function dateiDa(url, typPraefix) {
 
 async function initVideo() {
   const abschnitt = $("video");
-  document.body.classList.toggle("hat-video", videoGewuenscht());
   if (!videoGewuenscht()) { abschnitt.hidden = true; return; }
   const v = INHALT.video;
   const rahmen = $("video-rahmen");
@@ -502,17 +501,39 @@ function renderBegruessung() {
   zeigen($("begruessung"), !!txt);
 }
 
+/** Zeichnung aus index.html (<symbol id="icon-…">) als dekoratives SVG. */
+const SVG_NS = "http://www.w3.org/2000/svg";
+function symbolSvg(id, klasse) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", klasse);
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const use = document.createElementNS(SVG_NS, "use");
+  use.setAttribute("href", "#" + id);
+  svg.appendChild(use);
+  return svg;
+}
+const ABLAUF_ICONS = ["ankunft", "trauung", "sekt", "torte", "platz", "essen", "tanz", "snack", "ende"];
+
 function renderAblauf() {
   const ol = leeren("ablauf-liste");
   const liste = Array.isArray(INHALT.ablauf) ? INHALT.ablauf.filter((p) => p && (L(p.titel) || L(p.zeit))) : [];
-  liste.forEach((p) => {
+  liste.forEach((p, i) => {
     // zeit: Uhrzeit „18:30“ oder Text wie { de: "Später am Abend", … }
     const zeit = L(p.zeit);
     const istUhrzeit = /^\d{1,2}[:.]\d{2}$/.test(zeit);
-    // hervorheben: true → gefüllte Salbei-Raute (z. B. Trauung, Eröffnungstanz)
-    ol.appendChild(el("li", { class: "zeitstrahl-punkt" + (p.hervorheben === true ? " zeitstrahl-hervor" : "") }, [
+    const icon = text(p.icon).toLowerCase();
+    // Medaillon mit Zeichnung (inhalt.js → icon); ohne bekanntes icon eine Raute
+    const medaillon = el("div", { class: "zeitstrahl-medaillon" }, [
+      ABLAUF_ICONS.indexOf(icon) !== -1 ? symbolSvg("icon-" + icon, "zeitstrahl-icon") : el("span", { class: "zeitstrahl-raute" })
+    ]);
+    // hervorheben: true → etwas größer (z. B. Trauung, Eröffnungstanz)
+    ol.appendChild(el("li", {
+      class: "zeitstrahl-punkt" + (p.hervorheben === true ? " zeitstrahl-hervor" : "") + (i % 2 ? " zeitstrahl-rechts" : " zeitstrahl-links")
+    }, [
       el("div", { class: "zeitstrahl-zeit" + (istUhrzeit ? "" : " zeitstrahl-zeit-text") },
         zeit ? [istUhrzeit ? el("time", { text: zeit }) : el("span", { text: zeit })] : []),
+      medaillon,
       el("div", { class: "zeitstrahl-inhalt" }, [
         el("h3", { text: L(p.titel) }),
         L(p.ort) ? el("p", { class: "zeitstrahl-ort", text: L(p.ort) }) : null,
@@ -535,31 +556,51 @@ function linkAussen(url, beschriftung, klasse) {
   }, [beschriftung, extern ? el("span", { class: "visually-hidden", text: t("allgemein.neuerTab") }) : null]);
 }
 
+/** Ort: Name, Adresse, „Route planen“ + „Adresse kopieren“, optional Fotos der Location. */
 function renderOrte() {
   const wrap = leeren("orte-liste");
-  const orte = Array.isArray(INHALT.orte) ? INHALT.orte.filter((o) => o && L(o.name)) : [];
+  const alle = Array.isArray(INHALT.orte) ? INHALT.orte : [];
+  const orte = alle.filter((o) => o && L(o.name));
   orte.forEach((o) => {
-    wrap.appendChild(el("article", { class: "karte" }, [
-      el("h3", { text: L(o.name) }),
-      L(o.adresse) ? el("address", { class: "mehrzeilig", text: L(o.adresse) }) : null,
-      L(o.hinweis) ? el("p", { class: "mehrzeilig", text: L(o.hinweis) }) : null,
-      linkAussen(o.karteUrl, t("info.karte"))
+    const name = L(o.name);
+    const adresse = L(o.adresse);
+    const status = el("p", { class: "ort-status", role: "status", "aria-live": "polite" });
+    const adressNode = adresse ? el("address", { class: "ort-adresse mehrzeilig", text: adresse }) : null;
+    const kopieren = adresse ? el("button", { type: "button", class: "button button-sekundaer" }, [t("info.adresseKopieren")]) : null;
+    if (kopieren) kopieren.addEventListener("click", () => adresseKopieren(name + "\n" + adresse, adressNode, status));
+    const route = linkAussen(o.karteUrl, t("info.karte"), "button button-primary");
+    wrap.appendChild(el("article", { class: "ort" }, [
+      symbolSvg("berge", "ort-illustration"),
+      el("h3", { class: "ort-name", text: name }),
+      adressNode,
+      L(o.hinweis) ? el("p", { class: "ort-hinweis mehrzeilig", text: L(o.hinweis) }) : null,
+      (route || kopieren) ? el("div", { class: "ort-aktionen" }, [route, kopieren]) : null,
+      kopieren ? status : null
     ]));
+    const fotos = ortFotoBlock(alle.indexOf(o));
+    if (fotos) wrap.appendChild(fotos);
   });
-  zeigen(wrap, orte.length > 0);
-  if (orte.length === 1) wrap.classList.add("karten-raster-1");
+  return orte.length > 0;
+}
 
-  const a = INHALT.anfahrt || {};
-  const dl = leeren("anfahrt-liste");
-  let anzahl = 0;
-  ["auto", "bahn", "parken"].forEach((k) => {
-    const v = L(a[k]);
-    if (!v) return;
-    anzahl++;
-    dl.appendChild(el("div", { class: "anfahrt-punkt" }, [el("dt", { text: t("info." + k) }), el("dd", { class: "mehrzeilig", text: v })]));
-  });
-  zeigen($("anfahrt"), anzahl > 0);
-  return orte.length > 0 || anzahl > 0;
+async function adresseKopieren(wert, adressNode, status) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(wert); ok = true; }
+  } catch (e) { ok = false; }
+  if (!ok && adressNode) {
+    // Ersatz: Adresse markieren, damit sie von Hand kopiert werden kann
+    try {
+      const r = document.createRange();
+      r.selectNodeContents(adressNode);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      ok = document.execCommand && document.execCommand("copy");
+    } catch (e) { ok = false; }
+  }
+  status.textContent = t(ok ? "info.adresseKopiert" : "info.adresseFehler");
+  status.classList.toggle("ort-status-fehler", !ok);
 }
 
 function zeile(label, wert) {
@@ -581,10 +622,9 @@ function renderHotels() {
       L(h.adresse) ? el("address", { class: "mehrzeilig", text: L(h.adresse) }) : null,
       dl.childNodes.length ? dl : null,
       L(h.hinweis) ? el("p", { class: "karte-hinweis mehrzeilig", text: L(h.hinweis) }) : null,
-      linkAussen(h.url, t("info.website"))
+      el("div", { class: "karte-links" }, [linkAussen(h.karteUrl, t("info.karte")), linkAussen(h.url, t("info.website"))])
     ]));
   });
-  if (hotels.length === 1) wrap.classList.add("karten-raster-1");
   abschnittHinweis("hotels-hinweis", INHALT.hotelsHinweis);
   return hotels.length > 0;
 }
@@ -604,7 +644,11 @@ function renderInfos() {
     const v = L(wert);
     if (!v) return;
     anzahl++;
-    const karte = el("article", { class: "karte karte-info" }, [el("h3", { text: t("info." + k) })]);
+    // frei auf dem Abschnitt (keine Karte), mit kleiner Zeichnung im Medaillon
+    const karte = el("article", { class: "info-block" }, [
+      el("div", { class: "info-medaillon" }, [symbolSvg("icon-" + k, "info-icon")]),
+      el("h3", { text: t("info." + k) })
+    ]);
     karte.appendChild(absaetze(v));
     wrap.appendChild(karte);
   });
@@ -664,9 +708,11 @@ function renderKontakte() {
   return k.length > 0;
 }
 
-// Reihenfolge wie in index.html (für den Wechsel hell/getönt)
-const ABSCHNITTE = ["galerie", "ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt"];
-let sichtbar = {};
+// Reihenfolge wie in index.html (für den Wechsel der Hintergrundtöne)
+const ABSCHNITTE = ["galerie", "ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt", "rueckmeldung", "video"];
+// Töne reihum (Elfenbein → Salbei → Creme), damit benachbarte Abschnitte sich immer unterscheiden.
+const TOENE = ["ton-elfenbein", "ton-salbei", "ton-creme"];
+let sichtbar = { rueckmeldung: true, video: false };
 
 function renderAbschnitte() {
   renderBegruessung();
@@ -678,7 +724,9 @@ function renderAbschnitte() {
     infos: renderInfos(),
     faq: renderFaq(),
     fotos: renderFotos(),
-    kontakt: renderKontakte()
+    kontakt: renderKontakte(),
+    rueckmeldung: true,
+    video: videoGewuenscht()
   };
   abschnitteZeigen();
   zeigen($("hero-ablauf"), sichtbar.ablauf);
@@ -686,14 +734,20 @@ function renderAbschnitte() {
 
 function abschnitteZeigen() {
   document.body.classList.toggle("hat-galerie", !!sichtbar.galerie);
-  let hell = false;
+  let ton = 0;
+  const tonSetzen = (node) => {
+    TOENE.forEach((k, i) => node.classList.toggle(k, i === ton % TOENE.length));
+    ton++;
+  };
   ABSCHNITTE.forEach((id) => {
     zeigen($(id), sichtbar[id]);
     const navLink = document.querySelector('[data-nav="' + id + '"]');
     if (navLink) zeigen(navLink.parentNode, sichtbar[id]);
-    // abwechselnd hell/getönt, unabhängig davon, welche Abschnitte ausgeblendet sind
-    if (sichtbar[id]) { $(id).classList.toggle("abschnitt-hell", hell); hell = !hell; }
+    // Töne nur für sichtbare Abschnitte vergeben (ausgeblendete überspringen)
+    if (sichtbar[id]) tonSetzen($(id));
   });
+  const fuss = document.querySelector(".site-footer");
+  if (fuss) tonSetzen(fuss);
 }
 
 /* =========================================================
@@ -706,7 +760,8 @@ const BILDER = INHALT.bilder && typeof INHALT.bilder === "object" ? INHALT.bilde
 const BILD_BREITEN = [800, 1600];
 const bildTexte = []; // alle Fotos mit alt-Text, damit der Sprachwechsel sie aktualisiert
 let galerie = [];
-const lb = { index: 0, ausloeser: null, auftrag: 0 };
+const ortFotos = []; // je Ort: { liste, block, ul, unterschriften }
+const lb = { index: 0, ausloeser: null, auftrag: 0, quelle: () => [] };
 
 /** Dateistamm aus inhalt.js ("standesamt-01"); verzeiht auch "standesamt-01.webp" oder "/bilder/standesamt-01-800.webp". */
 function bildStamm(datei) {
@@ -724,12 +779,17 @@ function bildAusschnitt(wert) {
   if (AUSSCHNITTE[s]) return AUSSCHNITTE[s];
   return /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/.test(s) ? s : "";
 }
+/** Optionaler Zoom (nur Hauptbild): Zahl zwischen 1 und 3, sonst 1. */
+function bildZoom(wert) {
+  const z = parseFloat(wert);
+  return isNaN(z) ? 1 : Math.min(3, Math.max(1, z));
+}
 
-/** Gültige Einträge einer Liste aus inhalt.js als { stamm, alt, ausschnitt }. */
+/** Gültige Einträge einer Liste aus inhalt.js als { stamm, alt, titel, ausschnitt, zoom }. */
 function bildEintraege(liste) {
   return (Array.isArray(liste) ? liste : [liste])
     .filter((e) => e && typeof e === "object" && bildStamm(e.datei))
-    .map((e) => ({ stamm: bildStamm(e.datei), alt: e.alt, ausschnitt: bildAusschnitt(e.ausschnitt) }));
+    .map((e) => ({ stamm: bildStamm(e.datei), alt: e.alt, titel: e.titel, ausschnitt: bildAusschnitt(e.ausschnitt), zoom: bildZoom(e.zoom) }));
 }
 
 const paarAlt = () => {
@@ -737,7 +797,8 @@ const paarAlt = () => {
   return t("hero.fotoAlt", { paar: (L(paar.name1) || "") + " & " + (L(paar.name2) || "") });
 };
 
-/** <picture> mit WebP in zwei Größen; das Seitenverhältnis gibt das CSS vor (kein Springen beim Laden). */
+/** <picture> mit WebP in zwei Größen; das Seitenverhältnis gibt das CSS vor (kein Springen beim Laden).
+ *  optionen.ersatz = alt-Text, falls inhalt.js keinen hat; ohne ersatz ist das Foto dekorativ (alt=""). */
 function bildPicture(eintrag, optionen) {
   const img = el("img", {
     src: bildUrl(eintrag.stamm, BILD_BREITEN[0]),
@@ -747,27 +808,58 @@ function bildPicture(eintrag, optionen) {
     decoding: "async"
   });
   if (eintrag.ausschnitt) img.style.objectPosition = eintrag.ausschnitt;
+  // Zoom: Bild vergrößern und so verschieben, als wäre "ausschnitt" die object-position des vergrößerten Fotos
+  if (eintrag.zoom > 1) {
+    const pos = (eintrag.ausschnitt || "50% 50%").split(" ").map((p) => parseFloat(p));
+    img.classList.add("bild-gezoomt");
+    img.style.setProperty("--zoom", String(eintrag.zoom));
+    img.style.setProperty("--fx", String(pos[0]));
+    img.style.setProperty("--fy", String(pos[1]));
+  }
   img.addEventListener("error", optionen.fehlt, { once: true });
-  bildTexte.push({ img, eintrag, ersatz: optionen.ersatz });
+  if (optionen.ersatz) bildTexte.push({ img, eintrag, ersatz: optionen.ersatz });
   return el("picture", {}, [
     el("source", { type: "image/webp", srcset: bildSrcset(eintrag.stamm), sizes: optionen.sizes }),
     img
   ]);
 }
 
+/** Hauptbild aus inhalt.js; Vorschau: ?hauptbild=<datei> wählt eines aus hauptbildVorschau (oder der Galerie). */
+function hauptbildEintrag() {
+  let p = null;
+  try { p = new URL(window.location.href).searchParams.get("hauptbild"); } catch (e) { p = null; }
+  const wunsch = bildStamm(p);
+  if (wunsch) {
+    const kandidaten = [BILDER.hauptbild]
+      .concat(Array.isArray(BILDER.hauptbildVorschau) ? BILDER.hauptbildVorschau : [])
+      .concat(Array.isArray(BILDER.galerie) ? BILDER.galerie : []);
+    const treffer = bildEintraege(kandidaten).find((e) => e.stamm === wunsch);
+    if (treffer) return treffer;
+  }
+  return bildEintraege(BILDER.hauptbild)[0];
+}
+
 function initHauptbild() {
-  const e = bildEintraege(BILDER.hauptbild)[0];
+  const e = hauptbildEintrag();
   const fig = $("hero-bild");
   if (!e || !fig) return;
   const hero = document.querySelector(".hero");
   fig.appendChild(bildPicture(e, {
     sofort: true, // im ersten Bildschirm: nicht verzögert laden
-    sizes: "(min-width: 900px) 340px, 62vw",
+    sizes: "(min-width: 900px) 360px, 68vw",
     ersatz: paarAlt,
     fehlt: () => { fig.hidden = true; fig.textContent = ""; hero.classList.remove("hat-bild"); }
   }));
   fig.hidden = false;
   hero.classList.add("hat-bild");
+}
+
+/** Dezente, stark aufgehellte Hintergrundfotos (rein dekorativ, alt=""). */
+function initHintergrund(eintrag, ziel, sizes) {
+  const e = bildEintraege(eintrag)[0];
+  if (!e || !ziel) return;
+  ziel.appendChild(bildPicture(e, { sizes, fehlt: () => { ziel.hidden = true; ziel.textContent = ""; } }));
+  ziel.hidden = false;
 }
 
 function initBildbaender() {
@@ -806,9 +898,10 @@ function initGalerie() {
   if (!ul) return;
   galerie = bildEintraege(BILDER.galerie).map((e) => {
     const g = Object.assign({ fehlt: false }, e);
+    g.ersatz = () => galerieErsatz(g);
     g.knopf = el("button", { type: "button", class: "galerie-kachel" }, [bildPicture(e, {
       sizes: "(min-width: 1040px) 320px, (min-width: 720px) 31vw, 46vw",
-      ersatz: () => galerieErsatz(g),
+      ersatz: g.ersatz,
       fehlt: () => {
         g.fehlt = true;
         g.eintrag.hidden = true;
@@ -817,11 +910,55 @@ function initGalerie() {
         renderBilderTexte();
       }
     })]);
-    g.knopf.addEventListener("click", () => lightboxOeffnen(g));
+    g.knopf.addEventListener("click", () => lightboxOeffnen(g, galerieSichtbar));
     g.eintrag = el("li", { class: "galerie-eintrag" }, [g.knopf]);
     ul.appendChild(g.eintrag);
     return g;
   });
+}
+
+/** Fotos der Location (inhalt.js → orte[].bilder): einmal aufbauen, renderOrte() hängt sie ein. */
+function initOrtFotos() {
+  (Array.isArray(INHALT.orte) ? INHALT.orte : []).forEach((o, oi) => {
+    const eintraege = o && typeof o === "object" ? bildEintraege(o.bilder) : [];
+    if (!eintraege.length) return;
+    const ul = el("ul", { class: "ort-bilder" });
+    const nachweis = el("p", { class: "ort-nachweis" });
+    const block = el("div", { class: "ort-bilder-block" }, [ul, nachweis]);
+    const eintrag = { liste: [], block, ul, nachweis, ort: o };
+    const sichtbare = () => eintrag.liste.filter((g) => !g.fehlt);
+    eintraege.forEach((e) => {
+      const g = Object.assign({ fehlt: false }, e);
+      g.ersatz = () => L(g.titel) || t("info.ortFoto", { ort: L(o.name) });
+      const unterschrift = el("figcaption", { class: "ort-bild-titel" });
+      g.unterschrift = unterschrift;
+      g.knopf = el("button", { type: "button", class: "ort-bild-knopf" }, [bildPicture(e, {
+        sizes: "(min-width: 1040px) 1000px, 100vw",
+        ersatz: g.ersatz,
+        fehlt: () => {
+          g.fehlt = true;
+          g.eintrag.remove();
+          if (!sichtbare().length) block.remove();
+        }
+      })]);
+      g.knopf.addEventListener("click", () => lightboxOeffnen(g, sichtbare));
+      g.eintrag = el("li", { class: "ort-bild" }, [el("figure", {}, [g.knopf, unterschrift])]);
+      ul.appendChild(g.eintrag);
+      eintrag.liste.push(g);
+    });
+    ortFotos[oi] = eintrag;
+  });
+}
+
+/** Bildunterschriften und Nachweis der Ort-Fotos in der aktiven Sprache. */
+function ortFotoBlock(index) {
+  const e = ortFotos[index];
+  if (!e) return null;
+  e.liste.forEach((g) => { g.unterschrift.textContent = L(g.titel); g.unterschrift.hidden = !L(g.titel); });
+  e.nachweis.textContent = L(e.ort.bilderNachweis);
+  e.nachweis.hidden = !e.nachweis.textContent;
+  e.ul.classList.toggle("ort-bilder-mosaik", e.liste.filter((g) => !g.fehlt).length >= 3);
+  return e.liste.some((g) => !g.fehlt) ? e.block : null;
 }
 
 function renderGalerie() {
@@ -835,18 +972,19 @@ function renderGalerie() {
 /** alt-Texte in der aktiven Sprache (fehlt einer: allgemeiner Text). */
 function renderBilderTexte() {
   bildTexte.forEach((b) => { b.img.alt = L(b.eintrag.alt) || b.ersatz(); });
-  galerie.forEach((g) => {
-    g.knopf.setAttribute("aria-label", t("galerie.oeffnen", { alt: L(g.alt) || galerieErsatz(g) }));
+  galerie.concat(...ortFotos.filter(Boolean).map((o) => o.liste)).forEach((g) => {
+    g.knopf.setAttribute("aria-label", t("galerie.oeffnen", { alt: L(g.alt) || g.ersatz() }));
   });
 }
 
-/* ---------- Lightbox ---------- */
+/* ---------- Lightbox (Galerie und Fotos der Location) ---------- */
 
-function lightboxOeffnen(g) {
+function lightboxOeffnen(g, quelle) {
   const dlg = $("lightbox");
   if (!dlg || typeof dlg.showModal !== "function") { window.location.href = bildUrl(g.stamm, 1600); return; }
   lb.ausloeser = g.knopf;
-  lb.index = galerieSichtbar().indexOf(g);
+  lb.quelle = quelle;
+  lb.index = quelle().indexOf(g);
   lightboxZeigen();
   document.documentElement.classList.add("lightbox-offen");
   dlg.showModal();
@@ -860,13 +998,13 @@ function lightboxBild(g, alt) {
 }
 
 function lightboxZeigen() {
-  const liste = galerieSichtbar();
+  const liste = lb.quelle();
   const dlg = $("lightbox");
   if (!liste.length) { if (dlg.open) dlg.close(); return; }
   lb.index = (lb.index + liste.length) % liste.length;
   const g = liste[lb.index];
   const vars = { n: lb.index + 1, gesamt: liste.length };
-  const beschreibung = L(g.alt);
+  const beschreibung = L(g.titel) || L(g.alt);
   dlg.classList.toggle("lightbox-einzeln", liste.length < 2);
   $("lightbox-zaehler").textContent = t("galerie.zaehler", vars);
   $("lightbox-text").textContent = beschreibung;
@@ -874,7 +1012,7 @@ function lightboxZeigen() {
 
   // Neues Foto erst zeigen, wenn es geladen ist (kein leerer Rahmen beim Blättern)
   const auftrag = ++lb.auftrag;
-  const img = lightboxBild(g, beschreibung || galerieErsatz(g));
+  const img = lightboxBild(g, L(g.alt) || g.ersatz());
   const einsetzen = () => {
     if (auftrag !== lb.auftrag) return;
     $("lightbox-buehne").replaceChildren(img);
@@ -891,7 +1029,7 @@ function lightboxBlaettern(richtung) {
 
 function initLightbox() {
   const dlg = $("lightbox");
-  if (!dlg || !galerie.length) return;
+  if (!dlg || (!galerie.length && !ortFotos.some(Boolean))) return;
   const buehne = $("lightbox-buehne");
   $("lightbox-schliessen").addEventListener("click", () => dlg.close());
   $("lightbox-zurueck").addEventListener("click", () => lightboxBlaettern(-1));
@@ -927,8 +1065,11 @@ function initLightbox() {
 
 function initBilder() {
   initHauptbild();
+  initHintergrund(BILDER.startHintergrund, $("hero-hintergrund"), "100vw");
+  initHintergrund(INHALT.ortBild, $("ort-hintergrund"), "100vw");
   initBildbaender();
   initGalerie();
+  initOrtFotos();
   initLightbox();
 }
 
