@@ -55,28 +55,43 @@ window.INHALT = {
     titel: { de: "Unser Standesamt", ro: "Cununia noastră civilă", en: "Our civil ceremony" },
     // Optionaler Einleitungssatz unter der Überschrift (leer = ausgeblendet)
     text: {
-      de: "Ein paar Eindrücke von unserer standesamtlichen Trauung – die große Feier mit euch folgt!",
-      ro: "Câteva impresii de la cununia noastră civilă – marea petrecere alături de voi urmează!",
-      en: "A few impressions from our civil ceremony – the big celebration with all of you is still to come!"
+      de: "Ein paar Eindrücke von unserer standesamtlichen Hochzeit.",
+      ro: "Câteva impresii de la cununia noastră civilă.",
+      en: "A few impressions from our civil wedding."
     },
     // Optional: Fotografen-Hinweis klein unter der Galerie, z. B. "Fotos: Name" (leer = ausgeblendet)
-    nachweis: "",
+    nachweis: "Fotos: hflaviusart",
     // Optional bei jedem Foto: ausschnitt: "oben" | "mitte" | "unten" oder z. B. "50% 30%"
     //   = welcher Teil sichtbar bleibt, wenn das Foto zugeschnitten angezeigt wird (z. B. Gesichter).
     // Hauptbild im Startbereich (über bzw. neben euren Namen). Am besten ein Hochformat-Foto.
-    hauptbild: { datei: "", alt: { de: "", ro: "", en: "" } },
+    hauptbild: {
+      datei: "steg-hund", ausschnitt: "50% 70%",
+      alt: { de: "Julia und Viktor mit ihrem Hund auf dem Steg am See", ro: "Julia și Viktor cu câinele lor pe ponton, la lac", en: "Julia and Viktor with their dog on the jetty by the lake" }
+    },
     // Breite Bildbänder zwischen den Abschnitten (am besten Querformat-Fotos).
     // "nachAbschnitt" = nach welchem Abschnitt das Band erscheint:
     //   "start", "begruessung", "galerie", "ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt"
     // Das Band erscheint nur, wenn dieser Abschnitt auf der Seite sichtbar ist.
     // Weitere Bänder: Eintrag { … } kopieren, mit Komma getrennt.
     zwischen: [
-      { datei: "", alt: { de: "", ro: "", en: "" }, nachAbschnitt: "ablauf" }
+      { datei: "trausaal", nachAbschnitt: "ablauf", alt: { de: "Blick in den historischen Trausaal während der Zeremonie", ro: "Privire în sala istorică de cununii în timpul ceremoniei", en: "A view of the historic wedding hall during the ceremony" } },
+      { datei: "seeufer-hut", nachAbschnitt: "kontakt", ausschnitt: "55% 20%", alt: { de: "Julia und Viktor am Seeufer, Viktor mit weißem Hut", ro: "Julia și Viktor pe malul lacului, Viktor cu pălărie albă", en: "Julia and Viktor on the lakeshore, Viktor in a white hat" } }
     ],
     // Galerie: eigener Abschnitt mit allen Fotos; Klick vergrößert das Foto.
     // Reihenfolge hier = Reihenfolge auf der Seite. Weitere Fotos: Zeile kopieren.
     galerie: [
-      { datei: "", alt: { de: "", ro: "", en: "" } }
+      { datei: "steg-hund", alt: { de: "Julia und Viktor mit ihrem Hund auf dem Steg am See", ro: "Julia și Viktor cu câinele lor pe ponton, la lac", en: "Julia and Viktor with their dog on the jetty by the lake" } },
+      { datei: "seeufer-hut", ausschnitt: "60% 50%", alt: { de: "Julia und Viktor am Seeufer, Viktor mit weißem Hut", ro: "Julia și Viktor pe malul lacului, Viktor cu pălărie albă", en: "Julia and Viktor on the lakeshore, Viktor in a white hat" } },
+      { datei: "kuss-see", alt: { de: "Ein Kuss am See, im Hintergrund die Berge", ro: "Un sărut la lac, cu munții în fundal", en: "A kiss by the lake with the mountains behind them" } },
+      { datei: "trausaal", alt: { de: "Blick in den historischen Trausaal während der Zeremonie", ro: "Privire în sala istorică de cununii în timpul ceremoniei", en: "A view of the historic wedding hall during the ceremony" } },
+      {
+        datei: "kuss-trausaal-sw",
+        alt: { de: "Der erste Kuss als Ehepaar im Trausaal, die Gäste applaudieren", ro: "Primul sărut ca soț și soție în sala de cununii, invitații aplaudă", en: "Their first kiss as a married couple in the wedding hall as the guests applaud" }
+      },
+      {
+        datei: "auto-sw", ausschnitt: "50% 45%",
+        alt: { de: "Julia und Viktor zeigen vor dem geschmückten Auto ihre Ringe, ihr Hund liegt davor", ro: "Julia și Viktor își arată verighetele în fața mașinii împodobite, iar câinele lor stă culcat în față", en: "Julia and Viktor showing their rings in front of the decorated car, with their dog lying in front" }
+      }
     ]
   },
 

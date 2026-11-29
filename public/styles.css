@@ -1841,14 +1841,14 @@ textarea[aria-invalid="true"] { border-color: var(--error); }
 }
 /* größtmöglich, ohne Beschnitt: Seitenverhältnis setzt app.js nach dem Laden (--seitenverhaeltnis) */
 .lightbox-buehne img {
+  --rand: 7px;                 /* weißer Abstand + Goldlinie */
   display: block;
-  width: min(100cqw, 100cqh * var(--seitenverhaeltnis, 1.5));
+  box-sizing: content-box;
+  width: min(100cqw - 2 * var(--rand), (100cqh - 2 * var(--rand)) * var(--seitenverhaeltnis, 1.5));
   height: auto;
   aspect-ratio: var(--seitenverhaeltnis, 1.5);
-  max-width: 100%;
-  max-height: 100%;
   object-fit: contain;
-  padding: 6px;
+  padding: calc(var(--rand) - 1px);
   background: var(--surface);
   border: 1px solid var(--gold);
   box-shadow: var(--shadow);
@@ -1881,7 +1881,7 @@ textarea[aria-invalid="true"] { border-color: var(--error); }
   }
   .lightbox-kopf { padding: 16px 24px 12px 32px; }
   .lightbox-buehne { padding: 0; }
-  .lightbox-buehne img { padding: 10px; }
+  .lightbox-buehne img { --rand: 11px; }
   .lightbox-knopf { width: 52px; height: 52px; }
   .lightbox-text { font-size: 1.35rem; padding: 16px 0 24px; }
 }
