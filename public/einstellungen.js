@@ -31,8 +31,7 @@ export const EINSTELLUNGEN = {
 
   // Altersgruppen (für Caterer: Kinderteller, Hochstuhl, Preise). Reihenfolge = Anzeige.
   altersgruppen: [
-    { id: "erwachsen", name: { de: "Erwachsene Person", ro: "Adult", en: "Adult" } },
-    { id: "12-17",     name: { de: "Jugendliche (12–17 Jahre)", ro: "Adolescent (12–17 ani)", en: "Teenager (12–17)" } },
+    { id: "erwachsen", name: { de: "Erwachsen (ab 12 Jahren)", ro: "Adult (de la 12 ani)", en: "Adult (12 and over)" } },
     { id: "3-11",      name: { de: "Kind (3–11 Jahre)", ro: "Copil (3–11 ani)", en: "Child (3–11)" } },
     { id: "0-2",       name: { de: "Kleinkind (0–2 Jahre)", ro: "Copil mic (0–2 ani)", en: "Toddler (0–2)" } }
   ]

@@ -200,8 +200,8 @@ test("Nicht-Objekt als Eingabe → 400", () => {
 test("mitAnzeige: deutsche Labels pro Person", () => {
   const r = mitAnzeige(pruefe(gueltig(), EINSTELLUNGEN).rsvp, EINSTELLUNGEN);
   assert.deepEqual(r.personen.map((p) => p.anzeige), [
-    { altersgruppe: "Erwachsene Person", hauptgang: "Fisch", unvertraeglichkeiten: "Gluten, Ei" },
-    { altersgruppe: "Erwachsene Person", hauptgang: "", unvertraeglichkeiten: "" },
+    { altersgruppe: "Erwachsen (ab 12 Jahren)", hauptgang: "Fisch", unvertraeglichkeiten: "Gluten, Ei" },
+    { altersgruppe: "Erwachsen (ab 12 Jahren)", hauptgang: "", unvertraeglichkeiten: "" },
     { altersgruppe: "Kleinkind (0–2 Jahre)", hauptgang: "", unvertraeglichkeiten: "" },
   ]);
   // unbekanntes Label → id als Rückfall

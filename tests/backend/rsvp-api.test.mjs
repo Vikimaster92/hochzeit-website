@@ -208,7 +208,7 @@ test("Upsert-Payload enthält deutsche Anzeige-Labels", async () => {
   assert.equal(res.status, 200);
   const [payload] = mock.upserts;
   assert.deepEqual(payload.personen.map((p) => p.anzeige), [
-    { altersgruppe: "Erwachsene Person", hauptgang: "Vegetarisch", unvertraeglichkeiten: "Laktose" },
+    { altersgruppe: "Erwachsen (ab 12 Jahren)", hauptgang: "Vegetarisch", unvertraeglichkeiten: "Laktose" },
     { altersgruppe: "Kind (3–11 Jahre)", hauptgang: "Kindermenü", unvertraeglichkeiten: "" },
     { altersgruppe: "Kleinkind (0–2 Jahre)", hauptgang: "", unvertraeglichkeiten: "" },
   ]);

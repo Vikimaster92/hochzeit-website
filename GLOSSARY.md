@@ -25,7 +25,7 @@ Das Gericht, das ein zusagender **Gast** vorab aus der Liste des Caterers wählt
 _Avoid_: Menü, Essenswahl, Ernährung
 
 **Altersgruppe**:
-Die Einordnung eines **Gastes** als erwachsen, 12–17, 3–11 oder 0–2 Jahre, die der Caterer für Kinderteller und Preise braucht.
+Die Einordnung eines **Gastes** als erwachsen (ab 12), Kind (3–11) oder Kleinkind (0–2), die der Caterer für Kinderteller und Preise braucht.
 _Avoid_: Kind (als Ja/Nein), Alter
 
 **Unverträglichkeit**:
