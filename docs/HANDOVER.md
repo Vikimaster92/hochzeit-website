@@ -1,54 +1,70 @@
 # Handover – Hochzeitswebsite Julia & Viktor
 
-Stand: 29.11.2026. Dieses Dokument reicht, um in einer neuen Unterhaltung nahtlos weiterzumachen. Details stehen in den verlinkten Dateien – nicht alles hier wiederholen, sondern dort nachlesen.
+Stand: 29.11.2026 (Abend). Dieses Dokument reicht, um in einer neuen Unterhaltung nahtlos weiterzumachen. Details stehen in den verlinkten Dateien – dort nachlesen statt hier wiederholen.
 
 ## 1. Worum es geht
 
-Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite mit Rückmeldeformular (Zusage/Absage pro Gast, Altersgruppe, Hauptgang, Unverträglichkeiten, Musikwunsch, Programmbeitrag) und allen Infos (Ablauf, Ort & Anfahrt, Hotels, Dresscode, Geschenke, FAQ, Trauzeugen, Fotos vom Standesamt, Fotoalbum-Link ab Hochzeitstag). Login ist ein animierter **Briefumschlag mit Wachssiegel „J & V“**.
+Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite mit Rückmeldeformular (Zusage/Absage pro Gast, Altersgruppe, Hauptgang, Unverträglichkeiten, Musikwunsch) und allen Infos (Ablauf, Ort, Hotels, Dresscode, Geschenke, FAQ, Trauzeugen, Fotos vom Standesamt, Fotoalbum-Link ab Hochzeitstag, Save-the-Date-Video). Login ist ein animierter **Briefumschlag mit Wachssiegel „J & V“**.
 
-- Hochzeit: **Samstag, 12.06.2027, 14:00 Uhr**, freie Trauung + Feier im **Moarhof Samerberg** (Roßholzen 2, 83122 Samerberg)
+- Hochzeit: **Samstag, 12.06.2027**, 13:30 Ankunft, 14:00 freie Trauung, **hartes Ende 02:00 Uhr** – alles im **Moarhof Samerberg** (Roßholzen 2, 83122 Samerberg; „Moarhof unter Almen“ ist nur das Gästehaus und wird nicht erwähnt)
 - **Eine Frist für alles: 12.04.2027** (danach Formular gesperrt, ADR 0003)
 - Altersgruppen: Erwachsen (ab 11) · Kind (3–10, beim Caterer kostenfrei, Kindermenü) · Kleinkind (0–2, kein Gericht)
+- Trauzeugen: Philipp Ghiță (ț U+021B, ă U+0103), Verena Reitzle, Elena Keller, Sarah Frick
+- Hotels: Hofwirt (Neubeuern), Ariadne (Kirchenweg 38, 83026 Rosenheim), Holiday Inn Express (Gießereistraße 2, 83022 Rosenheim), TRYP by Wyndham (Brixstraße 3, 83022 Rosenheim), MyHotel (Rosenheim, Adresse unbestätigt). Nicht: Hotel zur Post (ausgebucht), Moarhof.
 
 ## 2. Wo liegt was
 
 | Was | Wo |
 |---|---|
-| Code (maßgeblich) | GitHub **`Vikimaster92/hochzeit-website`**, Branch `main` (privat). Jeder Push auf `main` wird automatisch veröffentlicht. |
-| Altes Repo (nicht mehr verwenden) | `Vikimaster92/Hochzeit`, Branch `claude/focused-hopper-hmphfs` – enthält einen alten Commit mit Google-OAuth-Schlüssel; auf `main` dort liegt ein separates Planungs-Dashboard (Next.js). |
-| Hosting | **Cloudflare Pages**, Projekt `hochzeit-website` (Konto: technisches Konto des Bräutigams). Live: **https://hochzeit-website-2uf.pages.dev** (`hochzeit-website.pages.dev` gehört einem anderen Paar!) |
-| Secrets in Cloudflare (Typ **Secret**, Production) | `SITE_PASSWORD` (aktuell Vorschau-Passwort), `SESSION_SECRET` ✅ · **fehlen noch:** `APPS_SCRIPT_URL`, `APPS_SCRIPT_TOKEN`. Wegen `wrangler.toml` werden nur Secrets übernommen, und erst ab dem nächsten Deploy. |
-| Domain | `hochzeit-zimmermann.de` bei **Hetzner** registriert (Robot, Inhaber-Handle Viktor) ✅ · DNS-Zone in der **Hetzner Console** (Projekt „dancedesk“) mit `A @ → 46.225.237.183` (Coolify-Server) ✅ · **`www`-CNAME fehlt noch** |
-| Gästeliste | Google-Tabelle **„Hochzeitsplanung“** im gemeinsamen Konto `juvizimmermann@gmail.com`, Reiter **„Gästeliste“** (Kopfzeile Zeile 5, Spalten ab B). Wird von der Website **nur gelesen** (ADR 0002). |
-| Fotos (Originale) | Drive-Ordner „Website-Fotos“ (juvizimmermann) bzw. Fotograf-Galerie; verarbeitete WebP in `public/bilder/` |
-| Designvorschau | Claude-Artefakt „Hochzeit Designvorschau“ (3 Paletten, 2 Siegel) |
+| Code (maßgeblich) | GitHub **`Vikimaster92/hochzeit-website`** (privat). `main` = Live-Seite (jeder Push wird automatisch veröffentlicht). Branch **`design-v2`** = Überarbeitung nach Feedback (siehe 4.). |
+| Altes Repo (nicht mehr verwenden) | `Vikimaster92/Hochzeit` – Branch `claude/focused-hopper-hmphfs` hat einen alten Commit mit Google-OAuth-Schlüssel; auf dessen `main` liegt ein separates Planungs-Dashboard (Next.js). |
+| Hosting | **Cloudflare Pages**, Projekt `hochzeit-website` (technisches Konto des Bräutigams). Live: **https://hochzeit-website-2uf.pages.dev** – Login vom Brautpaar bestätigt ✅. Vorschau eines Branches: `https://<branch>.hochzeit-website-2uf.pages.dev` (gleiches Passwort). Achtung: `hochzeit-website.pages.dev` gehört einem anderen Paar. |
+| Secrets in Cloudflare (Typ **Secret**, Production) | `SITE_PASSWORD` (Vorschau-Passwort) ✅, `SESSION_SECRET` ✅ · fehlen: `APPS_SCRIPT_URL`, `APPS_SCRIPT_TOKEN`. Wegen `wrangler.toml` werden nur Secrets übernommen, wirksam erst ab dem nächsten Deploy. Neue Deploys werden automatisch aktiv. |
+| Domain | `hochzeit-zimmermann.de` bei **Hetzner** registriert ✅ · Zone in der **Hetzner Console** (Projekt „dancedesk“): `A @ → 46.225.237.183` ✅ · **`www`-CNAME fehlt noch** |
+| Gästeliste | Google-Tabelle **„Hochzeitsplanung“** im Konto `juvizimmermann@gmail.com`, Reiter „Gästeliste“ (Kopfzeile Zeile 5) – wird nur gelesen (ADR 0002). Reiter „Hotels“ enthält die Hotelplanung. |
+| Fotos | Standesamt: verarbeitete WebP in `public/bilder/` (Originale nicht im Repo). Moarhof-Bilder: von moarhof-samerberg.de, Nutzung vom Paar freigegeben (private Seite, Kunden des Moarhofs); keine Bilder mit fremden Paaren. Fotograf-Credit „Fotos: hflaviusart“. |
+| Designvorschau | Claude-Artefakt „Hochzeit Designvorschau“ (Paletten-/Siegel-Vergleich) |
 
-## 3. Was fertig ist
+## 3. Was fertig ist (auf `main`, live)
 
-- Website komplett (Inhalte, 3 Sprachen, Formular, Bearbeitungslink, Fristen, Datenschutz-Seite, Fotos: Hauptbild, 2 Bildbänder, Galerie mit Lightbox) – live und passwortgeschützt, von Claude per curl geprüft.
-- Design „A“ hell: cremeweiß `#FEFDF9`, Gold, Salbei, Buttons Palette 1 (weiß mit Goldrahmen), Siegel Salbei. **Kein Dunkelmodus** (ausdrücklicher Wunsch).
-- Backend: Login (HMAC-Cookie), RSVP-API mit Validierung, Fehlercodes, Fristen; 73 Tests grün (`npm test`).
-- Apps Script `apps-script/Code.gs` fertig geschrieben und gegen Nachbildung getestet (paralleler Reiter „Gästeliste (Rückmeldungen)“, „Bitte zuordnen“ mit Dropdown, Übersicht, Mail an `NOTIFY_EMAIL`) – **noch nicht in Google eingerichtet**.
-- Domain registriert, Zone + A-Eintrag angelegt. Weiterleitungs-Container für Coolify: `deploy/weiterleitung/`.
-- QR-Code für die Einladung: `docs/qr/www-hochzeit-zimmermann.svg` (zeigt auf https://www.hochzeit-zimmermann.de).
+- Website komplett inkl. Formular, Bearbeitungslink, Fristen, Datenschutz-Seite, Fotos (Hauptbild im Bogen, Bildbänder, Galerie mit Lightbox), Umschlag-Login, 73 Tests grün (`npm test`).
+- Design hell, cremeweiß, Gold + Salbei, Buttons Palette 1, Siegel Salbei. **Kein Dunkelmodus** (ausdrücklicher Wunsch – nie wieder einbauen).
+- Apps Script `apps-script/Code.gs` fertig, aber **noch nicht in Google eingerichtet**.
+- Domain registriert, Zone + A-Eintrag. Weiterleitung ohne www: `deploy/weiterleitung/` (Coolify, noch nicht deployt). QR-Code: `docs/qr/www-hochzeit-zimmermann.svg`.
+- Prüfadresse `GET /api/status` (zeigt nur ja/nein, ob Variablen ankommen) – **nach Einrichtung der Google-Tabelle entfernen** (`functions/api/status.js` + Zeile in `functions/_middleware.js`).
 
-## 4. Nächste Schritte (in dieser Reihenfolge)
+## 4. In Arbeit: Branch `design-v2` (Feedback des Brautpaars)
 
-1. **Login mit echtem Passwort testen** (Brautpaar, auf dem Handy) – falls noch nicht bestätigt.
-2. **Google-Tabelle anbinden** – Anleitung README → „1. Google-Tabelle + Apps Script“. Erst auf einer **Kopie** testen. Danach in Cloudflare die Secrets `APPS_SCRIPT_URL` + `APPS_SCRIPT_TOKEN` anlegen, Deploy auslösen, Test-Rückmeldung senden, Zeilen prüfen. Prüfadresse: `GET /api/status` zeigt nur ja/nein, ob Variablen ankommen – **nach erfolgreicher Einrichtung wieder entfernen** (`functions/api/status.js` + Zeile in `functions/_middleware.js`).
-3. **`www.hochzeit-zimmermann.de` verbinden** – `docs/anleitung-domain-hetzner.md` Schritt E: zuerst in Cloudflare Pages → Custom domains `www.hochzeit-zimmermann.de` hinzufügen, dann bei Hetzner `CNAME www → hochzeit-website-2uf.pages.dev.` Prüfen, ob die Hetzner-Warnung „Fehlerhafte Zonen-Delegierung“ verschwunden ist.
-4. **Weiterleitung ohne www** in Coolify (`deploy/weiterleitung/README.md`), Test mit `curl -I https://hochzeit-zimmermann.de`.
-5. Offene Entscheidungen/Inhalte (siehe `docs/grilling.md` → „Noch offen“): finale Palette 1/2/3 + Siegel Salbei/Gold (nur Tokens tauschen), Hauptgänge (`public/einstellungen.js`), Anfahrt/Parken, Trauzeugen-Kontakte, Hotelkontingente, Save-the-Date-Video (`public/media/`), Fotoalbum-Link (`inhalt.js` → `fotos.link`).
-6. Vor Versand der Einladungen: echtes Gästepasswort als `SITE_PASSWORD` setzen + Deploy, `entwurf: false` in `public/inhalt.js`, Google-OAuth-Schlüssel des Dashboard-Projekts in der Google Cloud Console erneuern (lag im alten Repo).
+Ein Agent setzt auf `design-v2` um (Vorschau: https://design-v2.hochzeit-website-2uf.pages.dev). **Zuerst prüfen, was davon schon auf dem Branch ist** (`git log origin/design-v2`), fehlende Punkte nachziehen, dann dem Paar zeigen und nach Freigabe in `main` mergen:
 
-## 5. Arbeitsweise, die sich bewährt hat
+1. Titelbild: Ausschnitt so, dass Viktor, Julia und Hund mittig im Bogen sind; Alternative „Kuss am See“ (`kuss-see`) per `?hauptbild=kuss-see` zum Vergleich – **Paar entscheidet**.
+2. „Zu weiß, lieblos, Karten hingeklatscht“: zusammenhängende Gestaltung (getönte Abschnitte, Papierstruktur, botanische Zweige, weniger Karten), Desktop + Handy.
+3. Schrift **dunkelgrün** (nicht bläulich).
+4. Save-the-Date-Video ganz nach unten.
+5. Tagesablauf mit Illustrationen je Punkt (Ankunft, Ringe, Sektgläser, Torte, Tisch, Teller, Tanz, Mond) + neuer Punkt **02:00 Ende der Feier**, „open end“ überall entfernen.
+6. Ort: Anfahrt-Unterpunkte (Auto/Bahn/Parken) raus; Landschaftsbild Samerberg als Hintergrund; Bildleiste Hofscheune, Trauplatz unter dem Apfelbaum, Tenne, Apfelbaumgarten, Stubn. (Eine Drohnenaufnahme „von oben“ wünscht sich Julia – gibt es auf der Moarhof-Seite nicht; ggf. vom Paar nachliefern lassen.)
+7. Infos (Dresscode/Geschenke) bebildern statt reinem Text.
+8. FAQ Fotos: „Unser Fotograf ist vor Ort … eigene Fotos erlaubt, während der Trauung bitte nur vom Platz aus.“
+9. Hotels (5, siehe 1.) und Trauzeugen mit Nachnamen.
+10. **Programmbeitrag komplett entfernen** (Formular, Server, Apps Script, Mail, Doku) – läuft direkt über die Trauzeugen; Musikwunsch bleibt.
 
-- Antworten auf **Deutsch**, Fragen an das Brautpaar als **Karten** (AskUserQuestion) mit Empfehlung zuerst.
-- Bei Klick-Anleitungen (Hetzner/Cloudflare): **ein Schritt pro Nachricht**, Screenshot anfordern, bevor etwas Kostenpflichtiges oder Endgültiges bestätigt wird. Keine Passwörter/Secrets in den Chat.
-- Entscheidungen sofort in `docs/grilling.md` (Protokoll), Begriffe in `GLOSSARY.md`, harte Entscheidungen als ADR in `docs/adr/`.
-- Technische Konten laufen über das technische Konto des Bräutigams, Hochzeitsthemen über `juvizimmermann@gmail.com`.
-- Netzwerk der Cloud-Umgebung „Hochzeit“: freigegeben sind `hochzeit-website-2uf.pages.dev`, `www.hochzeit-zimmermann.de`, `hochzeit-zimmermann.de` (für Live-Tests per curl). Picdrop/DNS-Abfragen sind gesperrt; Google Drive lädt nur Dateien < 10 MB.
+## 5. Danach (Reihenfolge)
 
-## 6. Wichtige Dateien
+1. `design-v2` dem Paar zeigen → Korrekturen → merge in `main`.
+2. **Google-Tabelle anbinden** (README → „1. Google-Tabelle + Apps Script“, erst auf Kopie). Danach Secrets `APPS_SCRIPT_URL` + `APPS_SCRIPT_TOKEN` in Cloudflare, Deploy, Test-Rückmeldung, `/api/status` entfernen.
+3. **`www.hochzeit-zimmermann.de`** verbinden (`docs/anleitung-domain-hetzner.md`, Schritt E: erst Cloudflare → Custom domains, dann Hetzner `CNAME www → hochzeit-website-2uf.pages.dev.`).
+4. Weiterleitung ohne www in Coolify (`deploy/weiterleitung/README.md`).
+5. Offen (`docs/grilling.md` → „Noch offen“): Palette/Siegel final, Hauptgänge (`public/einstellungen.js`), Trauzeugen-Kontaktdaten, Hotelkontingente, Save-the-Date-Videodatei (`public/media/`), Fotoalbum-Link (`inhalt.js` → `fotos.link`).
+6. Vor Versand: echtes Gästepasswort als `SITE_PASSWORD` + Deploy, `entwurf: false` in `public/inhalt.js`, Google-OAuth-Schlüssel des Dashboard-Projekts erneuern.
 
-`README.md` (Einrichtung) · `docs/schnittstelle.md` (API-, Daten- und Design-Vertrag) · `docs/grilling.md` (alle Entscheidungen) · `GLOSSARY.md` · `docs/adr/` · `public/inhalt.js` (alle Texte) · `public/einstellungen.js` (Frist, Hauptgänge, Altersgruppen) · `functions/_lib/loginseite.js` (Umschlag-Login, Farben oben) · `apps-script/Code.gs` · `tools/bilder.py` (Fotos verkleinern, Metadaten entfernen)
+## 6. Arbeitsweise, die sich bewährt hat
+
+- Deutsch, echte Umlaute, keine AI-Stilmarker; Fragen als **Karten** (nummerierte Optionen, Empfehlung zuerst).
+- Klick-Anleitungen (Cloudflare/Hetzner/Google): **ein Schritt pro Nachricht**, Screenshot anfordern, vor Kostenpflichtigem/Endgültigem stoppen. Keine Passwörter/Secrets in den Chat.
+- Änderungen erst auf einem Vorschau-Branch zeigen, dann nach `main`.
+- Entscheidungen sofort in `docs/grilling.md`, Begriffe in `GLOSSARY.md`, harte Entscheidungen als ADR.
+- Netzwerk der Cloud-Umgebung „Hochzeit“ erlaubt: `hochzeit-website-2uf.pages.dev`, `www.hochzeit-zimmermann.de`, `hochzeit-zimmermann.de`, `moarhof-samerberg.de`, `www.moarhof-samerberg.de` (Branch-Vorschauen wie `design-v2.…` sind nicht freigegeben – lokal mit `npm run dev` testen oder Host ergänzen). Picdrop und DNS-Abfragen gesperrt; Google Drive lädt nur Dateien < 10 MB (Fotos sonst direkt in den Chat hochladen lassen).
+
+## 7. Wichtige Dateien
+
+`README.md` · `docs/schnittstelle.md` · `docs/grilling.md` · `GLOSSARY.md` · `docs/adr/` · `public/inhalt.js` (Texte) · `public/einstellungen.js` (Frist, Hauptgänge, Altersgruppen) · `functions/_lib/loginseite.js` (Umschlag-Login) · `apps-script/Code.gs` · `tools/bilder.py` (Fotos verkleinern, Metadaten entfernen)
