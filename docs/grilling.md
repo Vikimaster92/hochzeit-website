@@ -128,6 +128,8 @@ Vorschau zu dieser Runde: `docs/konzept/ideen-runde-11.html` (im Browser öffnen
 | R11.7 | Countdown am und nach dem Hochzeitstag | Wird umgesetzt: am Tag „Heute ist es so weit“, danach „Verheiratet seit … Tagen“, Fotos-Kachel rückt nach vorn | ✅ |
 | R11.8 | Kapitel „Unsere Geschichte“ | Ja, als **Wisch-Karten** (links/rechts wie bei einer Dating-App, weil sich das Paar in der Corona-Zeit auf Tinder kennengelernt hat): Gäste wischen sich durch die Stationen, „gefällt mir / gefällt mir nicht“ ist ein reiner Gag und wird nicht gespeichert. Eigene Gestaltung, kein fremdes Logo oder Markenbild. **Bestätigt**, mit drei Ergänzungen: kurzer Wisch genügt (nicht weit schieben), Karten detaillierter (Zähler, Fortschrittspunkte), dazu ein Knopf „Lieber als Liste lesen“ für alle, die nicht wischen möchten. **Platz: direkt nach dem Start**, vor dem Tagesablauf | ✅ (Stationen, Texte, Fotos vom Paar) |
 | R11.9 | Essenswahl als Wisch-Karten? | **Nein, verworfen.** Normale Auswahl mit Gericht-Karten und einer kleinen Animation beim Antippen; pro Gast genau ein Hauptgang; nur im Rückmeldeformular, nirgends sonst auf der Seite. Datenmodell und API unverändert | ✅ |
+| R11.10 | Einstieg | Der **Umschlag mit Siegel bleibt der Anfang** (Login-Seite, unverändert, R7.1–R7.3). Nach dem Öffnen blendet die Seite ein und die Startanimationen (Kranz wächst, Countdown zählt hoch) beginnen erst dann. Die Ideen-Vorschau zeigt den Umschlag vorn; das Passwort wird dort nicht geprüft | ✅ |
+| R11.11 | Umfang „Unsere Geschichte“ | Fünf bis sechs Stationen | ✅ (Inhalte vom Paar) |
 
 ## Noch offen
 

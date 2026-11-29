@@ -191,6 +191,305 @@ footer{padding-block:28px;text-align:center;font-size:13px;color:var(--neben)}
 </head>
 <body>
 <!--SEITE-->
+<!--LOGIN-->
+<template id="login-vorlage"><style>
+
+
+
+
+
+
+:host{
+  /* ===== Farben der Login-Seite – alle an dieser einen Stelle (zum Austauschen) ===== */
+  /* Regeln weiter unten verwenden nur diese Custom Properties (keine Hexwerte). */
+  --seite:#fcfaf4;            /* Hintergrund (cremeweiß, wie --cream der Website) */
+  --seite-licht:#ffffff;      /* heller Schein in der Mitte */
+  --text:#2f4a3a;             /* Schrift: Dunkelgrün (wie --heading der Website) */
+  --text-leise:#55665b;       /* Nebentext, gedämpftes Grüngrau, ≥ 5,8:1 auf Karte */
+  --gold:#b8975a;             /* feine Linien/Ornamente (nicht für Text) */
+  --gold-text:#7a5a24;        /* Gold als Schrift, ≥ 6:1 auf Karte */
+  --fokus:#7a5a24;            /* Fokusrahmen, ≥ 3:1 auf Creme */
+  --fehler:#9b2f25;
+  --schatten:#2a2414;         /* Schattenfarbe für Umschlag, Siegel, Karte */
+  --blatt:#7e9672;            /* Salbeiblätter im Ornament auf der Karte */
+  /* Umschlag */
+  --env-papier:#fbf6ea;
+  --env-schatten:#eee4cf;
+  --env-kante:#d3c29c;
+  /* Futter (Innenseite): Champagner mit feinem Salbeimuster und Goldpunkten */
+  --futter-grund:#f3ead3;
+  --futter-linie:#a3a77a;
+  --futter-punkt:#b8975a;
+  /* Wachssiegel „Salbei“ (Licht / Grund / Schatten / Schimmer)
+     Alternative „Gold“: --wachs-hell:#f7e6b4; --wachs:#c6a55e; --wachs-dunkel:#6b6630; --wachs-glanz:#fff4d2; --glanz-staerke:.55 */
+  --wachs-hell:#d6dbb0;
+  --wachs:#8a9a6b;
+  --wachs-dunkel:#46512e;
+  --wachs-glanz:#f3d98f;
+  --glanz-staerke:.75;
+  /* Karte */
+  --karte:#fffcf4;
+  --karte-linie:#c9a96a;
+  --feld:#ffffff;
+  --feld-rand:#9a927f;        /* ≥ 3:1 zu Weiß */
+  /* Button – Palette 1 der Website: weiß, Goldrahmen + innere Goldlinie, dunkle Schrift */
+  --btn-grund:#ffffff;
+  --btn-grund-hover:#fbf5e6;
+  --btn-rand:#a07f42;
+  --btn-innenlinie:#b8975a;
+  --btn-text:#2f4a3a;
+  /* ===== Maße ===== */
+  --env-w:min(88vw,500px,max(280px,calc((100vh - 150px) * .73)));
+  --env-h:calc(var(--env-w) / 1.4211);
+  --serif:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@supports (height:100dvh){:host{--env-w:min(88vw,500px,max(280px,calc((100dvh - 150px) * .73)))}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.lg{position:fixed;inset:0;overflow-y:auto;margin:0;min-height:100vh;min-height:100dvh;color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,var(--seite-licht),var(--seite) 70%) no-repeat,var(--seite)}
+p{margin:0}
+h1{margin:0;font-weight:500}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fokus);outline-offset:3px}
+
+/* Szene: Umschlag und Karte liegen in derselben Rasterzelle, die Seite selbst scrollt. */
+.szene{min-height:100vh;min-height:100dvh;display:grid;place-items:center;
+  padding:56px max(16px,env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.umschlag,.dock{grid-area:1/1;min-width:0;max-width:100%}
+.umschlag,.skip,.sprachen-oben{display:none}
+.zu .umschlag{display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .35s ease}
+.zu .skip,.zu .sprachen-oben{display:block}
+.szene.blende .umschlag{opacity:0}
+.zu .szene:not(.lifted) .dock .letter{visibility:hidden} /* bis das Skript die Karte in den Umschlag gelegt hat */
+
+/* Umschlag */
+.stage{position:relative;width:var(--env-w);max-width:100%;aspect-ratio:162/114;transition:transform .7s cubic-bezier(.45,.05,.25,1),opacity .6s ease}
+.env-shadow{position:absolute;left:4%;right:4%;bottom:-6%;height:16%;border-radius:50%;background:var(--schatten);opacity:.22;filter:blur(14px)}
+.env-back,.env-front,.flap{position:absolute;left:0;width:100%}
+.env-back{top:0;height:100%;z-index:1;border-radius:6px;overflow:hidden}
+.env-back svg,.env-front svg{display:block;width:100%;height:100%}
+.env-front{top:0;height:100%;z-index:4;pointer-events:none}
+.flap{top:0;height:68.4%;z-index:5;transform-origin:50% 0;transform-style:preserve-3d;transform:perspective(1400px) rotateX(0deg);transition:transform .7s cubic-bezier(.5,0,.25,1);pointer-events:none}
+.flap .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap .face svg{display:block;width:100%;height:100%;overflow:visible}
+.flap .face.in{transform:rotateX(180deg)}
+.flap-open .flap{transform:perspective(1400px) rotateX(180deg)}
+.flap-behind .flap{z-index:1}
+.p-shade{fill:var(--env-schatten)}
+.p-edge{fill:none;stroke:var(--env-kante);stroke-width:.5}
+
+/* Siegel */
+.seal{position:absolute;z-index:8;left:50%;top:66%;width:24%;aspect-ratio:1;max-width:132px;min-width:76px;transform:translate(-50%,-50%);
+  border:0;padding:0;margin:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.seal:focus-visible{outline:2px solid var(--fokus);outline-offset:6px}
+.seal .half{position:absolute;inset:0;transition:transform .2s}
+.seal .half svg{width:100%;height:100%;display:block;overflow:visible}
+.seal .half.r{clip-path:polygon(52% 0,100% 0,100% 100%,53% 100%,47% 79%,54% 63%,45% 49%,55% 31%,47% 17%)}
+.cracking .seal .half.l{clip-path:polygon(0 0,52% 0,47% 17%,55% 31%,45% 49%,54% 63%,47% 79%,53% 100%,0 100%)}
+.seal-shadow{position:absolute;inset:10% 8% -2% 8%;border-radius:50%;background:var(--schatten);opacity:.3;filter:blur(7px);transform:translateY(6%)}
+.seal:hover .half{transform:scale(1.03)}
+.seal:active .half{transform:scale(.97)}
+.wachs-text{font-family:var(--serif);font-style:italic;font-weight:500}
+.cracking .seal{pointer-events:none;outline:none}
+.cracking .seal .half.l{animation:crackL .65s cubic-bezier(.4,0,.7,.4) forwards}
+.cracking .seal .half.r{animation:crackR .65s cubic-bezier(.4,0,.7,.4) forwards}
+.cracking .seal-shadow{animation:ausblenden .4s forwards}
+@keyframes crackL{0%{transform:none}14%{transform:scale(.95)}26%{transform:translate(-2px,0) rotate(-2deg);opacity:1}100%{transform:translate(-34%,70%) rotate(-32deg);opacity:0}}
+@keyframes crackR{0%{transform:none}14%{transform:scale(.95)}26%{transform:translate(2px,0) rotate(2deg);opacity:1}100%{transform:translate(34%,78%) rotate(28deg);opacity:0}}
+@keyframes ausblenden{to{opacity:0}}
+@keyframes einblenden{from{opacity:0}}
+
+/* Karte */
+.letter{position:absolute;z-index:2;left:5%;top:5%;width:90%;transition:transform .8s cubic-bezier(.3,.1,.2,1),opacity .4s ease;color:var(--text)}
+.letter-sheet{position:relative;--lr:3px;filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--schatten) 10%,transparent)) drop-shadow(0 14px 22px color-mix(in srgb,var(--schatten) 20%,transparent))}
+.letter-top,.letter-fold{background-color:var(--karte)}
+.letter-top{position:relative;min-height:calc(var(--env-h) * .86);display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;padding:16px 18px;
+  border-radius:var(--lr) var(--lr) 0 0;background-image:radial-gradient(140% 100% at 50% 0%,color-mix(in srgb,var(--seite-licht) 70%,transparent),transparent 60%)}
+.stage .letter-top{border-radius:var(--lr)}
+.letter-top::before{content:"";position:absolute;inset:8px;border:1px solid var(--karte-linie);pointer-events:none}
+.l-eyebrow{font-size:clamp(.62rem,1.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-text)}
+.l-names{font-family:var(--serif);font-size:calc(var(--env-w) * .1);line-height:1.05;font-weight:500;letter-spacing:.005em}
+.l-names .amp{font-style:italic;color:var(--gold-text);padding:0 .04em}
+.l-sprig{width:120px;height:auto;aspect-ratio:240/20;margin:2px 0;--orn-bg:var(--karte)}
+.l-date{font-family:var(--serif);font-size:max(1rem,calc(var(--env-w) * .044));letter-spacing:.05em;font-weight:500}
+.l-place{font-size:clamp(.72rem,1.9vw,.8rem);color:var(--text-leise);letter-spacing:.04em}
+.letter-fold{border-radius:0 0 var(--lr) var(--lr);border-top:1px dashed color-mix(in srgb,var(--gold-text) 40%,transparent);padding:10px clamp(16px,4vw,28px) 22px;display:grid;gap:12px;
+  background-image:linear-gradient(180deg,color-mix(in srgb,var(--schatten) 5%,transparent),transparent 26px);
+  transform-origin:50% 0;transform:perspective(900px) rotateX(-90deg);opacity:0;visibility:hidden;
+  transition:transform .55s cubic-bezier(.3,.1,.2,1) .25s,opacity .3s ease .25s,visibility 0s linear .25s}
+.letter.docked .letter-fold{transform:none;opacity:1;visibility:visible}
+.l-lang{display:flex;justify-content:center;align-items:center;font-size:.8rem;font-weight:600;letter-spacing:.1em;color:var(--text-leise)}
+.l-lang a,.l-lang [aria-current]{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 6px;text-decoration:none}
+.l-lang a{color:var(--text-leise)}
+.l-lang a:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.l-lang [aria-current]{color:var(--text);position:relative}
+.l-lang [aria-current]::after{content:"";position:absolute;width:22px;height:1px;background:var(--gold-text);transform:translateY(11px)}
+.l-lang .punkt{opacity:.6}
+form{display:grid;gap:10px;margin:0}
+label{font-weight:600;font-size:.9rem;color:var(--text)}
+.l-hint{font-size:.875rem;color:var(--text-leise);margin-top:-6px;line-height:1.45}
+.pw{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--feld-rand);border-radius:2px;background:var(--feld);color:var(--text);font:inherit;font-size:1rem}
+.pw:focus{outline:2px solid var(--fokus);outline-offset:1px}
+.pw[aria-invalid="true"]{border-color:var(--fehler)}
+.l-error{color:var(--fehler);font-size:.875rem;font-weight:600;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.l-error svg{width:16px;height:16px;flex:none;margin-top:1px}
+.l-submit{margin-top:4px;min-height:48px;width:100%;border:1px solid var(--btn-rand);border-radius:2px;background:var(--btn-grund);color:var(--btn-text);
+  font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;
+  box-shadow:inset 0 0 0 3px var(--btn-grund),inset 0 0 0 4px var(--btn-innenlinie);transition:background-color .2s,box-shadow .2s}
+.l-submit:hover{background:var(--btn-grund-hover);box-shadow:inset 0 0 0 3px var(--btn-grund-hover),inset 0 0 0 4px var(--btn-innenlinie)}
+.l-submit svg{width:18px;height:18px;flex:none}
+.letter.sendet .letter-sheet{opacity:.6;transform:scale(.985);transition:opacity .3s ease,transform .3s ease}
+.letter.fehler .letter-sheet{animation:shake .45s .15s}
+.letter.ein{animation:einblenden .4s ease both}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+/* Ablauf */
+.opening .stage{transform:translateY(calc(var(--env-h) * .45))}
+.rise .stage .letter{transform:translateY(calc(var(--env-h) * -.97))}
+.lifted .stage{transform:translateY(calc(var(--env-h) * .9));opacity:0}
+.dock .letter{position:relative;left:auto;top:auto;width:calc(var(--env-w) * .9);max-width:100%}
+
+.hinweis{color:var(--text);font-size:.95rem;text-align:center;max-width:min(100%,46ch);text-wrap:balance;animation:puls 2.6s ease-in-out infinite;transition:opacity .3s}
+.opening .hinweis{opacity:0!important;animation:none}
+@keyframes puls{0%,100%{opacity:.7}50%{opacity:1}} /* auch bei .7 noch AA-Kontrast */
+.skip{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;min-height:44px;padding:10px 10px;
+  background:transparent;border:0;color:var(--text-leise);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.skip:hover{color:var(--text)}
+.sprachen-oben{position:absolute;top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));font-size:.8rem;font-weight:600;letter-spacing:.1em;color:var(--text-leise)}
+.sprachen-oben a,.sprachen-oben [aria-current]{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}
+.sprachen-oben a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--text)}
+.sprachen-oben [aria-current]{color:var(--text)}
+.blende .seal{pointer-events:none}
+.szene.lifted~.sprachen-oben,.szene.lifted~.skip,.szene.cracking~.skip,.szene.blende~.skip{visibility:hidden}
+
+@media (max-width:420px){.letter-fold{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){
+  .stage,.letter,.flap,.letter-fold,.seal .half,.l-submit{transition:none!important}
+  .hinweis{animation:none;opacity:1}
+  .letter.fehler .letter-sheet{animation:none}
+  .letter.sendet .letter-sheet{transform:none}
+}
+</style><div class="lg js zu">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="paperTex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.32 0 0 0 -0.1" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="tex"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tex"/></feMerge></filter>
+<filter id="flapShadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" style="flood-color:var(--schatten)" flood-opacity=".2"/></filter>
+<filter id="edgeShadow" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="-.6" stdDeviation=".9" style="flood-color:var(--schatten)" flood-opacity=".14"/></filter>
+<linearGradient id="gSideL" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--env-papier)"/><stop offset="1" style="stop-color:var(--env-schatten)"/></linearGradient>
+<linearGradient id="gSideR" x1="1" x2="0" y1="0" y2="0"><stop offset="0" style="stop-color:var(--env-papier)"/><stop offset="1" style="stop-color:var(--env-schatten)"/></linearGradient>
+<linearGradient id="gBottom" x1="0" x2="0" y1="1" y2="0"><stop offset="0" style="stop-color:var(--env-papier)"/><stop offset=".85" style="stop-color:var(--env-papier)"/><stop offset="1" style="stop-color:var(--env-schatten)"/></linearGradient>
+<linearGradient id="gFlap" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--env-schatten)"/><stop offset=".25" style="stop-color:var(--env-papier)"/><stop offset="1" style="stop-color:var(--env-papier)"/></linearGradient>
+<pattern id="futter" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" style="fill:var(--futter-grund)"/><path d="M0 0H8M0 0V8" style="stroke:var(--futter-linie)" stroke-width=".35" opacity=".8"/><circle cx="4" cy="4" r=".7" style="fill:var(--futter-punkt)" opacity=".9"/></pattern>
+<radialGradient id="waxG" cx="36%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--wachs-hell)"/><stop offset=".5" style="stop-color:var(--wachs)"/><stop offset="1" style="stop-color:var(--wachs-dunkel)"/></radialGradient>
+<radialGradient id="waxPress" cx="62%" cy="68%" r="70%"><stop offset="0" style="stop-color:var(--wachs-hell)" stop-opacity=".55"/><stop offset=".6" style="stop-color:var(--wachs)"/><stop offset="1" style="stop-color:var(--wachs-dunkel)"/></radialGradient>
+<linearGradient id="waxSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--wachs-glanz)" stop-opacity="1"/><stop offset=".3" style="stop-color:var(--wachs-glanz)" stop-opacity=".35"/><stop offset=".55" style="stop-color:var(--wachs-glanz)" stop-opacity="0"/><stop offset=".8" style="stop-color:var(--wachs-glanz)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--wachs-glanz)" stop-opacity=".6"/></linearGradient>
+<radialGradient id="waxGloss" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--seite-licht)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--seite-licht)" stop-opacity="0"/></radialGradient>
+<filter id="waxBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+<symbol id="blatt" viewBox="0 -6 24 12"><path d="M0 0C5-6 17-7 24 0C17 7 5 6 0 0Z"/></symbol>
+<symbol id="ornament" viewBox="0 0 240 20"><path d="M0 10H84M156 10H240" style="fill:none;stroke:var(--gold);stroke-width:1"/><use href="#blatt" x="88" y="4.5" width="17" height="8.5" transform="rotate(-24 96 9)" style="fill:var(--blatt)"/><use href="#blatt" x="135" y="4.5" width="17" height="8.5" transform="rotate(204 144 10)" style="fill:var(--blatt)"/><rect x="116" y="6" width="8" height="8" transform="rotate(45 120 10)" style="fill:var(--orn-bg);stroke:var(--gold);stroke-width:1"/></symbol>
+</defs></svg>
+<main class="szene" id="szene" data-umschlag="zu">
+<div class="umschlag">
+<div class="stage" id="stage">
+<div class="env-shadow"></div>
+<div class="env-back"><svg viewBox="0 0 162 114" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="162" height="114" class="p-shade"/><rect x="4" y="3" width="154" height="70" fill="url(#futter)"/><rect x="4" y="3" width="154" height="10" style="fill:var(--schatten)" opacity=".08"/></svg></div>
+<div class="env-front" aria-hidden="true"><svg viewBox="0 0 162 114" preserveAspectRatio="none" focusable="false"><g filter="url(#paperTex)"><path d="M0 0 L77 59 Q81 62 77 65 L0 114 Z" fill="url(#gSideL)"/><path d="M162 0 L85 59 Q81 62 85 65 L162 114 Z" fill="url(#gSideR)"/><path d="M0 114 L73 66 Q81 60 89 66 L162 114 Z" fill="url(#gBottom)" filter="url(#edgeShadow)"/></g><path d="M0 0 L77 59 Q81 62 77 65 L0 114 M162 0 L85 59 Q81 62 85 65 L162 114" class="p-edge" opacity=".7"/></svg></div>
+<div class="flap" aria-hidden="true"><div class="face out"><svg viewBox="0 0 162 78" preserveAspectRatio="none" focusable="false"><g filter="url(#flapShadow)"><path d="M0 0 H162 L86 74 Q81 78 76 74 Z" fill="url(#gFlap)" filter="url(#paperTex)"/></g><path d="M0 0 L76 74 Q81 78 86 74 L162 0" class="p-edge"/></svg></div><div class="face in"><svg viewBox="0 0 162 78" preserveAspectRatio="none" focusable="false"><path d="M0 78 H162 L86 4 Q81 0 76 4 Z" class="p-shade"/><path d="M9 78 H153 L84.5 12 Q81 9 77.5 12 Z" fill="url(#futter)"/></svg></div></div>
+<button class="seal" id="siegel" type="button" aria-label="Siegel brechen und Einladung öffnen"><span class="seal-shadow" aria-hidden="true"></span><span class="half l" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M115.78 55.44 Q114.05 60.00 113.85 64.25 Q113.65 68.50 112.37 72.55 Q111.09 76.60 110.86 81.20 Q110.63 85.80 106.80 88.51 Q102.97 91.22 100.27 94.39 Q97.56 97.56 93.61 99.19 Q89.66 100.82 86.92 104.14 Q84.18 107.46 80.40 109.31 Q76.62 111.16 72.68 113.18 Q68.74 115.20 64.37 115.56 Q60.00 115.92 55.76 114.73 Q51.52 113.54 47.09 113.47 Q42.65 113.39 38.75 111.38 Q34.84 109.37 31.13 107.11 Q27.41 104.85 24.62 101.51 Q21.83 98.17 19.95 94.32 Q18.06 90.47 16.24 86.85 Q14.42 83.22 12.71 79.57 Q11.00 75.92 8.74 72.20 Q6.47 68.48 6.29 64.24 Q6.11 60.00 5.42 55.62 Q4.74 51.25 7.45 47.53 Q10.17 43.81 11.70 39.99 Q13.23 36.17 14.06 31.70 Q14.89 27.23 18.01 24.18 Q21.13 21.13 23.62 17.24 Q26.10 13.35 30.74 12.51 Q35.38 11.68 39.61 10.97 Q43.84 10.26 47.76 8.85 Q51.68 7.44 55.84 6.20 Q60.00 4.96 64.16 6.24 Q68.31 7.52 72.59 7.82 Q76.86 8.12 80.20 10.95 Q83.55 13.79 86.84 16.15 Q90.14 18.52 93.73 20.60 Q97.33 22.67 101.22 24.95 Q105.12 27.22 107.72 30.79 Q110.32 34.36 112.00 38.46 Q113.69 42.56 115.60 46.72 Q117.52 50.89 115.78 55.44Z" style="fill:var(--schatten)" opacity=".35" transform="translate(1.5 3)" filter="url(#waxBlur)"/><path d="M115.78 55.44 Q114.05 60.00 113.85 64.25 Q113.65 68.50 112.37 72.55 Q111.09 76.60 110.86 81.20 Q110.63 85.80 106.80 88.51 Q102.97 91.22 100.27 94.39 Q97.56 97.56 93.61 99.19 Q89.66 100.82 86.92 104.14 Q84.18 107.46 80.40 109.31 Q76.62 111.16 72.68 113.18 Q68.74 115.20 64.37 115.56 Q60.00 115.92 55.76 114.73 Q51.52 113.54 47.09 113.47 Q42.65 113.39 38.75 111.38 Q34.84 109.37 31.13 107.11 Q27.41 104.85 24.62 101.51 Q21.83 98.17 19.95 94.32 Q18.06 90.47 16.24 86.85 Q14.42 83.22 12.71 79.57 Q11.00 75.92 8.74 72.20 Q6.47 68.48 6.29 64.24 Q6.11 60.00 5.42 55.62 Q4.74 51.25 7.45 47.53 Q10.17 43.81 11.70 39.99 Q13.23 36.17 14.06 31.70 Q14.89 27.23 18.01 24.18 Q21.13 21.13 23.62 17.24 Q26.10 13.35 30.74 12.51 Q35.38 11.68 39.61 10.97 Q43.84 10.26 47.76 8.85 Q51.68 7.44 55.84 6.20 Q60.00 4.96 64.16 6.24 Q68.31 7.52 72.59 7.82 Q76.86 8.12 80.20 10.95 Q83.55 13.79 86.84 16.15 Q90.14 18.52 93.73 20.60 Q97.33 22.67 101.22 24.95 Q105.12 27.22 107.72 30.79 Q110.32 34.36 112.00 38.46 Q113.69 42.56 115.60 46.72 Q117.52 50.89 115.78 55.44Z" fill="url(#waxG)"/><path d="M109.83 55.99 Q109.00 60.00 108.17 63.75 Q107.35 67.50 106.16 71.05 Q104.96 74.61 105.20 78.88 Q105.44 83.15 102.74 86.12 Q100.03 89.09 97.95 92.48 Q95.87 95.87 92.80 98.40 Q89.73 100.92 86.29 102.88 Q82.84 104.83 79.19 106.33 Q75.54 107.83 71.67 108.53 Q67.80 109.24 63.90 110.29 Q60.00 111.34 56.04 110.70 Q52.07 110.06 47.88 110.12 Q43.70 110.17 40.65 107.06 Q37.61 103.94 34.80 101.25 Q31.99 98.56 29.15 96.12 Q26.32 93.68 23.40 91.20 Q20.48 88.71 17.76 85.81 Q15.04 82.91 13.08 79.40 Q11.12 75.88 11.09 71.82 Q11.07 67.75 10.06 63.87 Q9.04 60.00 8.12 55.82 Q7.19 51.64 8.68 47.72 Q10.16 43.81 11.69 39.99 Q13.22 36.16 16.39 33.39 Q19.56 30.62 22.52 28.05 Q25.48 25.48 28.48 23.11 Q31.48 20.74 34.53 18.37 Q37.58 16.00 41.30 14.95 Q45.02 13.90 48.70 12.86 Q52.37 11.83 56.18 10.28 Q60.00 8.74 63.80 10.35 Q67.61 11.96 71.60 11.99 Q75.59 12.03 79.37 13.29 Q83.16 14.54 86.81 16.31 Q90.45 18.08 93.65 20.62 Q96.85 23.15 99.21 26.47 Q101.58 29.79 103.21 33.47 Q104.84 37.15 106.65 40.70 Q108.45 44.26 109.55 48.12 Q110.66 51.98 109.83 55.99Z" fill="none" style="stroke:var(--wachs-hell)" stroke-width="1.2" opacity=".4"/><circle cx="60" cy="60" r="41.5" fill="none" style="stroke:var(--wachs-glanz)" stroke-width="1.4" opacity=".75" transform="translate(-.6 -.8)"/><circle cx="60" cy="60" r="41" fill="none" style="stroke:var(--wachs-dunkel)" stroke-width="2" opacity=".7"/><circle cx="60" cy="60" r="40" fill="url(#waxPress)"/><circle cx="60" cy="60" r="35.5" fill="none" style="stroke:var(--wachs-glanz)" stroke-width="1.6" stroke-dasharray=".1 4.2" stroke-linecap="round" opacity=".8"/><g transform="translate(0.9 1.1)" style="fill:var(--wachs-glanz)" opacity="0.85"><text x="47" y="74" text-anchor="middle" class="wachs-text" font-size="44">J</text><text x="60" y="58" text-anchor="middle" class="wachs-text" font-size="17">&amp;</text><text x="74" y="74" text-anchor="middle" class="wachs-text" font-size="44">V</text></g><g transform="translate(-0.7 -0.9)" style="fill:var(--wachs-dunkel)" opacity="0.9"><text x="47" y="74" text-anchor="middle" class="wachs-text" font-size="44">J</text><text x="60" y="58" text-anchor="middle" class="wachs-text" font-size="17">&amp;</text><text x="74" y="74" text-anchor="middle" class="wachs-text" font-size="44">V</text></g><g transform="translate(0 0)" style="fill:var(--wachs)" opacity="1"><text x="47" y="74" text-anchor="middle" class="wachs-text" font-size="44">J</text><text x="60" y="58" text-anchor="middle" class="wachs-text" font-size="17">&amp;</text><text x="74" y="74" text-anchor="middle" class="wachs-text" font-size="44">V</text></g><path d="M115.78 55.44 Q114.05 60.00 113.85 64.25 Q113.65 68.50 112.37 72.55 Q111.09 76.60 110.86 81.20 Q110.63 85.80 106.80 88.51 Q102.97 91.22 100.27 94.39 Q97.56 97.56 93.61 99.19 Q89.66 100.82 86.92 104.14 Q84.18 107.46 80.40 109.31 Q76.62 111.16 72.68 113.18 Q68.74 115.20 64.37 115.56 Q60.00 115.92 55.76 114.73 Q51.52 113.54 47.09 113.47 Q42.65 113.39 38.75 111.38 Q34.84 109.37 31.13 107.11 Q27.41 104.85 24.62 101.51 Q21.83 98.17 19.95 94.32 Q18.06 90.47 16.24 86.85 Q14.42 83.22 12.71 79.57 Q11.00 75.92 8.74 72.20 Q6.47 68.48 6.29 64.24 Q6.11 60.00 5.42 55.62 Q4.74 51.25 7.45 47.53 Q10.17 43.81 11.70 39.99 Q13.23 36.17 14.06 31.70 Q14.89 27.23 18.01 24.18 Q21.13 21.13 23.62 17.24 Q26.10 13.35 30.74 12.51 Q35.38 11.68 39.61 10.97 Q43.84 10.26 47.76 8.85 Q51.68 7.44 55.84 6.20 Q60.00 4.96 64.16 6.24 Q68.31 7.52 72.59 7.82 Q76.86 8.12 80.20 10.95 Q83.55 13.79 86.84 16.15 Q90.14 18.52 93.73 20.60 Q97.33 22.67 101.22 24.95 Q105.12 27.22 107.72 30.79 Q110.32 34.36 112.00 38.46 Q113.69 42.56 115.60 46.72 Q117.52 50.89 115.78 55.44Z" fill="url(#waxSheen)" style="opacity:var(--glanz-staerke)"/><ellipse cx="38" cy="30" rx="16" ry="7" fill="url(#waxGloss)" transform="rotate(-35 38 30)" style="opacity:var(--glanz-staerke)"/></svg></span><span class="half r" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M115.78 55.44 Q114.05 60.00 113.85 64.25 Q113.65 68.50 112.37 72.55 Q111.09 76.60 110.86 81.20 Q110.63 85.80 106.80 88.51 Q102.97 91.22 100.27 94.39 Q97.56 97.56 93.61 99.19 Q89.66 100.82 86.92 104.14 Q84.18 107.46 80.40 109.31 Q76.62 111.16 72.68 113.18 Q68.74 115.20 64.37 115.56 Q60.00 115.92 55.76 114.73 Q51.52 113.54 47.09 113.47 Q42.65 113.39 38.75 111.38 Q34.84 109.37 31.13 107.11 Q27.41 104.85 24.62 101.51 Q21.83 98.17 19.95 94.32 Q18.06 90.47 16.24 86.85 Q14.42 83.22 12.71 79.57 Q11.00 75.92 8.74 72.20 Q6.47 68.48 6.29 64.24 Q6.11 60.00 5.42 55.62 Q4.74 51.25 7.45 47.53 Q10.17 43.81 11.70 39.99 Q13.23 36.17 14.06 31.70 Q14.89 27.23 18.01 24.18 Q21.13 21.13 23.62 17.24 Q26.10 13.35 30.74 12.51 Q35.38 11.68 39.61 10.97 Q43.84 10.26 47.76 8.85 Q51.68 7.44 55.84 6.20 Q60.00 4.96 64.16 6.24 Q68.31 7.52 72.59 7.82 Q76.86 8.12 80.20 10.95 Q83.55 13.79 86.84 16.15 Q90.14 18.52 93.73 20.60 Q97.33 22.67 101.22 24.95 Q105.12 27.22 107.72 30.79 Q110.32 34.36 112.00 38.46 Q113.69 42.56 115.60 46.72 Q117.52 50.89 115.78 55.44Z" style="fill:var(--schatten)" opacity=".35" transform="translate(1.5 3)" filter="url(#waxBlur)"/><path d="M115.78 55.44 Q114.05 60.00 113.85 64.25 Q113.65 68.50 112.37 72.55 Q111.09 76.60 110.86 81.20 Q110.63 85.80 106.80 88.51 Q102.97 91.22 100.27 94.39 Q97.56 97.56 93.61 99.19 Q89.66 100.82 86.92 104.14 Q84.18 107.46 80.40 109.31 Q76.62 111.16 72.68 113.18 Q68.74 115.20 64.37 115.56 Q60.00 115.92 55.76 114.73 Q51.52 113.54 47.09 113.47 Q42.65 113.39 38.75 111.38 Q34.84 109.37 31.13 107.11 Q27.41 104.85 24.62 101.51 Q21.83 98.17 19.95 94.32 Q18.06 90.47 16.24 86.85 Q14.42 83.22 12.71 79.57 Q11.00 75.92 8.74 72.20 Q6.47 68.48 6.29 64.24 Q6.11 60.00 5.42 55.62 Q4.74 51.25 7.45 47.53 Q10.17 43.81 11.70 39.99 Q13.23 36.17 14.06 31.70 Q14.89 27.23 18.01 24.18 Q21.13 21.13 23.62 17.24 Q26.10 13.35 30.74 12.51 Q35.38 11.68 39.61 10.97 Q43.84 10.26 47.76 8.85 Q51.68 7.44 55.84 6.20 Q60.00 4.96 64.16 6.24 Q68.31 7.52 72.59 7.82 Q76.86 8.12 80.20 10.95 Q83.55 13.79 86.84 16.15 Q90.14 18.52 93.73 20.60 Q97.33 22.67 101.22 24.95 Q105.12 27.22 107.72 30.79 Q110.32 34.36 112.00 38.46 Q113.69 42.56 115.60 46.72 Q117.52 50.89 115.78 55.44Z" fill="url(#waxG)"/><path d="M109.83 55.99 Q109.00 60.00 108.17 63.75 Q107.35 67.50 106.16 71.05 Q104.96 74.61 105.20 78.88 Q105.44 83.15 102.74 86.12 Q100.03 89.09 97.95 92.48 Q95.87 95.87 92.80 98.40 Q89.73 100.92 86.29 102.88 Q82.84 104.83 79.19 106.33 Q75.54 107.83 71.67 108.53 Q67.80 109.24 63.90 110.29 Q60.00 111.34 56.04 110.70 Q52.07 110.06 47.88 110.12 Q43.70 110.17 40.65 107.06 Q37.61 103.94 34.80 101.25 Q31.99 98.56 29.15 96.12 Q26.32 93.68 23.40 91.20 Q20.48 88.71 17.76 85.81 Q15.04 82.91 13.08 79.40 Q11.12 75.88 11.09 71.82 Q11.07 67.75 10.06 63.87 Q9.04 60.00 8.12 55.82 Q7.19 51.64 8.68 47.72 Q10.16 43.81 11.69 39.99 Q13.22 36.16 16.39 33.39 Q19.56 30.62 22.52 28.05 Q25.48 25.48 28.48 23.11 Q31.48 20.74 34.53 18.37 Q37.58 16.00 41.30 14.95 Q45.02 13.90 48.70 12.86 Q52.37 11.83 56.18 10.28 Q60.00 8.74 63.80 10.35 Q67.61 11.96 71.60 11.99 Q75.59 12.03 79.37 13.29 Q83.16 14.54 86.81 16.31 Q90.45 18.08 93.65 20.62 Q96.85 23.15 99.21 26.47 Q101.58 29.79 103.21 33.47 Q104.84 37.15 106.65 40.70 Q108.45 44.26 109.55 48.12 Q110.66 51.98 109.83 55.99Z" fill="none" style="stroke:var(--wachs-hell)" stroke-width="1.2" opacity=".4"/><circle cx="60" cy="60" r="41.5" fill="none" style="stroke:var(--wachs-glanz)" stroke-width="1.4" opacity=".75" transform="translate(-.6 -.8)"/><circle cx="60" cy="60" r="41" fill="none" style="stroke:var(--wachs-dunkel)" stroke-width="2" opacity=".7"/><circle cx="60" cy="60" r="40" fill="url(#waxPress)"/><circle cx="60" cy="60" r="35.5" fill="none" style="stroke:var(--wachs-glanz)" stroke-width="1.6" stroke-dasharray=".1 4.2" stroke-linecap="round" opacity=".8"/><g transform="translate(0.9 1.1)" style="fill:var(--wachs-glanz)" opacity="0.85"><text x="47" y="74" text-anchor="middle" class="wachs-text" font-size="44">J</text><text x="60" y="58" text-anchor="middle" class="wachs-text" font-size="17">&amp;</text><text x="74" y="74" text-anchor="middle" class="wachs-text" font-size="44">V</text></g><g transform="translate(-0.7 -0.9)" style="fill:var(--wachs-dunkel)" opacity="0.9"><text x="47" y="74" text-anchor="middle" class="wachs-text" font-size="44">J</text><text x="60" y="58" text-anchor="middle" class="wachs-text" font-size="17">&amp;</text><text x="74" y="74" text-anchor="middle" class="wachs-text" font-size="44">V</text></g><g transform="translate(0 0)" style="fill:var(--wachs)" opacity="1"><text x="47" y="74" text-anchor="middle" class="wachs-text" font-size="44">J</text><text x="60" y="58" text-anchor="middle" class="wachs-text" font-size="17">&amp;</text><text x="74" y="74" text-anchor="middle" class="wachs-text" font-size="44">V</text></g><path d="M115.78 55.44 Q114.05 60.00 113.85 64.25 Q113.65 68.50 112.37 72.55 Q111.09 76.60 110.86 81.20 Q110.63 85.80 106.80 88.51 Q102.97 91.22 100.27 94.39 Q97.56 97.56 93.61 99.19 Q89.66 100.82 86.92 104.14 Q84.18 107.46 80.40 109.31 Q76.62 111.16 72.68 113.18 Q68.74 115.20 64.37 115.56 Q60.00 115.92 55.76 114.73 Q51.52 113.54 47.09 113.47 Q42.65 113.39 38.75 111.38 Q34.84 109.37 31.13 107.11 Q27.41 104.85 24.62 101.51 Q21.83 98.17 19.95 94.32 Q18.06 90.47 16.24 86.85 Q14.42 83.22 12.71 79.57 Q11.00 75.92 8.74 72.20 Q6.47 68.48 6.29 64.24 Q6.11 60.00 5.42 55.62 Q4.74 51.25 7.45 47.53 Q10.17 43.81 11.70 39.99 Q13.23 36.17 14.06 31.70 Q14.89 27.23 18.01 24.18 Q21.13 21.13 23.62 17.24 Q26.10 13.35 30.74 12.51 Q35.38 11.68 39.61 10.97 Q43.84 10.26 47.76 8.85 Q51.68 7.44 55.84 6.20 Q60.00 4.96 64.16 6.24 Q68.31 7.52 72.59 7.82 Q76.86 8.12 80.20 10.95 Q83.55 13.79 86.84 16.15 Q90.14 18.52 93.73 20.60 Q97.33 22.67 101.22 24.95 Q105.12 27.22 107.72 30.79 Q110.32 34.36 112.00 38.46 Q113.69 42.56 115.60 46.72 Q117.52 50.89 115.78 55.44Z" fill="url(#waxSheen)" style="opacity:var(--glanz-staerke)"/><ellipse cx="38" cy="30" rx="16" ry="7" fill="url(#waxGloss)" transform="rotate(-35 38 30)" style="opacity:var(--glanz-staerke)"/></svg></span></button>
+</div>
+<p class="hinweis">Tippt auf das Siegel, um die Einladung zu öffnen</p>
+</div>
+<div class="dock" id="dock">
+<div class="letter docked" id="karte">
+<div class="letter-sheet">
+<div class="letter-top">
+<p class="l-eyebrow">Einladung zur Hochzeit</p>
+<h1 class="l-names">Julia <span class="amp">&amp;</span> Viktor</h1>
+<svg class="l-sprig" viewBox="0 0 240 20" aria-hidden="true" focusable="false"><use href="#ornament"/></svg>
+<p class="l-date">12. Juni 2027</p>
+<p class="l-place">Moarhof Samerberg</p>
+</div>
+<div class="letter-fold">
+<nav class="l-lang" aria-label="Sprache"><span aria-current="true">DE</span><span class="punkt" aria-hidden="true">·</span><a href="/?lang=ro" hreflang="ro" lang="ro">RO</a><span class="punkt" aria-hidden="true">·</span><a href="/?lang=en" hreflang="en" lang="en">EN</a></nav>
+<form method="post" action="/api/login" id="login">
+<input type="hidden" name="next" value="/">
+<input type="hidden" name="lang" value="de">
+<label for="password">Passwort</label>
+<p class="l-hint" id="pw-hinweis">Bitte gebt das Passwort aus eurer Einladung ein.</p>
+<input class="pw" id="password" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required autofocus aria-describedby="pw-hinweis">
+
+<button class="l-submit" type="submit">Einladung öffnen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="l-hint" style="margin-top:2px">Vorschau: Das Passwort wird hier nicht geprüft, jede Eingabe öffnet die Seite. <a href="#" id="ohne">Ohne Passwort weiter</a></p></form>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="sprachen-oben" aria-label="Sprache"><span aria-current="true">DE</span><span class="punkt" aria-hidden="true">·</span><a href="/?lang=ro" hreflang="ro" lang="ro">RO</a><span class="punkt" aria-hidden="true">·</span><a href="/?lang=en" hreflang="en" lang="en">EN</a></nav>
+<button class="skip" id="ueberspringen" type="button">Überspringen</button>
+</div></template>
+<script>function loginStart(R,W){(function(){
+"use strict";
+var d=W;
+function $(id){return R.getElementById(id)}
+var szene=$("szene"),stage=$("stage"),dock=$("dock"),karte=$("karte"),siegel=$("siegel"),pw=$("password"),skip=$("ueberspringen"),form=$("login");
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
+function ruhig(){return !!(reduce&&reduce.matches)}
+function merken(){try{sessionStorage.setItem("hz_umschlag","1")}catch(e){}}
+var timers=[];function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function fokus(){try{pw.focus()}catch(e){}}
+function offenZeigen(){d.classList.remove("zu");szene.className="szene";karte.style.transition="";karte.style.transform="";fokus()}
+function andocken(animiert){
+  var vorher=karte.querySelector(".letter-top").getBoundingClientRect();
+  dock.appendChild(karte);
+  szene.classList.add("lifted");
+  if(animiert){
+    var nachher=karte.querySelector(".letter-top").getBoundingClientRect();
+    karte.style.transition="none";
+    karte.style.transform="translate("+(vorher.left-nachher.left)+"px,"+(vorher.top-nachher.top)+"px)";
+    void karte.offsetWidth;
+    karte.style.transition="transform .7s cubic-bezier(.3,.1,.2,1)";
+    karte.style.transform="";
+  }
+  karte.classList.add("docked");
+  later(offenZeigen,animiert?850:50);
+}
+// Ohne Bewegung: Umschlag ausblenden, Karte einblenden.
+function direkt(){
+  if(szene.classList.contains("blende"))return;
+  merken();
+  szene.classList.add("blende");
+  later(function(){dock.appendChild(karte);karte.classList.add("docked","ein");offenZeigen()},ruhig()?350:250);
+}
+function oeffnen(){
+  if(szene.classList.contains("cracking")||szene.classList.contains("blende"))return;
+  merken();
+  if(ruhig()){direkt();return}
+  szene.classList.add("cracking");                                   // 1. Siegel bricht
+  later(function(){szene.classList.add("opening","flap-open")},420);  // 2. Lasche klappt auf
+  later(function(){szene.classList.add("flap-behind")},780);
+  later(function(){szene.classList.add("rise")},1100);                // 3. Karte gleitet heraus
+  later(function(){andocken(true)},1950);                             // 4. Karte legt sich nach vorn, Formular klappt auf
+}
+try{
+  if(d.classList.contains("zu")){
+    stage.insertBefore(karte,stage.querySelector(".env-front"));
+    karte.classList.remove("docked");
+    siegel.addEventListener("click",oeffnen);
+    skip.addEventListener("click",direkt);
+  }else{
+    fokus();
+  }
+  form.addEventListener("submit",function(){merken();karte.classList.add("sendet")});
+  window.addEventListener("pageshow",function(e){if(e.persisted)karte.classList.remove("sendet")});
+}catch(e){
+  // Im Zweifel: offene Karte mit Formular zeigen.
+  dock.appendChild(karte);karte.classList.add("docked");d.classList.remove("zu");
+}
+})();}</script>
+<!--/LOGIN-->
 <header class="leiste"><div class="innen">
   <a class="mono" href="#start" aria-label="Nach oben">J<i>&amp;</i>V</a>
   <nav class="chips" aria-label="Kapitel">
@@ -210,7 +509,7 @@ footer{padding-block:28px;text-align:center;font-size:13px;color:var(--neben)}
   <div id="zaehlbereich"></div>
   <button class="knopf" id="kalender"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>Termin speichern</button>
   <div class="schalter"><strong>Vorschau-Schalter</strong>
-    <button id="nochmal">Kranz noch einmal wachsen lassen</button>
+    <button id="umschlagnochmal">Umschlag noch einmal zeigen</button><button id="nochmal">Kranz noch einmal wachsen lassen</button>
     <span>Zeitpunkt:</span>
     <button data-zeit="vor" aria-pressed="true">vor dem Fest</button><button data-zeit="tag" aria-pressed="false">am Hochzeitstag</button><button data-zeit="nach" aria-pressed="false">danach</button>
   </div>
@@ -363,7 +662,7 @@ function strauss(){
 }
 function spiele(svg){svg.classList.remove('spielt');void svg.getBoundingClientRect();svg.classList.add('spielt')}
 
-kranz($('#kranz')); spiele($('#kranz'));
+kranz($('#kranz'));
 $('#nochmal').onclick=function(){spiele($('#kranz'))};
 $$('.ranke').forEach(function(s,i){ranke(s,21+i*7)});
 if('IntersectionObserver' in window){
@@ -404,6 +703,18 @@ function kacheln(){
 }
 $$('[data-rsvp]').forEach(function(b){b.onclick=function(){hatRsvp=b.dataset.rsvp==='1';$$('[data-rsvp]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});kacheln()}});
 zaehler();kacheln();
+/* ---------- Umschlag (Kopie der echten Login-Seite, Passwort wird in der Vorschau nicht geprüft) ---------- */
+function umschlag(){
+  var host=document.createElement('div');host.style.cssText='position:fixed;inset:0;z-index:100';
+  var R=host.attachShadow({mode:'open'});R.appendChild($('#login-vorlage').content.cloneNode(true));
+  document.body.appendChild(host);document.documentElement.style.overflow='hidden';
+  loginStart(R,R.querySelector('.lg'));
+  function rein(e){if(e)e.preventDefault();window.scrollTo(0,0);host.style.transition='opacity .6s ease';host.style.opacity=0;host.style.pointerEvents='none';
+    document.documentElement.style.overflow='';setTimeout(function(){host.remove()},650);spiele($('#kranz'));zaehler()}
+  R.getElementById('login').addEventListener('submit',rein);R.getElementById('ohne').addEventListener('click',rein);
+  [].forEach.call(R.querySelectorAll('.l-lang a,.sprachen-oben a'),function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+}
+$('#umschlagnochmal').onclick=umschlag;umschlag();
 
 /* ---------- Zeitleiste ---------- */
 var FEHLT='<div class="fehlt"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.500" r="3.500"/><path d="M9 7l1.500-3h3L15 7"/></svg>Foto fehlt noch</div>';
