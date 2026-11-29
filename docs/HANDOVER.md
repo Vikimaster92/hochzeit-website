@@ -4,7 +4,7 @@ Stand: 29.11.2026. Dieses Dokument reicht, um in einer neuen Unterhaltung nahtlo
 
 ## 1. Worum es geht
 
-Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite mit Rückmeldeformular (Zusage/Absage pro Gast, Altersgruppe, Hauptgang, Unverträglichkeiten, Musikwunsch, Programmbeitrag) und allen Infos (Ablauf, Ort & Anfahrt, Hotels, Dresscode, Geschenke, FAQ, Trauzeugen, Fotos vom Standesamt, Fotoalbum-Link ab Hochzeitstag). Login ist ein animierter **Briefumschlag mit Wachssiegel „J & V“**.
+Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite mit Rückmeldeformular (Zusage/Absage pro Gast, Altersgruppe, Hauptgang, Unverträglichkeiten, Musikwunsch, Nachricht) und allen Infos (Ablauf, Ort, Hotels, Dresscode, Geschenke, FAQ, Trauzeugen, Fotos vom Standesamt, Fotoalbum-Link ab Hochzeitstag). Login ist ein animierter **Briefumschlag mit Wachssiegel „J & V“**.
 
 - Hochzeit: **Samstag, 12.06.2027, 14:00 Uhr**, freie Trauung + Feier im **Moarhof Samerberg** (Roßholzen 2, 83122 Samerberg)
 - **Eine Frist für alles: 12.04.2027** (danach Formular gesperrt, ADR 0003)
@@ -38,7 +38,7 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite mit Rückmeldefor
 2. **Google-Tabelle anbinden** – Anleitung README → „1. Google-Tabelle + Apps Script“. Erst auf einer **Kopie** testen. Danach in Cloudflare die Secrets `APPS_SCRIPT_URL` + `APPS_SCRIPT_TOKEN` anlegen, Deploy auslösen, Test-Rückmeldung senden, Zeilen prüfen. Prüfadresse: `GET /api/status` zeigt nur ja/nein, ob Variablen ankommen – **nach erfolgreicher Einrichtung wieder entfernen** (`functions/api/status.js` + Zeile in `functions/_middleware.js`).
 3. **`www.hochzeit-zimmermann.de` verbinden** – `docs/anleitung-domain-hetzner.md` Schritt E: zuerst in Cloudflare Pages → Custom domains `www.hochzeit-zimmermann.de` hinzufügen, dann bei Hetzner `CNAME www → hochzeit-website-2uf.pages.dev.` Prüfen, ob die Hetzner-Warnung „Fehlerhafte Zonen-Delegierung“ verschwunden ist.
 4. **Weiterleitung ohne www** in Coolify (`deploy/weiterleitung/README.md`), Test mit `curl -I https://hochzeit-zimmermann.de`.
-5. Offene Entscheidungen/Inhalte (siehe `docs/grilling.md` → „Noch offen“): finale Palette 1/2/3 + Siegel Salbei/Gold (nur Tokens tauschen), Hauptgänge (`public/einstellungen.js`), Anfahrt/Parken, Trauzeugen-Kontakte, Hotelkontingente, Save-the-Date-Video (`public/media/`), Fotoalbum-Link (`inhalt.js` → `fotos.link`).
+5. Offene Entscheidungen/Inhalte (siehe `docs/grilling.md` → „Noch offen“): finale Palette 1/2/3 + Siegel Salbei/Gold (nur Tokens tauschen), Hauptgänge (`public/einstellungen.js`), Trauzeugen-Kontakte, Hotelkontingente, Save-the-Date-Video (`public/media/`), Fotoalbum-Link (`inhalt.js` → `fotos.link`).
 6. Vor Versand der Einladungen: echtes Gästepasswort als `SITE_PASSWORD` setzen + Deploy, `entwurf: false` in `public/inhalt.js`, Google-OAuth-Schlüssel des Dashboard-Projekts in der Google Cloud Console erneuern (lag im alten Repo).
 
 ## 5. Arbeitsweise, die sich bewährt hat

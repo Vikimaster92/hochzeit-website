@@ -927,13 +927,13 @@ function initOrtFotos() {
     const block = el("div", { class: "ort-bilder-block" }, [ul, nachweis]);
     const eintrag = { liste: [], block, ul, nachweis, ort: o };
     const sichtbare = () => eintrag.liste.filter((g) => !g.fehlt);
-    eintraege.forEach((e) => {
+    eintraege.forEach((e, i) => {
       const g = Object.assign({ fehlt: false }, e);
       g.ersatz = () => L(g.titel) || t("info.ortFoto", { ort: L(o.name) });
       const unterschrift = el("figcaption", { class: "ort-bild-titel" });
       g.unterschrift = unterschrift;
       g.knopf = el("button", { type: "button", class: "ort-bild-knopf" }, [bildPicture(e, {
-        sizes: "(min-width: 1040px) 1000px, 100vw",
+        sizes: i === 0 ? "(min-width: 1040px) 1000px, 100vw" : "(min-width: 1040px) 250px, (min-width: 720px) 25vw, 50vw",
         ersatz: g.ersatz,
         fehlt: () => {
           g.fehlt = true;

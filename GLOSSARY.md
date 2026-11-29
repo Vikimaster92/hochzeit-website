@@ -13,7 +13,7 @@ Eine einzelne Person, die auf einer **Einladung** steht; zusätzliche Begleitper
 _Avoid_: Teilnehmer, Person (im Gespräch ok), Besucher
 
 **Rückmeldung**:
-Die Antwort einer **Einladung**: für jeden **Gast** eine **Zusage** oder **Absage**, **Altersgruppe**, **Hauptgang** und **Unverträglichkeiten**, dazu optional Musikwunsch und **Programmbeitrag**; kann über den **Bearbeitungslink** geändert werden.
+Die Antwort einer **Einladung**: für jeden **Gast** eine **Zusage** oder **Absage**, **Altersgruppe**, **Hauptgang** und **Unverträglichkeiten**, dazu optional Musikwunsch und eine Nachricht; kann über den **Bearbeitungslink** geändert werden.
 _Avoid_: RSVP (nur technisch), Anmeldung, Antwortformular
 
 **Zusage** / **Absage**:
@@ -33,7 +33,7 @@ Ein Lebensmittel, das ein **Gast** nicht essen darf (Allergie oder Intoleranz), 
 _Avoid_: Allergie (zu eng), Einschränkung
 
 **Programmbeitrag**:
-Eine Ankündigung von **Gästen**, etwas zum Fest beizutragen (Rede, Lied, Spiel); geht an die Trauzeugen.
+Etwas, das **Gäste** zum Fest beitragen möchten (Rede, Lied, Spiel). Läuft direkt über die Trauzeugen, **nicht** über die Website – das Brautpaar möchte davon nichts erfahren (kein Feld im Formular, keine Spalte in der Tabelle).
 _Avoid_: Überraschung, Beitrag
 
 **Rückmeldefrist**:

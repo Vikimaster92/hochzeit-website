@@ -25,7 +25,7 @@ Interview nach Matt Pococks Skill `grill-with-docs`: Entscheidungen werden in Ru
 | R2.1 | Kinder? | Ja, eingeladen; **Altersgruppe** pro Gast (erwachsen ab 11, Kind 3–10, Kleinkind 0–2; Grenze 10 Jahre, weil der Caterer Kinder bis 10 kostenfrei übernimmt) | ✅ |
 | R2.2 | Begleitung, die nicht auf der Einladung steht? | Nein, nur Eingeladene (FAQ-Hinweis) | ✅ |
 | R2.3 | Menüwahl? | Ja: **Hauptgang** pro Gast + Unverträglichkeiten (werden mit Caterer geklärt); Ernährungsform entfällt | ✅ (Gerichte folgen) |
-| R2.4 | Zusatzfragen | Musikwunsch, Programmbeitrag; kein Hotel/Shuttle im Formular | ✅ |
+| R2.4 | Zusatzfragen | Musikwunsch, Programmbeitrag; kein Hotel/Shuttle im Formular. **Programmbeitrag später gestrichen – läuft direkt über die Trauzeugen** | ✅ |
 | R2.5 | Getrennte Zusage je Programmpunkt? | Nein, eine Zusage für den ganzen Tag | ✅ |
 | R2.6 | Mail-Benachrichtigungen | Nur an das Brautpaar (`NOTIFY_EMAIL` = gemeinsames Google-Konto `juvizimmermann@gmail.com`) | ✅ |
 | R2.7 | Save-the-Date-Video | Als Option: `video.anzeigen` in `inhalt.js`; Vorschau beider Varianten mit `?video=1` / `?video=0`, Entscheidung danach | ✅ (Videodatei folgt) |
@@ -88,10 +88,24 @@ Google: Tabelle und Apps Script gehören dem gemeinsamen Konto `juvizimmermann@g
 | R8.3 | Repository | Eigenes privates Repo `hochzeit-website` (ohne alten Schlüssel-Commit); `main` wird von Cloudflare veröffentlicht | ✅ |
 | R8.4 | Fotos | Fotos vom Standesamt (Fotograf, Picdrop) kommen auf die Seite: Hauptbild, Bildbänder, Galerie; Übergabe per freigegebenem Drive-Ordner | ⏳ Fotos |
 
+## Runde 9 – Feedback zum Design (Branch `design-v2`)
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R9.1 | Hauptbild | Steg-Foto bleibt, Ausschnitt so, dass Viktor, Julia und Hund mittig im Bogen stehen (`zoom` + `ausschnitt`); Alternative Kuss am See per `?hauptbild=kuss-see` zum Vergleich | ⏳ Paar wählt |
+| R9.2 | „Weiß auf weiß“ | Durchgehende Komposition: Papierstruktur, Abschnitte abwechselnd Elfenbein/Salbei/Creme mit geschwungenen Kanten, botanische Zweige, Karten nur bei Hotels/Formular | ✅ |
+| R9.3 | Schriftfarbe | Dunkelgrün statt bläulichem Grau (Überschriften `#2f4a3a`, Text `#33433a`) | ✅ |
+| R9.4 | Save-the-Date-Video | Ganz nach unten (letzter Abschnitt vor der Fußzeile) | ✅ |
+| R9.5 | Ablauf | Zeitleiste mit Icon-Medaillon je Programmpunkt; **hartes Ende 02:00** („open end“ gestrichen) | ✅ |
+| R9.6 | Anfahrt | Auto/Bahn/Parken entfällt, Abschnitt heißt „Ort“; Route planen + Adresse kopieren; Fotos vom Moarhof (Freigabe liegt vor) | ✅ |
+| R9.7 | Hotels | 5 Hotels aus der Gästeliste (ohne „Hotel zur Post“), nur bekannte Angaben | ✅ |
+| R9.8 | Trauzeugen | Volle Namen: Philipp Ghiță, Verena Reitzle, Elena Keller, Sarah Frick | ✅ |
+| R9.9 | Fotos während der Trauung | Fotograf ist vor Ort; Gäste dürfen fotografieren, während der Trauung nur vom Platz aus | ✅ |
+
 ## Noch offen
 
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
-- Anfahrt/Parken-Details, Kontaktdaten der Trauzeugen.
-- Hotelkontingente (Hofwirt, Zur Post, TRYP) – Stichwort, Preise, Buchungsfrist, sobald bestätigt.
+- Kontaktdaten der Trauzeugen.
+- Hotelkontingente – Stichwort, Preise, Buchungsfrist, sobald bestätigt; genaue Adresse von MyHotel Rosenheim.
 - Save-the-Date-Video als Datei (liegt nicht im Google Drive) → dann Entscheidung mit/ohne Video.
 - Google-OAuth-Schlüssel in der Google Cloud Console löschen (Projekt hochzeit-488212).

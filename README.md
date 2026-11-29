@@ -1,6 +1,6 @@
 # Hochzeitswebsite
 
-Passwortgeschützte Website für unsere Hochzeit: Tagesablauf, Orte & Anfahrt, Hotels, Infos, FAQ – und ein Rückmeldeformular (Zusage/Absage, Ernährung, Unverträglichkeiten). Alle Rückmeldungen landen automatisch in einer Google-Tabelle.
+Passwortgeschützte Website für unsere Hochzeit: Tagesablauf, Ort (Moarhof Samerberg), Hotels, Infos, FAQ – und ein Rückmeldeformular (Zusage/Absage, Ernährung, Unverträglichkeiten). Alle Rückmeldungen landen automatisch in einer Google-Tabelle.
 
 - **Texte ändern:** nur `public/inhalt.js` bearbeiten (Kommentare in der Datei erklären alles). `entwurf: false` setzen, wenn alles stimmt.
 - **Begriffe:** siehe [GLOSSARY.md](GLOSSARY.md). **Entscheidungen:** [docs/adr/](docs/adr/). **Technischer Vertrag:** [docs/schnittstelle.md](docs/schnittstelle.md). **Offene Fragen:** [docs/grilling.md](docs/grilling.md).
@@ -48,7 +48,7 @@ Das Script hängt an eurer bestehenden Tabelle **„Hochzeitsplanung“** (Konto
 |---|---|
 | **Gästeliste (Rückmeldungen)** | Eure Gästeliste im gleichen Aufbau + Zusage/Absage/ausstehend, Altersgruppe, Hauptgang, Ernährungswünsche, Unverträglichkeiten. Wird bei jeder Rückmeldung neu geschrieben – **nicht von Hand bearbeiten**. |
 | **Bitte zuordnen** | Personen, deren Name nicht eindeutig in der Gästeliste steht. In der letzten Spalte per Dropdown den passenden Gast wählen → Liste aktualisiert sich sofort. |
-| **Übersicht** | Zusagen, Absagen, ausstehend, je Hauptgang/Altersgruppe/Unverträglichkeit, Musikwünsche, Programmbeiträge. |
+| **Übersicht** | Zusagen, Absagen, ausstehend, je Hauptgang/Altersgruppe/Unverträglichkeit, Musikwünsche. |
 | **Antworten**, **Rohdaten** | Alle Rückmeldungen im Detail (Rohdaten = technische Quelle, nicht ändern). |
 
 **Erst mit einer Kopie testen:** Datei → Kopie erstellen, alle Schritte dort durchspielen (inkl. Test-Rückmeldung und Dropdown in „Bitte zuordnen“), dann für das Original wiederholen.
