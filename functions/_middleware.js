@@ -4,6 +4,7 @@ import { LANG_COOKIE, gueltigeSprache, langCookieHeader, loginSeite, spracheWaeh
 
 function istOeffentlich(method, pfad) {
   if (pfad === "/api/login" || pfad === "/api/logout") return method === "POST";
+  if (pfad === "/api/status") return method === "GET"; // vorübergehend: Einrichtungsprüfung
   return pfad.startsWith("/fonts/") || pfad === "/favicon.svg" || pfad === "/robots.txt";
 }
 
