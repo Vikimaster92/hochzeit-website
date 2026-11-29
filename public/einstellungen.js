@@ -19,8 +19,6 @@ export const EINSTELLUNGEN = {
   hauptgaenge: [
     { id: "fleisch",     name: { de: "Fleisch", ro: "Carne", en: "Meat" },
       beschreibung: { de: "Gericht folgt", ro: "Preparatul urmează", en: "Dish to be announced" } },
-    { id: "fisch",       name: { de: "Fisch", ro: "Pește", en: "Fish" },
-      beschreibung: { de: "Gericht folgt", ro: "Preparatul urmează", en: "Dish to be announced" } },
     { id: "vegetarisch", name: { de: "Vegetarisch", ro: "Vegetarian", en: "Vegetarian" },
       beschreibung: { de: "Gericht folgt", ro: "Preparatul urmează", en: "Dish to be announced" } },
     { id: "vegan",       name: { de: "Vegan", ro: "Vegan", en: "Vegan" },

@@ -76,7 +76,7 @@ ES-Modul, einzige Quelle für Website und Server: `export const EINSTELLUNGEN = 
       "name": "Erika Muster",
       "kommt": true,
       "altersgruppe": "erwachsen | 3-10 | 0-2  (ids aus EINSTELLUNGEN.altersgruppen)",
-      "hauptgang": "id aus EINSTELLUNGEN.hauptgaenge, z. B. fisch",
+      "hauptgang": "id aus EINSTELLUNGEN.hauptgaenge, z. B. fleisch",
       "unvertraeglichkeiten": ["gluten", "laktose", "nuesse", "meeresfruechte", "ei"],
       "hinweise": "optional, Freitext, z. B. weitere Allergien"
     }

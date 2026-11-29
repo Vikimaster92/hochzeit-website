@@ -130,11 +130,15 @@ Vorschau zu dieser Runde: `docs/konzept/ideen-runde-11.html` (im Browser öffnen
 | R11.9 | Essenswahl als Wisch-Karten? | **Nein, verworfen.** Normale Auswahl mit Gericht-Karten und einer kleinen Animation beim Antippen; pro Gast genau ein Hauptgang; nur im Rückmeldeformular, nirgends sonst auf der Seite. Datenmodell und API unverändert | ✅ |
 | R11.10 | Einstieg | Der **Umschlag mit Siegel bleibt der Anfang** (Login-Seite, unverändert, R7.1–R7.3). Nach dem Öffnen blendet die Seite ein und die Startanimationen (Kranz wächst, Countdown zählt hoch) beginnen erst dann. Die Ideen-Vorschau zeigt den Umschlag vorn; das Passwort wird dort nicht geprüft | ✅ |
 | R11.11 | Umfang „Unsere Geschichte“ | Fünf bis sechs Stationen | ✅ (Inhalte vom Paar) |
+| R11.12 | Hauptbild im Startbereich | Ausschnitt so, dass Viktor, Julia und Hund mittig stehen (Bogenform, Foto 1,45-fach, Mittelpunkt bei 36 % / 57 %); vorher war das Foto mittig, nicht das Motiv | ✅ |
+| R11.13 | Zeitleiste 18:30 Abendessen | Gegessen wird **oben in der Tenne**, nicht in der Stubn. Bild: dieselbe Tenne am Abend aus anderer Perspektive (`moarhof-tenne-abend`, von moarhof-samerberg.de). Für 16:00 als Vorschlag ein Tortenbild von dort (`moarhof-torte`) | ✅ (Torte: Paar bestätigt oder liefert eigenes) |
+| R11.14 | Hauptgänge | **Fleisch, Vegetarisch, Vegan** (kein Fisch), dazu Kindermenü. `public/einstellungen.js` angepasst; genaue Gerichte folgen | ✅ |
+| R11.15 | Rückmeldung | **Formular wie bisher, Person für Person** (R11.9 ergänzt): Knopf öffnet das Formular, Einladung + Personen (Dabei, Alter, Hauptgang, Unverträglichkeiten) + Musikwunsch/Nachricht, abschicken. Beim nächsten Besuch sind die Angaben wieder da und lassen sich bis zur Frist ändern und neu speichern. Hauptgang als Gericht-Karten mit kleiner Animation | ✅ |
 
 ## Noch offen
 
 - Stationen und Texte für „Unsere Geschichte“ (Kennenlernen, erstes Treffen, Antrag, Standesamt …) und passende Fotos.
-- Fotos für die Zeitleiste: Torte, Eröffnungstanz.
+- Foto für die Zeitleiste: Eröffnungstanz (Torte: Vorschlag vom Moarhof liegt vor).
 
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
 - Kontaktdaten der Trauzeugen.

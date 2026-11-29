@@ -17,7 +17,7 @@ const pruefe = (x, e = E) => pruefeRueckmeldung(x, e);
 const gueltig = () => ({
   kontakt: { name: "  Familie Muster ", email: "erika@example.de", telefon: "0171 123" },
   personen: [
-    { name: "Erika", kommt: true, hauptgang: "fisch", unvertraeglichkeiten: ["ei", "gluten", "ei"], hinweise: " Sellerie " },
+    { name: "Erika", kommt: true, hauptgang: "fleisch", unvertraeglichkeiten: ["ei", "gluten", "ei"], hinweise: " Sellerie " },
     { name: "Max", kommt: false, hauptgang: "fleisch" },
     { name: "Mia", kommt: true, altersgruppe: "0-2", hauptgang: "kinder" },
   ],
@@ -34,7 +34,7 @@ test("gültige Rückmeldung wird normalisiert", () => {
   assert.deepEqual(r.rsvp, {
     kontakt: { name: "Familie Muster", email: "erika@example.de", telefon: "0171 123" },
     personen: [
-      { name: "Erika", kommt: true, altersgruppe: "erwachsen", hauptgang: "fisch", unvertraeglichkeiten: ["gluten", "ei"], hinweise: "Sellerie" },
+      { name: "Erika", kommt: true, altersgruppe: "erwachsen", hauptgang: "fleisch", unvertraeglichkeiten: ["gluten", "ei"], hinweise: "Sellerie" },
       { name: "Max", kommt: false, altersgruppe: "erwachsen", hauptgang: "", unvertraeglichkeiten: [], hinweise: "" },
       { name: "Mia", kommt: true, altersgruppe: "0-2", hauptgang: "", unvertraeglichkeiten: [], hinweise: "" },
     ],
@@ -199,7 +199,7 @@ test("Nicht-Objekt als Eingabe → 400", () => {
 test("mitAnzeige: deutsche Labels pro Person", () => {
   const r = mitAnzeige(pruefe(gueltig(), EINSTELLUNGEN).rsvp, EINSTELLUNGEN);
   assert.deepEqual(r.personen.map((p) => p.anzeige), [
-    { altersgruppe: "Erwachsen (ab 11 Jahren)", hauptgang: "Fisch", unvertraeglichkeiten: "Gluten, Ei" },
+    { altersgruppe: "Erwachsen (ab 11 Jahren)", hauptgang: "Fleisch", unvertraeglichkeiten: "Gluten, Ei" },
     { altersgruppe: "Erwachsen (ab 11 Jahren)", hauptgang: "", unvertraeglichkeiten: "" },
     { altersgruppe: "Kleinkind (0–2 Jahre)", hauptgang: "", unvertraeglichkeiten: "" },
   ]);
