@@ -27,6 +27,7 @@ export const TEXTE = {
     label: "Passwort",
     button: "Einladung öffnen",
     fehler: "Das Passwort stimmt leider nicht.",
+    zuViele: "Zu viele Versuche. Bitte probiert es in {min} Minuten noch einmal.",
     sprache: "Sprache",
     siegel: "Siegel brechen und Einladung öffnen",
     tippen: "Tippt auf das Siegel, um die Einladung zu öffnen",
@@ -39,6 +40,7 @@ export const TEXTE = {
     label: "Parolă",
     button: "Deschideți invitația",
     fehler: "Parola nu este corectă.",
+    zuViele: "Prea multe încercări. Vă rugăm să încercați din nou peste {min} minute.",
     sprache: "Limba",
     siegel: "Rupeți sigiliul și deschideți invitația",
     tippen: "Atingeți sigiliul pentru a deschide invitația",
@@ -51,6 +53,7 @@ export const TEXTE = {
     label: "Password",
     button: "Open invitation",
     fehler: "Sorry, that password is not correct.",
+    zuViele: "Too many attempts. Please try again in {min} minutes.",
     sprache: "Language",
     siegel: "Break the seal and open the invitation",
     tippen: "Tap the seal to open the invitation",
@@ -448,9 +451,10 @@ try{
 }
 })();`;
 
-export function loginSeite({ sprache = "de", siteTitel, next = "/", fehler = false, head = false, headers = {} } = {}) {
+export function loginSeite({ sprache = "de", siteTitel, next = "/", fehler = false, gesperrtMinuten = 0, status = 401, head = false, headers = {} } = {}) {
   const lang = gueltigeSprache(sprache) || "de";
   const tx = TEXTE[lang];
+  const fehlerText = gesperrtMinuten > 0 ? tx.zuViele.replace("{min}", String(Math.ceil(gesperrtMinuten))) : tx.fehler;
   const [name1, name2] = HOCHZEIT.namen.map(escapeHtml);
   const titel = escapeHtml(siteTitel || `${HOCHZEIT.namen.join(" & ")} · ${tx.titel}`);
   const ziel = ohneLang(sicheresZiel(next));
@@ -506,7 +510,7 @@ ${UMSCHLAG_TEILE.vorn}
 <label for="password">${tx.label}</label>
 <p class="l-hint" id="pw-hinweis">${tx.hinweis}</p>
 <input class="pw" id="password" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required autofocus ${fehler ? 'aria-describedby="pw-hinweis fehler" aria-invalid="true"' : 'aria-describedby="pw-hinweis"'}>
-${fehler ? `<p class="l-error" id="fehler" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>${tx.fehler}</p>` : ""}
+${fehler ? `<p class="l-error" id="fehler" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>${fehlerText}</p>` : ""}
 <button class="l-submit" type="submit">${tx.button}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </form>
 </div>
@@ -520,7 +524,7 @@ ${fehler ? `<p class="l-error" id="fehler" role="alert"><svg viewBox="0 0 24 24"
 </body>
 </html>`;
   return new Response(head ? null : html, {
-    status: 401,
+    status,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Content-Language": lang, ...headers },
   });
 }

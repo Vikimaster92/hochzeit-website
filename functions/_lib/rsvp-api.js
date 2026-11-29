@@ -1,6 +1,7 @@
 // Handler für /api/rsvp; Einstellungen und Uhr sind injizierbar (Tests).
 import { fehler, json } from "./auth.js";
 import { appsScript } from "./appsscript.js";
+import { RSVP, pruefen, zaehlen } from "./bremse.js";
 import { istAenderbar, pruefeFristen } from "./fristen.js";
 import { fuerClient, idGueltig, mitAnzeige, neueId, pruefeRueckmeldung } from "./rsvp.js";
 
@@ -52,6 +53,15 @@ export function rsvpHandler({ einstellungen = {}, uhr = () => new Date() } = {})
     if (!frist.ok) return fehler(403, frist.code, frist.error);
 
     if (!ergebnis.ok) return fehler(ergebnis.status, ergebnis.code, ergebnis.error, { feld: ergebnis.feld });
+
+    // Mengenbremse: höchstens RSVP.max Speicherungen pro Stunde und Absender.
+    const sperre = await pruefen(env, request, RSVP);
+    if (sperre.gesperrt) {
+      return fehler(429, "zu_viele_versuche", "Das waren sehr viele Rückmeldungen in kurzer Zeit. Bitte versucht es später noch einmal.", {
+        headers: { "Retry-After": String(sperre.warteSek) },
+      });
+    }
+    await zaehlen(env, request, RSVP);
 
     const rsvp = { ...ergebnis.rsvp, aktualisiert };
     try {

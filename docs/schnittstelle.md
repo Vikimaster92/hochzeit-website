@@ -54,7 +54,9 @@ Stand: Grilling-Runde 1 abgeschlossen (siehe `docs/grilling.md`).
 ## Fehlercodes
 
 Jede JSON-Fehlerantwort: `{ "ok": false, "code": "…", "error": "deutscher Text", "feld"?: "…" }`. Das Frontend übersetzt anhand von `code`:
-`nicht_angemeldet` (401), `passwort_falsch` (401), `validierung` (400, ggf. `feld`), `nicht_gefunden` (404), `aenderung_gesperrt` (403), `methode` (405), `nicht_eingerichtet` (500), `speichern_fehlgeschlagen` / `laden_fehlgeschlagen` (502).
+`nicht_angemeldet` (401), `passwort_falsch` (401), `validierung` (400, ggf. `feld`), `nicht_gefunden` (404), `aenderung_gesperrt` (403), `methode` (405), `nicht_eingerichtet` (500), `speichern_fehlgeschlagen` / `laden_fehlgeschlagen` (502), `zu_viele_versuche` (429, mit `Retry-After` in Sekunden).
+
+**Bremse gegen Durchprobieren** (`functions/_lib/bremse.js`, KV-Bindung `ZAEHLER` in `wrangler.toml`): Login – nach 5 Fehlversuchen von derselben Absender-Adresse 15 Minuten Sperre (auch das richtige Passwort wird dann abgelehnt); Rückmeldungen – höchstens 20 Speicherungen pro Stunde und Absender. Gespeichert wird nur ein mit `SESSION_SECRET` gebildeter Kurzwert, nie die Adresse. Ohne Bindung ist die Bremse aus; `/api/status` zeigt `ZAEHLER: true/false`.
 
 ## Fristen (`public/einstellungen.js`)
 
