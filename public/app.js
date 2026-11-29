@@ -349,9 +349,12 @@ function renderHero() {
     datumNode.setAttribute("datetime", text(INHALT.datum));
     $("footer-datum").textContent = datumMittel(d) + (ort ? " · " + ort : "");
   }
-  const zusatz = [d ? uhrzeit(d) : "", ort].filter(Boolean).join(" · ");
-  $("hero-ort").textContent = zusatz;
-  zeigen($("hero-ort"), !!zusatz);
+  // Uhrzeit und Ort als eigene Teile: mobil untereinander, breit mit „·“ getrennt
+  const teile = [d ? uhrzeit(d) : ""].concat(ort.split(/\s+·\s+/)).filter(Boolean);
+  const ortNode = $("hero-ort");
+  ortNode.textContent = "";
+  teile.forEach((x) => ortNode.appendChild(el("span", { class: "hero-ort-teil", text: x })));
+  zeigen(ortNode, teile.length > 0);
 
   const bild = sichereUrl(INHALT.heroBild);
   const fig = $("hero-bild");
@@ -650,17 +653,19 @@ function renderFotos() {
 function renderKontakte() {
   const wrap = leeren("kontakt-liste");
   const k = Array.isArray(INHALT.kontakte) ? INHALT.kontakte.filter((x) => x && L(x.name)) : [];
+  // hervorheben: true → eigene, breitere Karte in einer eigenen Reihe (z. B. das Brautpaar)
+  const reihen = [el("div", { class: "kontakt-reihe kontakt-reihe-gross" }), el("div", { class: "kontakt-reihe" })];
   k.forEach((x) => {
     const links = el("ul", { class: "kontakt-wege" });
     if (text(x.telefon)) links.appendChild(el("li", {}, [el("a", { href: telLink(x.telefon), text: text(x.telefon) })]));
     if (text(x.email)) links.appendChild(el("li", {}, [el("a", { href: "mailto:" + text(x.email), text: text(x.email) })]));
-    wrap.appendChild(el("article", { class: "karte karte-kontakt" }, [
+    reihen[x.hervorheben === true ? 0 : 1].appendChild(el("article", { class: "karte karte-kontakt" + (x.hervorheben === true ? " karte-kontakt-gross" : "") }, [
       L(x.rolle) ? el("p", { class: "karte-vorzeile", text: L(x.rolle) }) : null,
       el("h3", { text: L(x.name) }),
       links.childNodes.length ? links : null
     ]));
   });
-  if (k.length === 1) wrap.classList.add("karten-raster-1");
+  reihen.forEach((r) => { if (r.childNodes.length) wrap.appendChild(r); });
   abschnittHinweis("kontakt-hinweis", INHALT.kontakteHinweis);
   return k.length > 0;
 }
@@ -1148,7 +1153,7 @@ function personenZusammenfassung(ziel, personen) {
       const unv = Array.isArray(p.unvertraeglichkeiten) ? p.unvertraeglichkeiten : [];
       if (p.kommt && unv.length) details.push(t("danke.ohne", { liste: unv.map((u) => t("unvertraeglich." + u)).join(", ") }));
       if (p.kommt && text(p.hinweise)) details.push(text(p.hinweise));
-      ul.appendChild(el("li", {}, [text(p.name), details.length ? el("span", { class: "danke-details", text: " · " + details.join(" · ") }) : null]));
+      ul.appendChild(el("li", {}, [text(p.name), details.length ? el("span", { class: "danke-details", text: details.join(" · ") }) : null]));
     });
     ziel.appendChild(el("div", { class: "danke-gruppe " + klasse }, [el("h4", { text: titel }), ul]));
   };

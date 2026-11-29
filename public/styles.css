@@ -1113,14 +1113,15 @@ textarea[aria-invalid="true"] { border-color: var(--error); }
 .danke-titel { font-size: clamp(2rem, 6vw, 2.6rem); font-weight: 500; }
 .danke-text { color: var(--muted); max-width: 46ch; margin: 0 auto 24px; }
 .danke-zusammenfassung { display: grid; gap: 14px; text-align: left; margin-bottom: 28px; }
-@media (min-width: 600px) { .danke-zusammenfassung { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+
 .danke-gruppe { border-radius: var(--radius-s); padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); }
 .danke-gruppe h4 { font-size: 1.25rem; margin-bottom: 6px; }
 .danke-gruppe ul { margin: 0; padding: 0; list-style: none; }
-.danke-gruppe li { padding: 4px 0; }
 .danke-ja h4 { color: var(--green); }
 .danke-nein h4 { color: var(--accent-strong); }
-.danke-details { color: var(--muted); font-size: 0.925rem; }
+.danke-details { display: block; color: var(--muted); font-size: 0.925rem; line-height: 1.45; }
+.danke-gruppe li + li { border-top: 1px solid var(--line); }
+.danke-gruppe li { padding: 8px 0; }
 .danke-link { text-align: left; border-top: 1px solid var(--line); padding-top: 22px; }
 .danke-link p { font-size: 0.95rem; color: var(--muted); }
 .danke-link strong { color: var(--text); }
@@ -1447,4 +1448,33 @@ textarea[aria-invalid="true"] { border-color: var(--error); }
   padding: 10px 14px;
   background: var(--green-soft);
   border-radius: var(--radius-s);
+}
+
+/* ---------- Kontakte ---------- */
+.kontakt-raster { display: grid; gap: 20px; }
+.kontakt-reihe { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.karte-kontakt {
+  flex: 1 1 200px;
+  max-width: 260px;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 24px 18px;
+}
+.karte-kontakt .karte-vorzeile { margin: 0; }
+.karte-kontakt-gross { flex-basis: 100%; max-width: 520px; padding: 28px 24px; border-color: #e3d6bf; }
+.karte-kontakt-gross h3 { font-size: 1.9rem; }
+.karte-kontakt-gross::before {
+  content: ""; width: 36px; height: 1px; background: var(--gold); margin-bottom: 6px;
+}
+@media (max-width: 479px) {
+  .kontakt-reihe:not(.kontakt-reihe-gross) .karte-kontakt { flex-basis: calc(50% - 8px); max-width: none; padding: 20px 12px; }
+}
+.seite-datenschutz .sprachwahl { border-left: 0; }
+
+/* Hero: Uhrzeit · Ort */
+.hero-ort-teil { display: block; }
+@media (min-width: 600px) {
+  .hero-ort-teil { display: inline; }
+  .hero-ort-teil + .hero-ort-teil::before { content: " · "; }
 }

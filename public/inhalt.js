@@ -274,9 +274,9 @@ window.INHALT = {
   ],
 
   // Ansprechpersonen (z. B. für Überraschungen und Programmbeiträge).
-  // Leeres telefon/email = wird nicht angezeigt.
+  // Leeres telefon/email = wird nicht angezeigt. hervorheben: true = eigene, größere Karte oben.
   kontakte: [
-    { rolle: { de: "Brautpaar", ro: "Mirii", en: "The couple" }, name: "Julia & Viktor", telefon: "", email: "juvizimmermann@gmail.com" },
+    { rolle: { de: "Brautpaar", ro: "Mirii", en: "The couple" }, name: "Julia & Viktor", telefon: "", email: "juvizimmermann@gmail.com", hervorheben: true },
     { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp", telefon: "", email: "" },
     { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah", telefon: "", email: "" },
     { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena", telefon: "", email: "" },
