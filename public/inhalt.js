@@ -174,12 +174,6 @@ window.INHALT = {
       preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
     },
     {
-      name: "Hotel zur Post",
-      adresse: "Dorfplatz 14, 83101 Rohrdorf",
-      entfernung: { de: "ca. 13 Minuten mit dem Auto", ro: "aprox. 13 minute cu mașina", en: "approx. 13 minutes by car" },
-      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
-    },
-    {
       name: "TRYP by Wyndham Rosenheim",
       adresse: "Brixstraße 3, 83022 Rosenheim",
       entfernung: { de: "ca. 22 Minuten mit dem Auto", ro: "aprox. 22 de minute cu mașina", en: "approx. 22 minutes by car" },
