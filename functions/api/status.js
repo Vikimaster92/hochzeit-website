@@ -7,5 +7,7 @@ export async function onRequestGet({ env }) {
     APPS_SCRIPT_URL: da("APPS_SCRIPT_URL"),
     APPS_SCRIPT_TOKEN: da("APPS_SCRIPT_TOKEN"),
     variablenNamen: Object.keys(env || {}).filter((k) => k === k.toUpperCase()).sort(),
+    // Namen, die es gibt, deren Wert aber leer ist (z. B. nach dem Umbenennen in Cloudflare).
+    leereWerte: Object.keys(env || {}).filter((k) => k === k.toUpperCase() && env[k] === "").sort(),
   }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 }
