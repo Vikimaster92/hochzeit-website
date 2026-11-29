@@ -148,11 +148,31 @@ Jeder sichtbare Text darf ein String (alle Sprachen) oder `{ de: "…", ro: "…
 
 ## Gestaltung (gemeinsame Tokens, auch für die Login-Seite)
 
+Designrichtung „A hell“: cremeweißer Grund, Gold für Linien/Rahmen, Salbei als feiner Akzent; immer hell (`color-scheme: light`, kein Dunkelmodus). Alle Farben stehen ausschließlich als Custom Properties in `:root` von `public/styles.css` (bzw. im `:root`-Block von `functions/_lib/loginseite.js`); Regeln verwenden keine Hexwerte.
+
 ```css
---bg: #faf7f2; --surface: #ffffff; --text: #2b2a28; --muted: #6f6a62;
---accent: #8a6f4d; --accent-strong: #6d5639; --line: #e6dfd3; --error: #a3362b; --ok: #3f6b47;
---green: dunkelgrüner Akzent (finaler Wert vom Frontend, Login-Seite wird angeglichen)
+/* Flächen & Linien */
+--cream: #fefdf9;  --paper: #ffffff;  --linen: #fcfaf5;          /* Seitengrund, Karten, Bänder */
+--line: #e8dcc2;   --line-soft: #f1ebdd;  --field-border: #9a927f; /* Ränder; Eingabefelder ≥ 3:1 */
+/* Schrift */
+--ink: #2a2b26;  --muted: #5d5f57;
+/* Gold */
+--gold: #b8975a;        /* Linien, Rahmen, Rauten – nie Schrift */
+--gold-text: #7e5f28;   /* Gold als Schrift (Labels, Uhrzeiten, „&“), Fokusrahmen */
+--note-bg: #fbf5e6;     /* Hinweisflächen (Frist) */
+/* Salbei */
+--sage: #7e9672;  --sage-deep: #6e8466;  --sage-text: #56684f;     /* Rahmen/Blätter, Häkchen/Icons, Schrift */
+--sage-mist: #f2f5ef;  --sage-ring: #cbd5c3;                      /* Icon-Kreise */
+/* Buttons (Palette 1) */
+--btn-bg: #ffffff;  --btn-bg-hover: #fbf5e6;  --btn-border: #a07f42;  --btn-inner-line: #b8975a;  --btn-text: var(--ink);
+/* Auswahlzustände */
+--sel-bg: #ffffff;  --sel-border: var(--sage) /* 2px */;  --check: var(--sage-deep);  --on-check: #ffffff;
+/* Status */
+--error: #9b2f25;  --error-soft: #fbefed;  --error-line: #e8c2bd;
 ```
+- Umschlag/Siegel (Login, physische Objekte): Papier `#fbf6ea` / Schattierung `#eee4cf` / Kante `#d3c29c`; Futter `#f3ead3`, Muster `#a3a77a`, Punkte `#b8975a`; Wachssiegel „Salbei“ Licht `#d6dbb0` / Grund `#8a9a6b` / Schatten `#46512e` / Schimmer `#f3d98f` (Alternative „Gold“ als Kommentar hinterlegt); Karte `#fffcf4`, Kartenlinie `#c9a96a`.
+- Ornamente: Goldlinie mit Raute und zwei Salbeiblättern (SVG-Symbol `#ornament`) unter Namen und Abschnittsüberschriften; Startbereich im doppelten Goldrahmen mit Salbei-Zweigen und Monogramm-Wappen; Ablauf an Goldachse mit Rauten, `hervorheben: true` (inhalt.js) = gefüllte Salbei-Raute.
+- Buttons: Versalien, Letterspacing 0,16em, Ecken 2px; Hauptbutton mit Goldrahmen und innerer Goldlinie, Zweitbutton hell mit Goldrahmen.
 - Überschriften: „Cormorant Garamond“ (selbst gehostet, keine Google-Server wegen DSGVO): `/fonts/cormorant-garamond-latin-500-normal.woff2`, `/fonts/cormorant-garamond-latin-600-normal.woff2`, `/fonts/cormorant-garamond-latin-500-italic.woff2`.
 - Fließtext: System-Sans (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`).
 - Keine eingebetteten Karten oder externen Skripte (DSGVO); nur Links zu Karten.
