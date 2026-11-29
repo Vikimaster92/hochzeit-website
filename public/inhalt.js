@@ -29,16 +29,15 @@ window.INHALT = {
   // Auf false stellen, sobald alles stimmt.
   entwurf: true,
 
-  // Eure Vornamen – erscheinen groß auf der Startseite.
-  // "nachname" erscheint im Browser-Tab („Hochzeit Zimmermann“); leer lassen = Vornamen.
-  paar: { name1: "Vorname", name2: "Vorname", nachname: "Zimmermann" },
+  // Eure Vornamen – erscheinen groß auf der Startseite und im Browser-Tab („Julia & Viktor – Hochzeit“).
+  paar: { name1: "Julia", name2: "Viktor", nachname: "Zimmermann" },
 
   // Datum und Uhrzeit der Trauung (für Anzeige und Countdown).
   // Format: JJJJ-MM-TTTHH:MM:SS+02:00 (+02:00 = Sommerzeit, +01:00 = Winterzeit)
-  datum: "2027-06-19T14:00:00+02:00",
+  datum: "2027-06-12T14:00:00+02:00",
 
-  // Kurzer Ortsname für die Startseite, z. B. "Musterstadt" oder "Gut Sonnenhof".
-  ortKurz: "Musterstadt",
+  // Kurzer Ortsname für die Startseite.
+  ortKurz: "Moarhof unter Almen · Samerberg",
 
   // Optional: Foto auf der Startseite. Bild in den Ordner public/ legen
   // (z. B. public/bilder/wir.jpg) und hier "/bilder/wir.jpg" eintragen.
@@ -56,161 +55,154 @@ window.INHALT = {
     titel: { de: "Unser Save-the-Date", ro: "Save the date – filmulețul nostru", en: "Our save-the-date" }
   },
 
-  // Begrüßungstext unter dem Countdown. Absätze mit \n\n trennen.
+  // Begrüßungstext unter der Startansicht. Absätze mit \n\n trennen.
   begruessung: {
     de: "Wir heiraten – und wir wünschen uns nichts mehr, als diesen Tag mit euch zu feiern!\n\n" +
-        "Auf dieser Seite findet ihr alles Wichtige rund um unsere Hochzeit: den Ablauf, die Orte, " +
+        "Auf dieser Seite findet ihr alles Wichtige rund um unsere Hochzeit: den Ablauf, den Ort, " +
         "Übernachtungsmöglichkeiten und Antworten auf die häufigsten Fragen. " +
-        "Bitte gebt uns über das Formular unten Bescheid, ob ihr dabei seid. [Platzhaltertext]",
+        "Bitte gebt uns über das Formular unten Bescheid, ob ihr dabei seid.",
     ro: "Ne căsătorim – și nu ne dorim nimic mai mult decât să sărbătorim această zi alături de voi!\n\n" +
-        "Pe această pagină găsiți tot ce este important despre nunta noastră: programul, locațiile, " +
+        "Pe această pagină găsiți tot ce este important despre nunta noastră: programul, locația, " +
         "posibilitățile de cazare și răspunsuri la cele mai frecvente întrebări. " +
-        "Vă rugăm să ne spuneți prin formularul de mai jos dacă veniți. [Text provizoriu]",
+        "Vă rugăm să ne spuneți prin formularul de mai jos dacă veniți.",
     en: "We're getting married – and there is nothing we'd love more than to celebrate this day with you!\n\n" +
-        "On this page you'll find everything you need to know about our wedding: the schedule, the venues, " +
+        "On this page you'll find everything you need to know about our wedding: the schedule, the venue, " +
         "places to stay and answers to the most common questions. " +
-        "Please let us know via the form below whether you can make it. [Placeholder text]"
+        "Please let us know via the form below whether you can make it."
   },
 
   // Tagesablauf. Reihenfolge = Reihenfolge auf der Seite.
+  // "zeit" ist eine Uhrzeit ("14:00") oder ein Text in drei Sprachen (z. B. „Später am Abend“).
   // "ort" und "beschreibung" dürfen leer bleiben ("").
   ablauf: [
     {
       zeit: "13:30",
-      titel: { de: "Sektempfang", ro: "Primirea invitaților cu șampanie", en: "Champagne reception" },
-      ort: "[Name der Location]",
-      beschreibung: {
-        de: "Ankommen, anstoßen, durchatmen – mit Sekt und alkoholfreien Getränken im Garten.",
-        ro: "Sosire, un pahar ridicat, o clipă de respiro – cu șampanie și băuturi fără alcool în grădină.",
-        en: "Arrive, raise a glass and relax – with bubbly and soft drinks in the garden."
-      }
+      titel: { de: "Ankunft der Gäste", ro: "Sosirea invitaților", en: "Guests arrive" },
+      ort: "Moarhof unter Almen",
+      beschreibung: ""
     },
     {
       zeit: "14:00",
-      titel: { de: "Freie Trauung", ro: "Ceremonia", en: "Ceremony" },
-      ort: { de: "[Name der Location], Garten", ro: "[Name der Location], grădina", en: "[Name der Location], garden" },
-      beschreibung: {
-        de: "Bei Regen findet die Trauung im Saal statt. Bitte seid ein paar Minuten früher da.",
-        ro: "Dacă plouă, ceremonia are loc în sală. Vă rugăm să ajungeți cu câteva minute mai devreme.",
-        en: "If it rains, the ceremony will take place in the hall. Please arrive a few minutes early."
-      }
+      titel: { de: "Freie Trauung", ro: "Ceremonia de cununie", en: "Wedding ceremony" },
+      ort: "",
+      beschreibung: ""
     },
     {
       zeit: "15:00",
-      titel: { de: "Gratulation & Gruppenfotos", ro: "Felicitări și fotografii de grup", en: "Congratulations & group photos" },
+      titel: { de: "Sektempfang", ro: "Cocktail de bun venit", en: "Drinks reception" },
       ort: "",
-      beschreibung: {
-        de: "Danach Kaffee und Kuchen auf der Terrasse.",
-        ro: "Apoi cafea și prăjituri pe terasă.",
-        en: "Followed by coffee and cake on the terrace."
-      }
+      beschreibung: ""
+    },
+    {
+      zeit: "16:00",
+      titel: { de: "Anschnitt der Hochzeitstorte", ro: "Tăierea tortului de nuntă", en: "Cutting the wedding cake" },
+      ort: "",
+      beschreibung: { de: "Mit Kaffee & Kuchen.", ro: "Cu cafea și prăjituri.", en: "With coffee and cake." }
+    },
+    {
+      zeit: "18:00",
+      titel: { de: "Platz nehmen zum Abendessen", ro: "Așezarea la mese", en: "Taking our seats for dinner" },
+      ort: "",
+      beschreibung: ""
     },
     {
       zeit: "18:30",
       titel: { de: "Abendessen", ro: "Cina", en: "Dinner" },
-      ort: { de: "[Name der Location], Saal", ro: "[Name der Location], sala", en: "[Name der Location], hall" },
+      ort: "",
       beschreibung: ""
     },
-    { zeit: "21:00", titel: { de: "Eröffnungstanz", ro: "Dansul mirilor", en: "First dance" }, ort: "", beschreibung: "" },
     {
-      zeit: "21:15",
-      titel: { de: "Party", ro: "Petrecerea", en: "Party" },
+      zeit: "21:00",
+      titel: { de: "Eröffnungstanz & Party", ro: "Dansul mirilor și petrecerea", en: "First dance & party" },
       ort: "",
       beschreibung: {
-        de: "Mit DJ – euren Musikwunsch könnt ihr gern im Formular unten angeben.",
-        ro: "Cu DJ – melodia preferată ne-o puteți scrie în formularul de mai jos.",
-        en: "With a DJ – feel free to add a song request in the form below."
+        de: "Wir eröffnen die Tanzfläche – danach wird gefeiert, open end.",
+        ro: "Deschidem ringul de dans – apoi petrecem fără oră de final.",
+        en: "We'll open the dance floor – then the party goes on with no set end time."
       }
     },
     {
-      zeit: "00:00",
+      zeit: { de: "Später am Abend", ro: "Mai târziu în noapte", en: "Later in the evening" },
       titel: { de: "Mitternachtssnack", ro: "Gustarea de la miezul nopții", en: "Midnight snack" },
       ort: "",
-      beschreibung: {
-        de: "Für alle, die noch tanzen.",
-        ro: "Pentru toți cei care încă dansează.",
-        en: "For everyone still on the dance floor."
-      }
+      beschreibung: ""
     }
   ],
 
   // Orte. "karteUrl" ist ein Link zu Google Maps oder OpenStreetMap
   // (es wird KEINE Karte eingebettet, nur verlinkt).
-  // Tipp: https://www.google.com/maps/search/?api=1&query= + Adresse
   orte: [
     {
-      name: "[Name der Location]",
-      adresse: "Musterstraße 1\n12345 Musterstadt",
+      name: "Moarhof unter Almen",
+      adresse: "Roßholzen 2\n83122 Samerberg",
       hinweis: {
-        de: "Trauung, Empfang und Feier finden alle hier statt.",
-        ro: "Ceremonia, primirea invitaților și petrecerea au loc toate aici.",
-        en: "The ceremony, reception and party all take place here."
+        de: "Freie Trauung und Feier finden beide hier statt – im Chiemgau, Oberbayern.",
+        ro: "Atât ceremonia, cât și petrecerea au loc aici – în regiunea Chiemgau, Bavaria Superioară.",
+        en: "Both the ceremony and the celebration take place here – in the Chiemgau region of Upper Bavaria."
       },
-      karteUrl: "https://www.google.com/maps/search/?api=1&query=Musterstra%C3%9Fe+1+12345+Musterstadt"
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=Moarhof+unter+Almen+Ro%C3%9Fholzen+2+83122+Samerberg"
     }
   ],
 
   // Anfahrt – jeder Punkt optional.
   anfahrt: {
     auto: {
-      de: "Über die A1, Ausfahrt Musterstadt, dann der Beschilderung „[Name der Location]“ folgen (ca. 10 Minuten).",
-      ro: "Pe autostrada A1, ieșirea Musterstadt, apoi urmați indicatoarele „[Name der Location]” (aprox. 10 minute).",
-      en: "Take the A1, exit Musterstadt, then follow the signs for “[Name der Location]” (approx. 10 minutes)."
+      de: "Navigationsziel: „Roßholzen 2, 83122 Samerberg“. Weitere Hinweise folgen.",
+      ro: "Destinația pentru navigație: „Roßholzen 2, 83122 Samerberg”. Alte indicații urmează.",
+      en: "Sat nav destination: “Roßholzen 2, 83122 Samerberg”. Further directions to follow."
     },
     bahn: {
-      de: "Bis Musterstadt Hbf, von dort ca. 15 Minuten mit dem Taxi. Gebt uns gern Bescheid, wenn ihr abgeholt werden möchtet.",
-      ro: "Cu trenul până la Musterstadt Hbf (gara centrală), apoi aprox. 15 minute cu taxiul. Anunțați-ne dacă doriți să vă luăm de la gară.",
-      en: "Take the train to Musterstadt Hbf (main station), then approx. 15 minutes by taxi. Let us know if you'd like to be picked up."
+      de: "Der nächste größere Bahnhof ist Rosenheim, von dort geht es mit dem Taxi weiter. Details folgen.",
+      ro: "Cea mai apropiată gară mai mare este Rosenheim, iar de acolo continuați cu taxiul. Detaliile urmează.",
+      en: "The nearest major train station is Rosenheim; from there, continue by taxi. Details to follow."
     },
     parken: {
-      de: "Kostenlose Parkplätze direkt an der Location. Ihr könnt euer Auto über Nacht stehen lassen.",
-      ro: "Parcare gratuită chiar lângă locație. Puteți lăsa mașina acolo peste noapte.",
-      en: "Free parking right at the venue. You can leave your car there overnight."
+      de: "Infos zum Parken folgen.",
+      ro: "Informațiile despre parcare urmează.",
+      en: "Parking information to follow."
     }
   },
 
   // Hotels / Unterkünfte. Alles außer "name" ist optional.
   // "buchenBis" z. B. "2027-03-01" (wird als Datum in der jeweiligen Sprache angezeigt).
+  // "hinweis" = kurzer Zusatz auf der Karte (optional).
   hotels: [
     {
-      name: "[Hotel Beispiel]",
-      adresse: "Beispielweg 5, 12345 Musterstadt",
-      entfernung: { de: "ca. 5 Minuten mit dem Auto", ro: "aprox. 5 minute cu mașina", en: "approx. 5 minutes by car" },
-      preis: {
-        de: "ab ca. 95 € pro Nacht (DZ inkl. Frühstück)",
-        ro: "de la aprox. 95 € pe noapte (cameră dublă cu mic-dejun)",
-        en: "from approx. €95 per night (double room incl. breakfast)"
-      },
-      stichwort: "Hochzeit Muster",
-      buchenBis: "2027-03-01",
-      url: "https://www.example.com",
-      telefon: "+49 1234 567890"
+      name: "Hotel Hofwirt",
+      adresse: "Marktplatz 5, 83115 Neubeuern",
+      entfernung: { de: "ca. 7 Minuten mit dem Auto", ro: "aprox. 7 minute cu mașina", en: "approx. 7 minutes by car" },
+      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
     },
     {
-      name: "[Pension Beispiel]",
-      adresse: "Dorfstraße 12, 12346 Nachbarort",
-      entfernung: { de: "ca. 15 Minuten mit dem Auto", ro: "aprox. 15 minute cu mașina", en: "approx. 15 minutes by car" },
-      preis: { de: "ab ca. 70 € pro Nacht", ro: "de la aprox. 70 € pe noapte", en: "from approx. €70 per night" },
-      stichwort: "",
-      buchenBis: "",
-      url: "",
-      telefon: "+49 1234 567891"
+      name: "Hotel zur Post",
+      adresse: "Dorfplatz 14, 83101 Rohrdorf",
+      entfernung: { de: "ca. 13 Minuten mit dem Auto", ro: "aprox. 13 minute cu mașina", en: "approx. 13 minutes by car" },
+      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
+    },
+    {
+      name: "TRYP by Wyndham Rosenheim",
+      adresse: "Brixstraße 3, 83022 Rosenheim",
+      entfernung: { de: "ca. 22 Minuten mit dem Auto", ro: "aprox. 22 de minute cu mașina", en: "approx. 22 minutes by car" },
+      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
     }
   ],
+  // Gemeinsamer Hinweis unter der Überschrift „Hotels“ (leer = ausgeblendet).
+  hotelsHinweis: {
+    de: "Zimmerkontingente sind angefragt – Details folgen.",
+    ro: "Am solicitat contingente de camere – detaliile urmează.",
+    en: "We've enquired about room allocations – details to follow."
+  },
 
   // Dresscode und Geschenke – erscheinen im Abschnitt „Infos“.
   dresscode: {
-    de: "Festlich, aber bequem. Die Trauung findet auf Rasen statt – Blockabsätze sind eine gute Idee. [Platzhaltertext]",
-    ro: "Elegant, dar comod. Ceremonia are loc pe gazon – tocurile groase sunt o idee bună. [Text provizoriu]",
-    en: "Formal but comfortable. The ceremony takes place on grass – block heels are a good idea. [Placeholder text]"
+    de: "Sommerlich-festlich – gern in hellen Farben. Die freie Trauung findet im Freien statt, denkt an bequeme Schuhe für Wiese und Tanzfläche.",
+    ro: "Festiv, de vară – cu drag în culori deschise. Ceremonia are loc în aer liber, așa că vă recomandăm încălțăminte comodă, potrivită pentru iarbă și pentru ringul de dans.",
+    en: "Summery and festive – light colours are very welcome. The ceremony takes place outdoors, so do think of comfortable shoes for the lawn and the dance floor."
   },
   geschenke: {
-    de: "Das größte Geschenk ist, dass ihr mit uns feiert. Wer uns trotzdem etwas schenken möchte: " +
-        "Wir freuen uns über einen Beitrag zu unserer Hochzeitsreise. [Platzhaltertext]",
-    ro: "Cel mai frumos cadou este că sărbătoriți alături de noi. Dacă totuși doriți să ne faceți un cadou, " +
-        "ne bucurăm de o contribuție la luna noastră de miere. [Text provizoriu]",
-    en: "The greatest gift is having you celebrate with us. If you'd still like to give us something, " +
-        "we'd be delighted with a contribution towards our honeymoon. [Placeholder text]"
+    de: "Das größte Geschenk ist, dass ihr dabei seid. Wer uns darüber hinaus etwas schenken möchte – über einen Beitrag zu unserer Hochzeitsreise freuen wir uns sehr.",
+    ro: "Cel mai frumos cadou este să fiți alături de noi. Dacă doriți totuși să ne dăruiți ceva, ne-am bucura foarte mult de o contribuție pentru luna noastră de miere.",
+    en: "The greatest gift is having you there. If you'd like to give us something beyond that, we'd be truly delighted with a contribution towards our honeymoon."
   },
 
   // Gemeinsames Fotoalbum (z. B. geteiltes Google-Fotos-Album, Link „https://photos.app.goo.gl/…“).
@@ -218,15 +210,15 @@ window.INHALT = {
   // Ab "abDatum" (00:00 Uhr deutscher Zeit, gedacht: der Hochzeitstag) erscheinen "text" und der
   // Button „Fotos hochladen & ansehen“ – dann auch oben auf der Startseite und in der Kopfzeile.
   // Leerer link = kein Button, nur der Text.
-  // Vorschau: Adresse mit ?heute=2027-06-19 aufrufen (wirkt nur auf Fotos und Countdown).
+  // Vorschau: Adresse mit ?heute=2027-06-12 aufrufen (wirkt nur auf Fotos und Countdown).
   fotos: {
     text: {
-      de: "Ihr habt schöne Schnappschüsse gemacht? Wir freuen uns über jedes Foto! [Platzhaltertext]",
-      ro: "Ați făcut fotografii frumoase? Ne bucurăm de fiecare imagine! [Text provizoriu]",
-      en: "Did you take some lovely snapshots? We'd love to see every single one! [Placeholder text]"
+      de: "Ihr habt schöne Schnappschüsse gemacht? Ladet sie hier hoch – wir freuen uns über jedes Foto!",
+      ro: "Ați făcut fotografii frumoase? Încărcați-le aici – ne bucurăm de fiecare imagine!",
+      en: "Taken some lovely snapshots? Upload them here – we'd love to see every single one!"
     },
     link: "",
-    abDatum: "2027-06-19"
+    abDatum: "2027-06-12"
   },
 
   // Häufige Fragen.
@@ -234,33 +226,41 @@ window.INHALT = {
     {
       frage: { de: "Sind Kinder willkommen?", ro: "Sunt copiii bineveniți?", en: "Are children welcome?" },
       antwort: {
-        de: "Kinder sind herzlich eingeladen! Bitte tragt sie im Formular als eigene Person ein – das Alter fragen wir ab, damit die Küche passend planen kann. [Platzhaltertext]",
-        ro: "Copiii sunt invitați cu mare drag! Vă rugăm să îi treceți în formular ca persoane separate – vârsta o cerem pentru ca bucătăria să poată planifica meniul potrivit. [Text provizoriu]",
-        en: "Children are warmly invited! Please add them as separate guests in the form – we ask for their age so the kitchen can plan accordingly. [Placeholder text]"
+        de: "Ja, Kinder sind herzlich willkommen! Bitte tragt sie im Formular als eigene Person ein – das Alter fragen wir ab, damit die Küche passend planen kann.",
+        ro: "Da, copiii sunt bineveniți! Vă rugăm să îi treceți în formular ca persoane separate – vârsta o cerem pentru ca bucătăria să poată planifica meniul potrivit.",
+        en: "Yes, children are very welcome! Please add them as separate guests in the form – we ask for their age so the kitchen can plan accordingly."
       }
     },
     {
       frage: { de: "Darf ich eine Begleitung mitbringen?", ro: "Pot veni însoțit(ă)?", en: "May I bring a plus-one?" },
       antwort: {
-        de: "Bitte tragt nur die Personen ein, die auf eurer Einladung stehen. Bei Fragen meldet euch gern bei uns. [Platzhaltertext]",
-        ro: "Vă rugăm să treceți doar persoanele menționate pe invitație. Dacă aveți întrebări, ne puteți contacta oricând. [Text provizoriu]",
-        en: "Please only add the people named on your invitation. If you have any questions, just get in touch with us. [Placeholder text]"
+        de: "Bitte meldet nur die Personen an, die auf eurer Einladung stehen. Bei Fragen meldet euch gern bei uns.",
+        ro: "Vă rugăm să treceți doar persoanele menționate pe invitație. Dacă aveți întrebări, ne puteți contacta oricând.",
+        en: "Please only add the people named on your invitation. If you have any questions, just get in touch with us."
       }
     },
     {
-      frage: { de: "Gibt es Parkplätze?", ro: "Există locuri de parcare?", en: "Is there parking?" },
+      frage: { de: "Wo können wir übernachten?", ro: "Unde ne putem caza?", en: "Where can we stay?" },
       antwort: {
-        de: "Ja, direkt an der Location und kostenlos. Ihr könnt das Auto auch über Nacht stehen lassen.",
-        ro: "Da, chiar lângă locație și gratuit. Puteți lăsa mașina acolo și peste noapte.",
-        en: "Yes, right at the venue and free of charge. You can also leave your car there overnight."
+        de: "Unter „Hotels“ findet ihr Unterkünfte in der Nähe. Zimmerkontingente sind angefragt – Details folgen.",
+        ro: "La „Cazare” găsiți locuri de cazare în apropiere. Am solicitat contingente de camere – detaliile urmează.",
+        en: "Under “Hotels” you'll find places to stay nearby. We've enquired about room allocations – details to follow."
       }
     },
     {
-      frage: { de: "Was wünscht ihr euch?", ro: "Ce v-ați dori cadou?", en: "What would you like as a gift?" },
+      frage: { de: "Wie kommen wir zum Moarhof?", ro: "Cum ajungem la Moarhof?", en: "How do we get to the Moarhof?" },
       antwort: {
-        de: "Schaut gern unter „Infos“ – dort steht alles zu Geschenken.",
-        ro: "Aruncați o privire la „Informații” – acolo găsiți tot despre cadouri.",
-        en: "Have a look under “Info” – you'll find everything about gifts there."
+        de: "Mit dem Auto: Navigationsziel „Roßholzen 2, 83122 Samerberg“. Mit der Bahn bis Rosenheim, von dort weiter mit dem Taxi. Mehr dazu unter „Orte & Anfahrt“.",
+        ro: "Cu mașina: destinația pentru navigație este „Roßholzen 2, 83122 Samerberg”. Cu trenul până la Rosenheim, apoi mai departe cu taxiul. Mai multe găsiți la „Locații și acces”.",
+        en: "By car: set your sat nav to “Roßholzen 2, 83122 Samerberg”. By train: travel to Rosenheim, then continue by taxi. More under “Venues & Travel”."
+      }
+    },
+    {
+      frage: { de: "Bis wann sollen wir zurückmelden?", ro: "Până când trebuie să confirmăm?", en: "When should we RSVP by?" },
+      antwort: {
+        de: "Bitte bis zum 12. April 2027. Bis dahin könnt ihr eure Antwort über euren persönlichen Link auch jederzeit noch ändern.",
+        ro: "Vă rugăm până la 12 aprilie 2027. Până atunci vă puteți modifica oricând răspunsul prin linkul vostru personal.",
+        en: "Please RSVP by 12 April 2027. Until then, you can change your answer at any time using your personal link."
       }
     },
     {
@@ -269,33 +269,31 @@ window.INHALT = {
         ro: "Putem face fotografii în timpul ceremoniei?",
         en: "May we take photos during the ceremony?"
       },
-      antwort: {
-        de: "Wir wünschen uns eine „unplugged“ Trauung: Bitte lasst Handys und Kameras während der Zeremonie in der Tasche. Unsere Fotografin hält alles fest – danach dürft ihr nach Herzenslust knipsen.",
-        ro: "Ne dorim o ceremonie „unplugged”: vă rugăm să lăsați telefoanele și aparatele foto deoparte în timpul ceremoniei. Fotografa noastră va surprinde totul – după aceea puteți fotografia cât doriți.",
-        en: "We'd love an “unplugged” ceremony: please keep phones and cameras away during the ceremony. Our photographer will capture everything – afterwards, snap away to your heart's content."
-      }
-    },
-    {
-      frage: { de: "Bis wann sollen wir zurückmelden?", ro: "Până când trebuie să confirmăm?", en: "When should we RSVP by?" },
-      antwort: {
-        de: "Die Frist steht direkt über dem Formular. Bis dahin könnt ihr eure Antwort über euren persönlichen Link auch jederzeit noch ändern.",
-        ro: "Termenul este afișat chiar deasupra formularului. Până atunci vă puteți modifica oricând răspunsul prin linkul vostru personal.",
-        en: "The deadline is shown right above the form. Until then, you can change your answer at any time using your personal link."
-      }
+      antwort: { de: "Antwort folgt.", ro: "Răspunsul urmează.", en: "Answer to follow." }
     }
   ],
 
-  // Ansprechpersonen (z. B. für Überraschungen, Fragen am Tag selbst).
+  // Ansprechpersonen (z. B. für Überraschungen und Programmbeiträge).
+  // Leeres telefon/email = wird nicht angezeigt.
   kontakte: [
-    { rolle: { de: "Trauzeugin", ro: "Martora", en: "Maid of honour" }, name: "[Vorname Nachname]", telefon: "+49 151 00000000", email: "trauzeugin@example.com" },
-    { rolle: { de: "Trauzeuge", ro: "Martorul", en: "Best man" }, name: "[Vorname Nachname]", telefon: "+49 160 00000000", email: "" }
+    { rolle: { de: "Brautpaar", ro: "Mirii", en: "The couple" }, name: "Julia & Viktor", telefon: "", email: "juvizimmermann@gmail.com" },
+    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena", telefon: "", email: "" }
   ],
+  // Gemeinsamer Hinweis unter der Überschrift „Kontakt“ (leer = ausgeblendet).
+  kontakteHinweis: {
+    de: "Ihr plant eine Überraschung oder einen Programmbeitrag? Unsere Trauzeugen helfen gern. Kontaktdaten folgen.",
+    ro: "Pregătiți o surpriză sau o contribuție la program? Martorii noștri vă ajută cu drag. Datele de contact urmează.",
+    en: "Planning a surprise or a contribution to the programme? Our best man and maids of honour are happy to help. Contact details to follow."
+  },
 
   // Datenschutz-Seite (/datenschutz.html): wer verantwortlich ist und wie man euch erreicht.
   // verantwortlich = eure Namen, kontakt = E-Mail-Adresse für Fragen zum Datenschutz.
   datenschutz: {
-    verantwortlich: "Vorname & Vorname Zimmermann",
-    kontakt: "[E-Mail folgt]"
+    verantwortlich: "Julia & Viktor Zimmermann",
+    kontakt: "juvizimmermann@gmail.com"
   },
 
   // Rückmeldung (die Fristen stehen in einstellungen.js):
