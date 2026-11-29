@@ -43,5 +43,12 @@ export async function onRequest(context) {
   // Antworten aus next() können unveränderliche Header haben → kopieren.
   const neu = new Response(antwort.body, antwort);
   neu.headers.set("X-Robots-Tag", "noindex, nofollow");
+  // Schutz-Kopfzeilen für jede Antwort (Login-Seite, Website, API).
+  neu.headers.set("X-Content-Type-Options", "nosniff");               // Dateitypen nicht erraten
+  neu.headers.set("X-Frame-Options", "DENY");                         // nicht in fremde Seiten einbettbar
+  neu.headers.set("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'");
+  neu.headers.set("Referrer-Policy", "same-origin");                  // Adresse (mit ?antwort=…) nie an fremde Seiten
+  neu.headers.set("Strict-Transport-Security", "max-age=31536000");   // immer verschlüsselt
+  neu.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   return neu;
 }
