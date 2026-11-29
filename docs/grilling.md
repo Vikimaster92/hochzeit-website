@@ -77,7 +77,7 @@ Google: Tabelle und Apps Script gehören dem gemeinsamen Konto `juvizimmermann@g
 | R7.1 | Intro | Briefumschlag mit Wachssiegel „J & V“; Siegel antippen → Siegel bricht, Lasche klappt auf, Karte gleitet heraus | ✅ |
 | R7.2 | Wo? | **Der Umschlag ist die Login-Seite**: auf der Karte steht das Passwortfeld | ✅ |
 | R7.3 | Wie oft? | Bei jedem neuen Besuch (bis zum Login), mit „Überspringen“; reduzierte Bewegung respektieren | ✅ |
-| R7.4 | Designrichtung | Mockup mit drei Varianten (A Klassisch-elegant, B Botanisch, C Modern-alpin) | ⏳ Auswahl |
+| R7.4 | Designrichtung | **Variante A „Klassisch-elegant“**, aber heller: Cremeweiß als Grundton, Grün nur als grün-goldener Akzent (nicht als Hauptfarbe) | ✅ (helle Fassung in Arbeit) |
 
 ## Noch offen
 
