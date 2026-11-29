@@ -102,6 +102,17 @@ Google: Tabelle und Apps Script gehören dem gemeinsamen Konto `juvizimmermann@g
 | R9.8 | Trauzeugen | Volle Namen: Philipp Ghiță, Verena Reitzle, Elena Keller, Sarah Frick | ✅ |
 | R9.9 | Fotos während der Trauung | Fotograf ist vor Ort; Gäste dürfen fotografieren, während der Trauung nur vom Platz aus | ✅ |
 
+## Runde 10 – Aufbau & Bewegung
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R10.1 | „Zu linear“ – welcher Aufbau? | **Konzept 4 „Mischung“**: Startbereich mit Kachel-Menü + animierte Kapitel (Demo `docs/konzept/`, ADR 0005) | ✅ |
+| R10.2 | Wie viel Bewegung? | **Dezent** (sanftes Einblenden, leichte Parallax, Ornamente zeichnen sich, waagrechte Zeitleiste) | ✅ |
+| R10.3 | Programmbeitrag im Formular | Gestrichen – läuft direkt über die Trauzeugen | ✅ |
+| R10.4 | Titelbild Steg vs. Kuss am See | Vergleichsbilder geschickt | ⏳ Paar wählt |
+| R10.5 | Wasserzeichen „Copyright Rainer Nitzsche“ im Samerberg-Landschaftsfoto (stark aufgehellt, im Nachweis genannt) | Behalten oder gegen Abendpanorama tauschen | ⏳ Paar |
+| R10.6 | FAQ „Wie kommen wir zum Moarhof?“ (enthält noch Auto/Bahn) | Kürzen oder ganz streichen | ⏳ Paar |
+
 ## Noch offen
 
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
