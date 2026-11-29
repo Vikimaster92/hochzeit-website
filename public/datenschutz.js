@@ -112,7 +112,13 @@ function rendern() {
   const n1 = L(paar.name1) || "Vorname";
   const n2 = L(paar.name2) || "Vorname";
   const nachname = L(paar.nachname);
-  document.querySelectorAll('[data-paar="initialen"]').forEach((n) => { n.textContent = n1.charAt(0).toUpperCase() + " & " + n2.charAt(0).toUpperCase(); });
+  document.querySelectorAll('[data-paar="initialen"]').forEach((n) => {
+    const und = document.createElement("span");
+    und.className = "mono-und";
+    und.textContent = "&";
+    n.textContent = "";
+    n.append(n1.charAt(0).toUpperCase(), und, n2.charAt(0).toUpperCase());
+  });
   document.querySelectorAll('[data-paar="name1"]').forEach((n) => { n.textContent = n1; });
   document.querySelectorAll('[data-paar="name2"]').forEach((n) => { n.textContent = n2; });
   const seitenTitel = t("meta.titel", { paar: n1 + " & " + n2, nachname: nachname });

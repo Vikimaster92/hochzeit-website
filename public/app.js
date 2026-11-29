@@ -321,9 +321,16 @@ function renderPaar() {
   const nachname = L(paar.nachname);
   document.querySelectorAll('[data-paar="name1"]').forEach((n) => { n.textContent = n1; });
   document.querySelectorAll('[data-paar="name2"]').forEach((n) => { n.textContent = n2; });
+  const i1 = n1.charAt(0).toUpperCase();
+  const i2 = n2.charAt(0).toUpperCase();
   document.querySelectorAll('[data-paar="initialen"]').forEach((n) => {
-    n.textContent = n1.charAt(0).toUpperCase() + " & " + n2.charAt(0).toUpperCase();
+    n.textContent = "";
+    n.appendChild(document.createTextNode(i1));
+    n.appendChild(el("span", { class: "mono-und", text: "&" }));
+    n.appendChild(document.createTextNode(i2));
   });
+  document.querySelectorAll('[data-paar="initiale1"]').forEach((n) => { n.textContent = i1; });
+  document.querySelectorAll('[data-paar="initiale2"]').forEach((n) => { n.textContent = i2; });
   document.title = t("meta.titel", { paar: n1 + " & " + n2, nachname: nachname });
 }
 
@@ -516,7 +523,8 @@ function renderAblauf() {
     // zeit: Uhrzeit „18:30“ oder Text wie { de: "Später am Abend", … }
     const zeit = L(p.zeit);
     const istUhrzeit = /^\d{1,2}[:.]\d{2}$/.test(zeit);
-    ol.appendChild(el("li", { class: "zeitstrahl-punkt" }, [
+    // hervorheben: true → gefüllte Salbei-Raute (z. B. Trauung, Eröffnungstanz)
+    ol.appendChild(el("li", { class: "zeitstrahl-punkt" + (p.hervorheben === true ? " zeitstrahl-hervor" : "") }, [
       el("div", { class: "zeitstrahl-zeit" + (istUhrzeit ? "" : " zeitstrahl-zeit-text") },
         zeit ? [istUhrzeit ? el("time", { text: zeit }) : el("span", { text: zeit })] : []),
       el("div", { class: "zeitstrahl-inhalt" }, [
@@ -691,6 +699,7 @@ function renderAbschnitte() {
     // abwechselnd hell/getönt, unabhängig davon, welche Abschnitte ausgeblendet sind
     if (sichtbar[id]) { $(id).classList.toggle("abschnitt-hell", hell); hell = !hell; }
   });
+  zeigen($("hero-ablauf"), sichtbar.ablauf);
 }
 
 /* =========================================================
@@ -770,6 +779,29 @@ function personName(karte, i) {
   return text(karte.querySelector('[data-pfeld="name"]').value) || t("formular.person", { n: i + 1 });
 }
 
+/* Feine Linien-Icons für die Hauptgang-Karten (nach id; unbekannte ids ohne Icon). */
+const GANG_ICONS = {
+  fleisch: ["M15.5 4.5a5 5 0 0 1 0 7.1l-4 4-7.1-7.1 4-4a5 5 0 0 1 7.1 0z", "M11.5 15.6l3.2 3.2a1.8 1.8 0 1 0 2.6-2.6l1.5-1.5"],
+  fisch: ["M3 12c3-4.5 7-6 11-6 3 0 5 2 7 6-2 4-4 6-7 6-4 0-8-1.5-11-6z", "M3 12l-1-3M3 12l-1 3", "M16.5 10.5h.01"],
+  vegetarisch: ["M12 21c0-6 0-10 6-15-7 0-11 3-11 8 0 3 2 5 5 5", "M12 21c-1-4-3-6-6-7"],
+  vegan: ["M12 21V11", "M12 13C12 8 9 5 4 5c0 5 3 8 8 8zM12 11c0-4 2.5-6.5 7-6.5 0 4.5-2.5 6.5-7 6.5z"],
+  kinder: ["M12 3.5l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"]
+};
+function gangIcon(id) {
+  const pfade = GANG_ICONS[id];
+  if (!pfade) return null;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  [["viewBox", "0 0 24 24"], ["fill", "none"], ["stroke", "currentColor"], ["stroke-width", "1.5"],
+    ["stroke-linecap", "round"], ["stroke-linejoin", "round"], ["focusable", "false"]].forEach((a) => svg.setAttribute(a[0], a[1]));
+  pfade.forEach((d) => {
+    const pfad = document.createElementNS(NS, "path");
+    pfad.setAttribute("d", d);
+    svg.appendChild(pfad);
+  });
+  return el("span", { class: "gang-icon", "aria-hidden": "true" }, [svg]);
+}
+
 function personHinzufuegen(daten, fokus) {
   if (personKarten().length >= maxPersonen) return null;
   personZaehler++;
@@ -789,6 +821,7 @@ function personHinzufuegen(daten, fokus) {
   HAUPTGAENGE.forEach((g) => {
     hg.appendChild(el("label", { class: "gang-karte", "data-gang": g.id }, [
       el("input", { type: "radio", "data-name": "hauptgang", value: g.id }),
+      gangIcon(g.id),
       el("span", { class: "gang-text" }, [
         el("span", { class: "gang-name", "data-st": "hauptgaenge:" + g.id + ":name" }),
         L(g.beschreibung) ? el("span", { class: "gang-beschreibung", "data-st": "hauptgaenge:" + g.id + ":beschreibung" }) : null

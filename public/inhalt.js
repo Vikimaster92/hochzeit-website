@@ -74,6 +74,7 @@ window.INHALT = {
   // Tagesablauf. Reihenfolge = Reihenfolge auf der Seite.
   // "zeit" ist eine Uhrzeit ("14:00") oder ein Text in drei Sprachen (z. B. „Später am Abend“).
   // "ort" und "beschreibung" dürfen leer bleiben ("").
+  // hervorheben: true → der Punkt bekommt eine gefüllte Salbei-Raute (für die Höhepunkte des Tages).
   ablauf: [
     {
       zeit: "13:30",
@@ -85,7 +86,8 @@ window.INHALT = {
       zeit: "14:00",
       titel: { de: "Freie Trauung", ro: "Ceremonia de cununie", en: "Wedding ceremony" },
       ort: "",
-      beschreibung: ""
+      beschreibung: "",
+      hervorheben: true
     },
     {
       zeit: "15:00",
@@ -119,7 +121,8 @@ window.INHALT = {
         de: "Wir eröffnen die Tanzfläche – danach wird gefeiert, open end.",
         ro: "Deschidem ringul de dans – apoi petrecem fără oră de final.",
         en: "We'll open the dance floor – then the party goes on with no set end time."
-      }
+      },
+      hervorheben: true
     },
     {
       zeit: { de: "Später am Abend", ro: "Mai târziu în noapte", en: "Later in the evening" },
