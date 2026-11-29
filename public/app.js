@@ -646,7 +646,7 @@ function renderInfos() {
     anzahl++;
     // frei auf dem Abschnitt (keine Karte), mit kleiner Zeichnung im Medaillon
     const karte = el("article", { class: "info-block" }, [
-      el("div", { class: "info-medaillon" }, [symbolSvg("icon-" + k, "info-icon")]),
+      symbolSvg("illu-" + k, "info-illustration"),
       el("h3", { text: t("info." + k) })
     ]);
     karte.appendChild(absaetze(v));
@@ -1337,7 +1337,6 @@ function datenSammeln() {
     },
     personen: personen,
     musikwunsch: text($("musikwunsch").value),
-    programmbeitrag: text($("programmbeitrag").value),
     nachricht: text($("nachricht").value),
     website: $("website").value
   };
@@ -1370,7 +1369,7 @@ function schluesselFuerFeld(pfad) {
   const direkt = {
     "kontakt.name": "fehler.einladungLeer", "kontakt.email": "fehler.email", "kontakt.telefon": "fehler.telefon",
     "nachricht": "fehler.nachricht", "personen": "fehler.personen",
-    "musikwunsch": "fehler.musikwunsch", "programmbeitrag": "fehler.programmbeitrag"
+    "musikwunsch": "fehler.musikwunsch"
   };
   if (direkt[p]) return direkt[p];
   const m = /^personen\[\d+\]\.(\w+)$/.exec(p);
@@ -1499,7 +1498,6 @@ function validieren(daten) {
   });
   if (!daten.personen.length) fehler.push({ node: $("personen-gruppe"), key: "fehler.personen" });
   if (daten.musikwunsch.length > 200) fehler.push({ node: $("musikwunsch"), key: "fehler.musikwunsch" });
-  if (daten.programmbeitrag.length > 500) fehler.push({ node: $("programmbeitrag"), key: "fehler.programmbeitrag" });
   if (daten.nachricht.length > 1000) fehler.push({ node: $("nachricht"), key: "fehler.nachricht" });
   return fehler;
 }
@@ -1578,7 +1576,7 @@ function lesenRendern() {
   personenZusammenfassung($("lesen-zusammenfassung"), Array.isArray(r.personen) ? r.personen : []);
   const dl = $("lesen-extras");
   dl.textContent = "";
-  ["musikwunsch", "programmbeitrag", "nachricht"].forEach((k) => {
+  ["musikwunsch", "nachricht"].forEach((k) => {
     const v = text(r[k]);
     if (v) dl.appendChild(el("div", { class: "lesen-zeile" }, [el("dt", { text: t("lesen." + k) }), el("dd", { class: "mehrzeilig", text: v })]));
   });
@@ -1842,7 +1840,6 @@ function formularMitDatenFuellen(rsvp) {
   $("kontakt-email").value = text(k.email);
   $("kontakt-telefon").value = text(k.telefon);
   $("musikwunsch").value = text(rsvp.musikwunsch);
-  $("programmbeitrag").value = text(rsvp.programmbeitrag);
   $("nachricht").value = text(rsvp.nachricht);
   const personen = Array.isArray(rsvp.personen) && rsvp.personen.length ? rsvp.personen : [{}];
   personenListe.textContent = "";

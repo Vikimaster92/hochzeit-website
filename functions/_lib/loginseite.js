@@ -184,13 +184,13 @@ const CSS = `${FONTS}
 :root{
   /* ===== Farben der Login-Seite – alle an dieser einen Stelle (zum Austauschen) ===== */
   /* Regeln weiter unten verwenden nur diese Custom Properties (keine Hexwerte). */
-  --seite:#fefdf9;            /* Hintergrund (cremeweiß, wie --cream der Website) */
+  --seite:#fcfaf4;            /* Hintergrund (cremeweiß, wie --cream der Website) */
   --seite-licht:#ffffff;      /* heller Schein in der Mitte */
-  --text:#2a2b26;             /* Schrift (wie --ink der Website) */
-  --text-leise:#5d5f57;       /* Nebentext, ≥ 6:1 auf Karte */
+  --text:#2f4a3a;             /* Schrift: Dunkelgrün (wie --heading der Website) */
+  --text-leise:#55665b;       /* Nebentext, gedämpftes Grüngrau, ≥ 5,8:1 auf Karte */
   --gold:#b8975a;             /* feine Linien/Ornamente (nicht für Text) */
-  --gold-text:#7e5f28;        /* Gold als Schrift, 5,6:1 auf Karte */
-  --fokus:#7e5f28;            /* Fokusrahmen, ≥ 3:1 auf Creme */
+  --gold-text:#7a5a24;        /* Gold als Schrift, ≥ 6:1 auf Karte */
+  --fokus:#7a5a24;            /* Fokusrahmen, ≥ 3:1 auf Creme */
   --fehler:#9b2f25;
   --schatten:#2a2414;         /* Schattenfarbe für Umschlag, Siegel, Karte */
   --blatt:#7e9672;            /* Salbeiblätter im Ornament auf der Karte */
@@ -219,7 +219,7 @@ const CSS = `${FONTS}
   --btn-grund-hover:#fbf5e6;
   --btn-rand:#a07f42;
   --btn-innenlinie:#b8975a;
-  --btn-text:#2a2b26;
+  --btn-text:#2f4a3a;
   /* ===== Maße ===== */
   --env-w:min(88vw,500px,max(280px,calc((100vh - 150px) * .73)));
   --env-h:calc(var(--env-w) / 1.4211);
@@ -466,7 +466,7 @@ export function loginSeite({ sprache = "de", siteTitel, next = "/", fehler = fal
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#fefdf9">
+<meta name="theme-color" content="#fcfaf4">
 <meta name="color-scheme" content="light">
 <title>${titel}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
