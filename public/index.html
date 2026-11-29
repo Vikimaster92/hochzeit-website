@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#faf7f2">
+  <title>Hochzeit</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="modulepreload" href="/einstellungen.js">
+  <script src="/texte.js" defer></script>
+  <script src="/inhalt.js" defer></script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt" data-t="allgemein.skip">Zum Inhalt springen</a>
+
+  <div class="entwurf-band" id="entwurf-band" data-t="allgemein.entwurf" hidden>Entwurf – Inhalte folgen</div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="monogramm" href="#start" id="monogramm" data-ta="aria-label:allgemein.zumAnfang" aria-label="Zum Seitenanfang">
+        <span data-paar="initialen">&amp;</span>
+      </a>
+      <div class="header-rechts">
+        <div class="sprachwahl" role="group" id="sprachwahl" data-ta="aria-label:meta.sprache" aria-label="Sprache">
+          <button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button><span class="sprachwahl-trenner" aria-hidden="true">·</span><button type="button" data-lang="ro" lang="ro" aria-label="Română" aria-pressed="false">RO</button><span class="sprachwahl-trenner" aria-hidden="true">·</span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <a class="header-fotos" id="header-fotos" href="#fotos" target="_blank" rel="noopener noreferrer" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8c.3-.4.7-.7 1.2-.7h3c.5 0 .9.3 1.2.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="header-fotos-text" data-t="nav.fotos">Fotos</span><span class="visually-hidden" data-t="allgemein.neuerTab"></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+          <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="menu-toggle-text" data-t="allgemein.menue">Menü</span>
+        </button>
+      </div>
+      <nav class="hauptnavigation" id="hauptnavigation" data-ta="aria-label:nav.label" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#start" data-nav="start" data-t="nav.start">Start</a></li>
+          <li><a href="#ablauf" data-nav="ablauf" data-t="nav.ablauf">Ablauf</a></li>
+          <li><a href="#orte" data-nav="orte" data-t="nav.orte">Orte &amp; Anfahrt</a></li>
+          <li><a href="#hotels" data-nav="hotels" data-t="nav.hotels">Hotels</a></li>
+          <li><a href="#infos" data-nav="infos" data-t="nav.infos">Infos</a></li>
+          <li><a href="#faq" data-nav="faq" data-t="nav.faq">FAQ</a></li>
+          <li><a href="#fotos" data-nav="fotos" data-t="nav.fotos">Fotos</a></li>
+          <li><a href="#kontakt" data-nav="kontakt" data-t="nav.kontakt">Kontakt</a></li>
+          <li><a href="#rueckmeldung" data-nav="rueckmeldung" class="nav-cta" data-t="nav.rueckmeldung">Rückmeldung</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+    <section class="hero" id="start" aria-labelledby="hero-titel">
+      <div class="hero-inner">
+        <figure class="hero-bild" id="hero-bild" hidden></figure>
+        <p class="hero-vorzeile" data-t="hero.vorzeile">Wir heiraten</p>
+        <h1 class="hero-titel" id="hero-titel">
+          <span data-paar="name1">Vorname</span>
+          <span class="hero-und" aria-hidden="true">&amp;</span><span class="visually-hidden" data-t="allgemein.und">und</span>
+          <span data-paar="name2">Vorname</span>
+        </h1>
+        <svg class="ornament" viewBox="0 0 240 24" aria-hidden="true" focusable="false">
+          <path d="M6 12h78M156 12h78" stroke="currentColor" stroke-width="1" fill="none"/>
+          <path d="M114 12c-6-6-16-7-24 0 8 7 18 6 24 0z M126 12c6-6 16-7 24 0-8 7-18 6-24 0z" stroke="currentColor" stroke-width="1" fill="none"/>
+          <path d="M90 12h24M126 12h24" stroke="currentColor" stroke-width=".6" fill="none" opacity=".7"/>
+          <path d="M120 7l4 5-4 5-4-5z" fill="currentColor"/>
+        </svg>
+        <p class="hero-datum">
+          <time id="hero-datum"></time>
+          <span class="hero-ort" id="hero-ort"></span>
+        </p>
+        <div class="countdown" id="countdown" hidden>
+          <p class="visually-hidden" id="countdown-text"></p>
+          <div class="countdown-teil" aria-hidden="true"><span class="countdown-zahl" data-cd="tage">0</span><span class="countdown-label" data-cd-label="tage"></span></div>
+          <div class="countdown-teil" aria-hidden="true"><span class="countdown-zahl" data-cd="stunden">0</span><span class="countdown-label" data-cd-label="stunden"></span></div>
+          <div class="countdown-teil" aria-hidden="true"><span class="countdown-zahl" data-cd="minuten">0</span><span class="countdown-label" data-cd-label="minuten"></span></div>
+        </div>
+        <p class="countdown-vorbei" id="countdown-vorbei" hidden></p>
+        <div class="hero-aktionen">
+          <a class="button button-gold hero-fotos" id="hero-fotos" href="#fotos" target="_blank" rel="noopener noreferrer" hidden><span data-t="fotos.button">Fotos hochladen &amp; ansehen</span><span class="visually-hidden" data-t="allgemein.neuerTab"></span></a>
+          <a class="button button-primary hero-cta" id="hero-cta" href="#rueckmeldung" data-t="hero.cta">Jetzt zurückmelden</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt-video" id="video" aria-labelledby="video-titel" hidden>
+      <div class="container">
+        <h2 class="video-titel" id="video-titel"></h2>
+        <div class="video-rahmen" id="video-rahmen"></div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt-begruessung" id="begruessung" data-ta="aria-label:abschnitt.begruessung" aria-label="Begrüßung" hidden>
+      <div class="container schmal" id="begruessung-text"></div>
+    </section>
+
+    <section class="abschnitt" id="ablauf" aria-labelledby="ablauf-titel" hidden>
+      <div class="container">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.ablaufVor">Der Tag</p>
+          <h2 id="ablauf-titel" data-t="abschnitt.ablauf">Ablauf</h2>
+        </header>
+        <ol class="zeitstrahl" id="ablauf-liste"></ol>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt-hell" id="orte" aria-labelledby="orte-titel" hidden>
+      <div class="container">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.orteVor">Wo wir feiern</p>
+          <h2 id="orte-titel" data-t="abschnitt.orte">Orte &amp; Anfahrt</h2>
+        </header>
+        <div class="karten-raster" id="orte-liste"></div>
+        <div class="anfahrt" id="anfahrt" hidden>
+          <h3 data-t="abschnitt.anfahrt">Anfahrt</h3>
+          <dl class="anfahrt-liste" id="anfahrt-liste"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="hotels" aria-labelledby="hotels-titel" hidden>
+      <div class="container">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.hotelsVor">Übernachten</p>
+          <h2 id="hotels-titel" data-t="abschnitt.hotels">Hotels</h2>
+        </header>
+        <p class="abschnitt-hinweis" id="hotels-hinweis" hidden></p>
+        <div class="karten-raster" id="hotels-liste"></div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt-hell" id="infos" aria-labelledby="infos-titel" hidden>
+      <div class="container">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.infosVor">Gut zu wissen</p>
+          <h2 id="infos-titel" data-t="abschnitt.infos">Infos</h2>
+        </header>
+        <div class="karten-raster karten-raster-2" id="infos-liste"></div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="faq" aria-labelledby="faq-titel" hidden>
+      <div class="container schmal">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.faqVor">Fragen &amp; Antworten</p>
+          <h2 id="faq-titel" data-t="abschnitt.faq">FAQ</h2>
+        </header>
+        <div class="faq-liste" id="faq-liste"></div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt-hell" id="fotos" aria-labelledby="fotos-titel" hidden>
+      <div class="container schmal">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.fotosVor">Erinnerungen</p>
+          <h2 id="fotos-titel" data-t="abschnitt.fotos">Fotos</h2>
+        </header>
+        <div class="fotos-inhalt" id="fotos-inhalt"></div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="kontakt" aria-labelledby="kontakt-titel" hidden>
+      <div class="container">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.kontaktVor">Fragen &amp; Überraschungen</p>
+          <h2 id="kontakt-titel" data-t="abschnitt.kontakt">Kontakt</h2>
+        </header>
+        <p class="abschnitt-hinweis" id="kontakt-hinweis" hidden></p>
+        <div class="karten-raster" id="kontakt-liste"></div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt-rsvp" id="rueckmeldung" aria-labelledby="rsvp-titel">
+      <div class="container schmal">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.rsvpVor">Seid ihr dabei?</p>
+          <h2 id="rsvp-titel" data-t="abschnitt.rsvp">Rückmeldung</h2>
+        </header>
+
+        <div class="rsvp-intro" id="rsvp-intro">
+          <p class="rsvp-frist" id="rsvp-frist" hidden></p>
+          <p class="rsvp-hinweis" id="rsvp-hinweis" hidden></p>
+        </div>
+
+        <div class="hinweis hinweis-warnung" id="rsvp-sperre" hidden>
+          <p id="rsvp-sperre-text"></p>
+          <a href="#kontakt" class="hinweis-link" id="rsvp-sperre-link" data-t="frist.kontaktLink">Zu unseren Kontakten</a>
+        </div>
+
+        <div class="hinweis hinweis-info" id="rsvp-bearbeiten" hidden>
+          <p id="rsvp-bearbeiten-text"></p>
+          <button type="button" class="button button-link" id="rsvp-neu" data-t="bearbeiten.neu">Neue Rückmeldung für jemand anderen</button>
+        </div>
+
+        <div class="hinweis" id="rsvp-ladehinweis" role="status" aria-live="polite" hidden></div>
+
+        <noscript>
+          <p class="hinweis hinweis-warnung">Für das Rückmeldeformular wird JavaScript benötigt. Alternativ meldet euch bitte direkt bei uns.<br>
+            <span lang="ro">Pentru formularul de confirmare este nevoie de JavaScript.</span><br>
+            <span lang="en">The RSVP form requires JavaScript.</span></p>
+        </noscript>
+
+        <form class="rsvp-form" id="rsvp-form" novalidate hidden>
+          <div class="fehler-zusammenfassung" id="fehler-zusammenfassung" tabindex="-1" role="alert" hidden></div>
+
+            <fieldset class="formular-gruppe">
+              <legend data-t="formular.einladung">Eure Einladung</legend>
+              <div class="feld">
+                <label for="kontakt-name"><span data-t="formular.einladungName">Name der Einladung</span> <span class="pflicht" aria-hidden="true">*</span></label>
+                <p class="feld-hilfe" id="kontakt-name-hilfe" data-t="formular.einladungHilfe">z. B. „Familie Muster“</p>
+                <input type="text" id="kontakt-name" name="kontakt-name" data-feld="kontakt.name" maxlength="120" autocomplete="name" required aria-required="true" aria-describedby="kontakt-name-hilfe">
+              </div>
+              <div class="feld-reihe">
+                <div class="feld">
+                  <label for="kontakt-email"><span data-t="formular.email">E-Mail</span> <span class="optional" data-t="formular.optional">(optional)</span></label>
+                  <input type="email" id="kontakt-email" name="kontakt-email" data-feld="kontakt.email" maxlength="200" autocomplete="email" inputmode="email">
+                </div>
+                <div class="feld">
+                  <label for="kontakt-telefon"><span data-t="formular.telefon">Telefon</span> <span class="optional" data-t="formular.optional">(optional)</span></label>
+                  <input type="tel" id="kontakt-telefon" name="kontakt-telefon" data-feld="kontakt.telefon" maxlength="50" autocomplete="tel" inputmode="tel">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="formular-gruppe" id="personen-gruppe" data-feld="personen" tabindex="-1">
+              <legend data-t="formular.personen">Wer ist eingeladen?</legend>
+              <p class="feld-hilfe" id="personen-hilfe" data-t="formular.personenHilfe">Bitte tragt jede Person einzeln ein.</p>
+              <div class="personen-liste" id="personen-liste"></div>
+              <div class="personen-aktionen" id="personen-aktionen">
+                <button type="button" class="button button-sekundaer" id="person-hinzufuegen">
+                  <span aria-hidden="true">+</span> <span data-t="formular.hinzufuegen">Weitere Person hinzufügen</span>
+                </button>
+                <p class="feld-hilfe" id="personen-max" hidden></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="formular-gruppe">
+              <legend data-t="formular.nochEtwas">Noch etwas?</legend>
+              <div class="feld">
+                <label for="musikwunsch"><span data-t="formular.musikwunsch">Welches Lied darf auf der Party nicht fehlen?</span> <span class="optional" data-t="formular.optional">(optional)</span></label>
+                <input type="text" id="musikwunsch" name="musikwunsch" data-feld="musikwunsch" maxlength="200" autocomplete="off">
+              </div>
+              <div class="feld">
+                <label for="programmbeitrag"><span data-t="formular.programmbeitrag">Möchtet ihr etwas zum Programm beitragen?</span> <span class="optional" data-t="formular.optional">(optional)</span></label>
+                <p class="feld-hilfe" id="programmbeitrag-hilfe" data-t="formular.programmbeitragHilfe"></p>
+                <textarea id="programmbeitrag" name="programmbeitrag" data-feld="programmbeitrag" rows="3" maxlength="500" aria-describedby="programmbeitrag-hilfe"></textarea>
+              </div>
+              <div class="feld">
+                <label for="nachricht"><span data-t="formular.nachricht">Nachricht an uns</span> <span class="optional" data-t="formular.optional">(optional)</span></label>
+                <p class="feld-hilfe" id="nachricht-hilfe" data-t="formular.nachrichtHilfe"></p>
+                <textarea id="nachricht" name="nachricht" data-feld="nachricht" rows="4" maxlength="1000" aria-describedby="nachricht-hilfe"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="hp-feld" aria-hidden="true">
+              <label for="website" data-t="formular.honeypot">Website (bitte leer lassen)</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="formular-status" id="formular-status" role="status" aria-live="polite"></div>
+
+            <p class="datenschutz" id="datenschutz-hinweis">
+              <strong data-t="formular.datenschutzTitel">Datenschutz:</strong>
+              <span data-mit-link="formular.datenschutz" data-link-text="formular.datenschutzLink" data-link-href="/datenschutz.html"></span>
+            </p>
+
+            <div class="formular-absenden" id="formular-absenden">
+              <button type="submit" class="button button-primary" id="absenden" data-t="formular.absenden">Rückmeldung senden</button>
+            </div>
+        </form>
+
+        <div class="rsvp-lesen" id="rsvp-lesen" hidden>
+          <h3 class="lesen-titel" data-t="lesen.titel">Eure Rückmeldung</h3>
+          <p class="lesen-text" id="lesen-text"></p>
+          <div class="danke-zusammenfassung" id="lesen-zusammenfassung"></div>
+          <dl class="lesen-extras" id="lesen-extras"></dl>
+          <button type="button" class="button button-link" id="lesen-neu" data-t="bearbeiten.neu">Neue Rückmeldung für jemand anderen</button>
+        </div>
+
+        <div class="rsvp-danke" id="rsvp-danke" tabindex="-1" hidden>
+          <svg class="ornament ornament-klein" viewBox="0 0 240 24" aria-hidden="true" focusable="false">
+            <path d="M6 12h78M156 12h78" stroke="currentColor" stroke-width="1" fill="none"/>
+            <path d="M114 12c-6-6-16-7-24 0 8 7 18 6 24 0z M126 12c6-6 16-7 24 0-8 7-18 6-24 0z" stroke="currentColor" stroke-width="1" fill="none"/>
+            <path d="M120 7l4 5-4 5-4-5z" fill="currentColor"/>
+          </svg>
+          <h3 class="danke-titel" id="danke-titel"></h3>
+          <p class="danke-text" id="danke-text"></p>
+          <div class="danke-zusammenfassung" id="danke-zusammenfassung"></div>
+          <div class="danke-link">
+            <p><strong data-t="danke.linkTitel">Euer persönlicher Link zum Ändern:</strong><br>
+              <span id="danke-link-text"></span></p>
+            <div class="link-kopieren">
+              <label class="visually-hidden" for="bearbeitungslink" data-t="danke.linkLabel">Persönlicher Bearbeitungslink</label>
+              <input type="text" id="bearbeitungslink" readonly>
+              <button type="button" class="button button-sekundaer" id="link-kopieren" data-t="danke.kopieren">Link kopieren</button>
+            </div>
+            <p class="kopier-status" id="kopier-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="danke-aktionen">
+            <button type="button" class="button button-sekundaer" id="danke-bearbeiten" data-t="danke.aendern">Antwort ändern</button>
+            <button type="button" class="button button-link" id="danke-neu" data-t="bearbeiten.neu">Neue Rückmeldung für jemand anderen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-paar"><span data-paar="name1">Vorname</span> <span class="hero-und" aria-hidden="true">&amp;</span><span class="visually-hidden" data-t="allgemein.und">und</span> <span data-paar="name2">Vorname</span></p>
+      <p class="footer-datum" id="footer-datum"></p>
+      <div class="footer-links">
+        <a href="/datenschutz.html" class="footer-link" data-t="allgemein.datenschutz">Datenschutz</a>
+        <span class="footer-trenner" aria-hidden="true">·</span>
+        <form method="post" action="/api/logout" class="abmelden-form">
+          <button type="submit" class="button button-link" data-t="allgemein.abmelden">Abmelden</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <template id="person-vorlage">
+    <fieldset class="person" data-person>
+      <legend class="person-titel"><span data-person-nummer>Person 1</span></legend>
+      <button type="button" class="person-entfernen" data-aktion="entfernen"><span data-t="formular.entfernen">Entfernen</span><span class="visually-hidden" data-entfernen-label></span></button>
+
+      <div class="feld">
+        <label data-for="name"><span data-t="formular.personName">Vor- und Nachname</span> <span class="pflicht" aria-hidden="true">*</span></label>
+        <input type="text" data-id="name" data-pfeld="name" maxlength="80" autocomplete="off" required aria-required="true">
+      </div>
+
+      <fieldset class="feld wahl-gruppe" data-pfeld="kommt" tabindex="-1">
+        <legend><span data-t="formular.kommtFrage">Dabei?</span> <span class="pflicht" aria-hidden="true">*</span></legend>
+        <div class="kommt-wahl">
+          <label class="wahl-karte wahl-ja"><input type="radio" data-name="kommt" value="ja" required><span data-t="formular.kommtJa">Ich komme gern</span></label>
+          <label class="wahl-karte wahl-nein"><input type="radio" data-name="kommt" value="nein"><span data-t="formular.kommtNein">Leider nicht</span></label>
+        </div>
+      </fieldset>
+
+      <div class="person-essen" data-essen hidden>
+        <fieldset class="feld" data-pfeld="altersgruppe">
+          <legend data-t="formular.altersgruppe">Alter</legend>
+          <div class="optionen" data-altersgruppen></div>
+        </fieldset>
+        <fieldset class="feld" data-pfeld="hauptgang">
+          <legend><span data-t="formular.hauptgang">Hauptgang</span> <span class="pflicht" aria-hidden="true">*</span></legend>
+          <div class="gang-wahl" data-hauptgaenge></div>
+        </fieldset>
+        <p class="feld-hilfe kleinkind-hinweis" data-kleinkind data-t="formular.kleinkind" hidden></p>
+        <fieldset class="feld" data-pfeld="unvertraeglichkeiten">
+          <legend data-t="formular.unvertraeglichkeiten">Unverträglichkeiten</legend>
+          <div class="optionen">
+            <label class="option"><input type="checkbox" data-name="unvertraeglichkeiten" value="gluten"><span data-t="unvertraeglich.gluten">Gluten</span></label>
+            <label class="option"><input type="checkbox" data-name="unvertraeglichkeiten" value="laktose"><span data-t="unvertraeglich.laktose">Laktose</span></label>
+            <label class="option"><input type="checkbox" data-name="unvertraeglichkeiten" value="nuesse"><span data-t="unvertraeglich.nuesse">Nüsse</span></label>
+            <label class="option"><input type="checkbox" data-name="unvertraeglichkeiten" value="meeresfruechte"><span data-t="unvertraeglich.meeresfruechte">Meeresfrüchte</span></label>
+            <label class="option"><input type="checkbox" data-name="unvertraeglichkeiten" value="ei"><span data-t="unvertraeglich.ei">Ei</span></label>
+          </div>
+        </fieldset>
+        <div class="feld">
+          <label data-for="hinweise"><span data-t="formular.hinweise">Weitere Hinweise zum Essen</span> <span class="optional" data-t="formular.optional">(optional)</span></label>
+          <textarea data-id="hinweise" data-pfeld="hinweise" rows="2" maxlength="300" data-ta="placeholder:formular.hinweisePlatzhalter"></textarea>
+          <p class="feld-hilfe caterer-hinweis" data-t="formular.caterer"></p>
+        </div>
+      </div>
+    </fieldset>
+  </template>
+</body>
+</html>

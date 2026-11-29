@@ -1,0 +1,79 @@
+# Grilling-Protokoll
+
+Interview nach Matt Pococks Skill `grill-with-docs`: Entscheidungen werden in Runden geklärt. Die erste Version der Website ist mit den **Empfehlungen** gebaut; was noch nicht bestätigt ist, steht unten als „offen“.
+
+## Runde 1
+
+| # | Frage | Empfehlung (umgesetzt) | Status |
+|---|---|---|---|
+| Q1 | Namen, Datum, Orte, Programmpunkte, Gästezahl | Platzhalter in `public/inhalt.js` | **offen – Angaben nötig** |
+| Q2 | Rückmeldung pro Einladung oder pro Person? | Pro **Einladung**, jeder **Gast** einzeln | ✅ bestätigt |
+| Q3 | Gemeinsames Passwort oder Code pro Einladung? | Gemeinsames, **festes Gästepasswort** vom Brautpaar, wird nie geändert (ADR 0001); **Bearbeitungslink** ja | ✅ bestätigt |
+| Q4 | Technik / Speicher | Cloudflare Pages + Google-Tabelle via Apps Script (ADR 0002); vorhandene Gästeliste im Google Workspace wird nach dem Grilling angebunden | ✅ bestätigt |
+| Q5 | Eigene Domain? | `hochzeit-zimmermann.de` (Verfügbarkeit noch prüfen) | ✅ bestätigt |
+| Q6 | Inhalte | Ablauf, Orte & Anfahrt, Hotels, Dresscode, Geschenke, FAQ, Trauzeugen-Kontakt, Rückmeldung, **Fotos** (Link zu geteiltem Google-Album, aktiv ab dem Hochzeitstag) | ✅ bestätigt |
+| Q7 | Sprachen | **Deutsch, Rumänisch, Englisch** (Umschalter, korrekte Umlaute/Diakritika) | ✅ bestätigt |
+| Q8 | Look | Cremeweiß + Gold mit dunkelgrünen Akzenten; noch keine Einladungskarte, es gibt ein Save-the-Date-Video | ✅ bestätigt |
+| Q9 | OAuth-Datei im Repo | Datei entfernt; Schlüssel in Google Cloud Console löschen/erneuern | ✅ erledigt (Schlüssel erneuern: Brautpaar) |
+
+| F1 | Fristen | **Eine Frist** für Rückmeldung und Änderungen; danach Formular gesperrt (auch für Nachzügler), wegen Abstimmung mit dem Caterer | ✅ bestätigt |
+
+## Runde 2
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R2.1 | Kinder? | Ja, eingeladen; **Altersgruppe** pro Gast (erwachsen, 12–17, 3–11, 0–2) | ✅ |
+| R2.2 | Begleitung, die nicht auf der Einladung steht? | Nein, nur Eingeladene (FAQ-Hinweis) | ✅ |
+| R2.3 | Menüwahl? | Ja: **Hauptgang** pro Gast + Unverträglichkeiten (werden mit Caterer geklärt); Ernährungsform entfällt | ✅ (Gerichte folgen) |
+| R2.4 | Zusatzfragen | Musikwunsch, Programmbeitrag; kein Hotel/Shuttle im Formular | ✅ |
+| R2.5 | Getrennte Zusage je Programmpunkt? | Nein, eine Zusage für den ganzen Tag | ✅ |
+| R2.6 | Mail-Benachrichtigungen | Nur an das Brautpaar (`NOTIFY_EMAIL` = gemeinsames Google-Konto `juvizimmermann@gmail.com`) | ✅ |
+| R2.7 | Save-the-Date-Video | Als Option: `video.anzeigen` in `inhalt.js`; Vorschau beider Varianten mit `?video=1` / `?video=0`, Entscheidung danach | ✅ (Videodatei folgt) |
+| R2.8 | Passwort zu den Gästen | Adresse + Passwort auf der Karte, dazu QR-Code (`docs/qr/`); Passwort nur in Cloudflare, nie im Repo | ✅ |
+
+Google: Tabelle und Apps Script gehören dem gemeinsamen Konto `juvizimmermann@gmail.com` (normales Gmail, kein Workspace-Admin nötig).
+
+## Runde 3
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R3.1 | Verbindung zur bestehenden Gästeliste | Apps Script hängt an der bestehenden Tabelle (Reiter „Hochzeit“, Spalte „Antwort“); eigene Blätter für Rückmeldungen | ✅ |
+| R3.2 | Quelle der Inhalte | Aus dem Google-Konto `juvizimmermann@gmail.com` übernehmen | ✅ (wartet auf Zugriff) |
+| R3.3 | Rückmeldefrist | **12.04.2027** | ✅ |
+| R3.4 | Hauptgänge | Platzhalter bis Absprache mit Caterer | ✅ |
+| R3.5 | Zuordnung Rückmeldung → Gästeliste | Automatischer **Namensabgleich**; eindeutige Treffer füllen „Antwort“, Rest landet in „Bitte zuordnen“ | ✅ |
+| R3.6 | Zugriff | Drive-Connector ist mit einem anderen Konto verbunden → Dateien für dieses Konto freigeben (oder Connector umstellen + neue Sitzung) | ⏳ Brautpaar |
+
+## Runde 4 – Bereitstellung
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R4.1 | Wer bringt die Seite online? | Brautpaar selbst mit Anleitung (README); Geheimnisse nie im Chat | ✅ |
+| R4.2 | Domain | `hochzeit-zimmermann.de` bei **Hetzner**, DNS bleibt bei Hetzner → Website unter **www** (ADR 0004) | ✅ |
+| R4.3 | Ab wann online? | Mit Versand der Einladungen; bis dahin Vorschau-Passwort + Entwurf-Hinweis | ✅ |
+| R4.4 | Datenschutz | Kurzer Hinweis im Formular + eigene Datenschutz-Seite (DE/RO/EN) | ✅ |
+
+## Runde 5 – Gästeliste & Fakten
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R5.1 | Datum, Namen | **Samstag, 12.06.2027**, Julia & Viktor (Zimmermann), Moarhof unter Almen, Samerberg | ✅ |
+| R5.2 | Schreiben in die Gästeliste? | **Nein.** Die Gästeliste bleibt unverändert; das Script baut eine parallele, gleich aufgebaute „Gästeliste (Rückmeldungen)“ | ✅ |
+| R5.3 | Ernährungswünsche | Automatisch in der parallelen Liste (Keine Wünsche / Vegetarisch / Vegan / Allergie) | ✅ |
+
+## Runde 6 – Inhalte
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R6.1 | Übernachtung im Moarhof | Auf der Website **nicht erwähnen**; nur externe Hotels | ✅ |
+| R6.2 | Dresscode | Sommerlich-elegant, Hinweis auf Trauung im Freien | ✅ |
+| R6.3 | Geschenke | Beitrag zur Hochzeitsreise | ✅ |
+| R6.4 | Trauzeugen-Kontakt | Keine Präferenz → nur Vornamen, „Kontaktdaten folgen“ | ✅ |
+
+## Noch offen
+
+- Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
+- Anfahrt/Parken-Details, Kontaktdaten der Trauzeugen.
+- Hotelkontingente (Hofwirt, Zur Post, TRYP) – Stichwort, Preise, Buchungsfrist, sobald bestätigt.
+- Save-the-Date-Video als Datei (liegt nicht im Google Drive) → dann Entscheidung mit/ohne Video.
+- Google-OAuth-Schlüssel in der Google Cloud Console löschen (Projekt hochzeit-488212).

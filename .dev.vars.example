@@ -1,0 +1,4 @@
+SITE_PASSWORD=hochzeit2027
+SESSION_SECRET=bitte-aendern-lang-und-zufaellig
+APPS_SCRIPT_URL=http://localhost:8790
+APPS_SCRIPT_TOKEN=dev-token

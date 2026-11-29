@@ -1,0 +1,12 @@
+{
+  "name": "hochzeit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/run.mjs",
+    "test": "node --test \"tests/backend/*.test.mjs\""
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

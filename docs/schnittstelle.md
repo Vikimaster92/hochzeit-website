@@ -1,0 +1,155 @@
+# Schnittstellenvertrag (verbindlich für Frontend und Backend)
+
+Stand: Grilling-Runde 1 abgeschlossen (siehe `docs/grilling.md`).
+
+## Architektur
+
+- Hosting: **Cloudflare Pages** (statische Dateien aus `public/`) + **Pages Functions** (`functions/`).
+- Keine Build-Pipeline, kein Framework. Reines HTML/CSS/JS im Frontend.
+- Speicher: **Google-Tabelle** über ein **Google Apps Script** Web-App-Endpunkt (`apps-script/Code.gs`).
+- Lokal: `npm run dev` startet `wrangler pages dev public` (Port 8788) **und** einen Mock des Apps-Script-Endpunkts (`dev/mock-apps-script.mjs`, Port 8790).
+
+## Dateibesitz (wer darf was anfassen)
+
+| Bereich | Dateien | Besitzer |
+|---|---|---|
+| Backend | `functions/**`, `apps-script/**`, `dev/**`, `package.json`, `package-lock.json`, `wrangler.toml`, `.dev.vars.example`, `tests/backend/**` | Backend-Agent |
+| Frontend | `public/**` | Frontend-Agent |
+| Doku | `README.md`, `GLOSSARY.md`, `docs/**`, `.gitignore`, `CLAUDE.md` | Orchestrator |
+
+## Umgebungsvariablen (Cloudflare Pages → Settings → Variables, lokal `.dev.vars`)
+
+| Name | Pflicht | Bedeutung |
+|---|---|---|
+| `SITE_PASSWORD` | ja | Das Passwort, das das Brautpaar vorgibt. |
+| `SESSION_SECRET` | ja | Langer Zufallswert zum Signieren des Login-Cookies. |
+| `APPS_SCRIPT_URL` | ja | URL der Apps-Script-Web-App (`https://script.google.com/macros/s/…/exec`). Lokal: `http://localhost:8790`. |
+| `APPS_SCRIPT_TOKEN` | ja | Gemeinsames Geheimnis zwischen Function und Apps Script. |
+| `SITE_TITLE` | nein | Überschrift der Login-Seite, Default `Unsere Hochzeit`. |
+
+## Passwortschutz (`functions/_middleware.js`)
+
+- Jede Anfrage läuft durch die Middleware.
+- Ohne gültigen Login frei erreichbar: `POST /api/login`, `/fonts/*`, `/favicon.svg`, `/robots.txt`.
+- Cookie `hz_session`: Wert `<ablauf-unix-sekunden>.<hmac-sha256-base64url>`; HMAC über den Ablaufzeitpunkt mit Schlüssel `SESSION_SECRET + ":" + SITE_PASSWORD` (Passwortwechsel macht alte Logins ungültig). `HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=7776000` (90 Tage). Lokal über http: `Secure` weglassen, wenn Host `localhost`/`127.0.0.1`.
+- Nicht eingeloggt + `GET`/`HEAD` auf Nicht-API-Pfad → **Login-Seite** (HTTP 401, HTML, inline CSS, nutzt nur `/fonts/*`). Formular `POST /api/login` mit Feldern `password` und verstecktem `next` (= ursprünglicher Pfad + Query).
+- Nicht eingeloggt + `/api/*` → `401 {"ok":false,"error":"Nicht angemeldet."}`.
+- Alle Antworten bekommen `X-Robots-Tag: noindex, nofollow`.
+
+### `POST /api/login`
+- Body `application/x-www-form-urlencoded` (`password`, `next`) **oder** JSON `{ "password": "...", "next": "/..." }`.
+- Passwortvergleich in konstanter Zeit.
+- Erfolg: Cookie setzen. Formular → `303` auf `next` (nur relative Pfade, die mit `/` beginnen und nicht mit `//`; sonst `/`). JSON → `200 {"ok":true}`.
+- Fehler: Formular → Login-Seite mit Fehlermeldung „Das Passwort stimmt leider nicht.“ (401). JSON → `401 {"ok":false,"error":"Das Passwort stimmt leider nicht."}`.
+
+### `POST /api/logout`
+- Löscht Cookie, `303` auf `/`.
+
+## Sprachen
+
+- Deutsch (Standard), Rumänisch, Englisch. Wahl: `?lang=de|ro|en` > Cookie `hz_lang` (Path=/, 1 Jahr, SameSite=Lax, nicht HttpOnly) > `Accept-Language`/`navigator.language` (ro→ro, de→de, sonst en).
+- Gilt für Login-Seite (Server) und Website (Client) gleichermaßen.
+- Korrekte Schreibweise: deutsche Umlaute/ß, rumänische Diakritika mit Komma unten (ș U+0219, ț U+021B), ă, â, î.
+
+## Fehlercodes
+
+Jede JSON-Fehlerantwort: `{ "ok": false, "code": "…", "error": "deutscher Text", "feld"?: "…" }`. Das Frontend übersetzt anhand von `code`:
+`nicht_angemeldet` (401), `passwort_falsch` (401), `validierung` (400, ggf. `feld`), `nicht_gefunden` (404), `aenderung_gesperrt` (403), `methode` (405), `nicht_eingerichtet` (500), `speichern_fehlgeschlagen` / `laden_fehlgeschlagen` (502).
+
+## Fristen (`public/einstellungen.js`)
+
+ES-Modul, einzige Quelle für Website und Server: `export const EINSTELLUNGEN = { rueckmeldefrist, aenderungsfrist, neueNachFrist, hauptgaenge, altersgruppen }`. Daten `JJJJ-MM-TT`, gemeint ist das Ende des Tages in Europe/Berlin. **Entscheidung (ADR 0003): eine Frist für alles** → beide Daten gleich, `neueNachFrist: false`.
+- POST mit `id` nach `aenderungsfrist` → 403 `aenderung_gesperrt`.
+- POST ohne `id` nach `rueckmeldefrist`, wenn `neueNachFrist === false` → 403 `aenderung_gesperrt`.
+- `GET /api/rsvp` liefert zusätzlich `aenderbar` (oberste Ebene).
+
+## Rückmeldung (`functions/api/rsvp.js`)
+
+### Datentyp `Rueckmeldung`
+
+```json
+{
+  "id": "32 Hex-Zeichen (nur beim Bearbeiten vom Client mitgeschickt)",
+  "kontakt": { "name": "Familie Muster", "email": "optional", "telefon": "optional" },
+  "personen": [
+    {
+      "name": "Erika Muster",
+      "kommt": true,
+      "altersgruppe": "erwachsen | 12-17 | 3-11 | 0-2  (ids aus EINSTELLUNGEN.altersgruppen)",
+      "hauptgang": "id aus EINSTELLUNGEN.hauptgaenge, z. B. fisch",
+      "unvertraeglichkeiten": ["gluten", "laktose", "nuesse", "meeresfruechte", "ei"],
+      "hinweise": "optional, Freitext, z. B. weitere Allergien"
+    }
+  ],
+  "musikwunsch": "optional",
+  "programmbeitrag": "optional, wird an die Trauzeugen weitergegeben",
+  "nachricht": "optional, an das Brautpaar",
+  "website": "Honeypot – muss leer sein"
+}
+```
+
+Validierung (Server ist maßgeblich, Client prüft zusätzlich):
+- `kontakt.name` 1–120 Zeichen (getrimmt). `email` optional, falls gesetzt grob gültig, ≤ 200. `telefon` optional ≤ 50.
+- `personen`: 1–12 Einträge. `name` 1–80. `kommt` boolean. `altersgruppe` aus der Liste (Default `erwachsen`). `hauptgang` Pflicht, wenn `kommt` und Altersgruppe ≠ `0-2`, sonst `""`. `unvertraeglichkeiten` nur erlaubte Werte, dedupliziert. `hinweise` ≤ 300. (`ernaehrung`/`kind` entfallen.)
+- `musikwunsch` ≤ 200, `programmbeitrag` ≤ 500, `nachricht` ≤ 1000.
+- Ist `website` nicht leer → so tun als ob erfolgreich (`200`, zufällige id), nichts speichern.
+- `id` falls vorhanden muss `^[0-9a-f]{32}$` sein und existieren, sonst `404 {"ok":false,"error":"Diese Rückmeldung wurde nicht gefunden."}`.
+
+### `POST /api/rsvp`
+- Antwort `200 {"ok":true,"id":"…","aktualisiert":"ISO-8601"}`.
+- Fehler `400 {"ok":false,"error":"verständliche deutsche Meldung","feld":"personen[0].name"}`.
+- Backend-Fehler (Apps Script nicht erreichbar) → `502 {"ok":false,"error":"Speichern hat gerade nicht geklappt. Bitte versucht es gleich noch einmal."}`.
+
+### `GET /api/rsvp?id=<32hex>`
+- `200 {"ok":true,"rsvp":Rueckmeldung (mit id, ohne website, plus "aktualisiert")}` oder `404`.
+
+## Protokoll Function ⇄ Apps Script
+
+`POST APPS_SCRIPT_URL`, `Content-Type: text/plain;charset=utf-8` (vermeidet CORS-Preflight-Probleme), Body JSON, Redirects folgen (Apps Script antwortet mit 302).
+
+- `{ "token": "...", "action": "upsert", "rsvp": Rueckmeldung (normalisiert, mit id und aktualisiert; pro Person zusätzlich `anzeige: { altersgruppe, hauptgang }` als deutsche Labels) }` → `{ "ok": true }`
+- `{ "token": "...", "action": "get", "id": "..." }` → `{ "ok": true, "rsvp": … }` oder `{ "ok": false, "error": "not_found" }`
+- Falscher Token → `{ "ok": false, "error": "unauthorized" }`
+
+Blatt `Rohdaten` (`ID | Aktualisiert | JSON`) ist die Quelle für `get`.
+Blatt `Antworten` (für Menschen), **eine Zeile pro Person**:
+`ID | Aktualisiert | Einladung | E-Mail | Telefon | Person | Kommt | Altersgruppe | Hauptgang | Unverträglichkeiten | Hinweise | Musikwunsch | Programmbeitrag | Nachricht`
+(`Kommt` als `ja`/`nein`, Labels deutsch, Unverträglichkeiten in Klartext; Musikwunsch/Programmbeitrag/Nachricht nur in der ersten Zeile der Einladung). Upsert = Zeilen dieser ID ersetzen (mit `LockService`). Blatt `Übersicht`: Zählungen je Zusage, Altersgruppe, Hauptgang, Unverträglichkeit. Optional Script Properties `NOTIFY_EMAIL`, `TRAUZEUGEN_EMAIL` (Mail bei Programmbeitrag).
+
+## Frontend-Inhalte (`public/inhalt.js`)
+
+Setzt `window.INHALT` – die **einzige** Datei, die das Brautpaar für Texte anfassen muss:
+
+```js
+window.INHALT = {
+  entwurf: true,                       // zeigt Hinweisband „Entwurf – Inhalte folgen“
+  paar: { name1: "Vorname", name2: "Vorname" },
+  datum: "2027-06-19T14:00:00+02:00",  // für Anzeige + Countdown
+  ortKurz: "Ort",
+  begruessung: "…",
+  ablauf: [{ zeit: "14:00", titel: "…", ort: "…", beschreibung: "…" }],
+  orte: [{ name: "…", adresse: "…", hinweis: "…", karteUrl: "https://www.google.com/maps/search/?api=1&query=…" }],
+  anfahrt: { auto: "…", bahn: "…", parken: "…" },
+  hotels: [{ name: "…", adresse: "…", entfernung: "…", preis: "…", stichwort: "…", buchenBis: "…", url: "…", telefon: "…" }],
+  dresscode: "…",
+  geschenke: "…",
+  faq: [{ frage: "…", antwort: "…" }],
+  kontakte: [{ rolle: "Trauzeugin", name: "…", telefon: "…", email: "…" }],
+  rsvp: { hinweis: "…", maxPersonen: 8 },                       // Fristen: siehe einstellungen.js
+  fotos: { text: "…", link: "https://photos.app.goo.gl/…", abDatum: "2027-06-19" } // Link aktiv ab Hochzeitstag
+};
+```
+
+Jeder sichtbare Text darf ein String (alle Sprachen) oder `{ de: "…", ro: "…", en: "…" }` sein. UI-Texte stehen in `public/texte.js` (`window.TEXTE = { de, ro, en }`).
+
+
+## Gestaltung (gemeinsame Tokens, auch für die Login-Seite)
+
+```css
+--bg: #faf7f2; --surface: #ffffff; --text: #2b2a28; --muted: #6f6a62;
+--accent: #8a6f4d; --accent-strong: #6d5639; --line: #e6dfd3; --error: #a3362b; --ok: #3f6b47;
+--green: dunkelgrüner Akzent (finaler Wert vom Frontend, Login-Seite wird angeglichen)
+```
+- Überschriften: „Cormorant Garamond“ (selbst gehostet, keine Google-Server wegen DSGVO): `/fonts/cormorant-garamond-latin-500-normal.woff2`, `/fonts/cormorant-garamond-latin-600-normal.woff2`, `/fonts/cormorant-garamond-latin-500-italic.woff2`.
+- Fließtext: System-Sans (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`).
+- Keine eingebetteten Karten oder externen Skripte (DSGVO); nur Links zu Karten.

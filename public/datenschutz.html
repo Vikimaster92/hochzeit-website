@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#faf7f2">
+  <title>Datenschutz</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/texte.js" defer></script>
+  <script src="/inhalt.js" defer></script>
+  <script src="/datenschutz.js" type="module"></script>
+</head>
+<body class="seite-datenschutz">
+  <a class="skip-link" href="#inhalt" data-t="allgemein.skip">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="monogramm" href="/" data-ta="aria-label:allgemein.zurWebsite" aria-label="Zurück zur Website">
+        <span data-paar="initialen">&amp;</span>
+      </a>
+      <div class="header-rechts">
+        <div class="sprachwahl" role="group" id="sprachwahl" data-ta="aria-label:meta.sprache" aria-label="Sprache">
+          <button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button><span class="sprachwahl-trenner" aria-hidden="true">·</span><button type="button" data-lang="ro" lang="ro" aria-label="Română" aria-pressed="false">RO</button><span class="sprachwahl-trenner" aria-hidden="true">·</span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+    <article class="abschnitt ds-seite">
+      <div class="container schmal">
+        <p class="ds-zurueck"><a href="/" class="karte-link karte-link-zurueck" data-t="allgemein.zurWebsite">Zurück zur Website</a></p>
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="datenschutzSeite.vorzeile">Eure Daten bei uns</p>
+          <h1 data-t="datenschutzSeite.titel">Datenschutz</h1>
+        </header>
+        <p class="ds-intro" data-t="datenschutzSeite.intro"></p>
+        <div class="ds-inhalt" id="ds-inhalt">
+          <noscript><p>Diese Seite benötigt JavaScript. / Această pagină necesită JavaScript. / This page requires JavaScript.</p></noscript>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-paar"><span data-paar="name1">Vorname</span> <span class="hero-und" aria-hidden="true">&amp;</span><span class="visually-hidden" data-t="allgemein.und">und</span> <span data-paar="name2">Vorname</span></p>
+      <div class="footer-links">
+        <a href="/" class="footer-link" data-t="allgemein.zurWebsite">Zurück zur Website</a>
+        <span class="footer-trenner" aria-hidden="true">·</span>
+        <form method="post" action="/api/logout" class="abmelden-form">
+          <button type="submit" class="button button-link" data-t="allgemein.abmelden">Abmelden</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
