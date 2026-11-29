@@ -79,6 +79,15 @@ Google: Tabelle und Apps Script gehören dem gemeinsamen Konto `juvizimmermann@g
 | R7.3 | Wie oft? | Bei jedem neuen Besuch (bis zum Login), mit „Überspringen“; reduzierte Bewegung respektieren | ✅ |
 | R7.4 | Designrichtung | **Variante A „Klassisch-elegant“**, aber heller: Cremeweiß als Grundton, Grün nur als grün-goldener Akzent (nicht als Hauptfarbe) | ✅ (helle Fassung in Arbeit) |
 
+## Runde 8 – Betrieb
+
+| # | Frage | Entscheidung | Status |
+|---|---|---|---|
+| R8.1 | Domain | `hochzeit-zimmermann.de` bei Hetzner registriert (Inhaber Viktor), DNS-Zone in der Hetzner Console, A-Eintrag @ → Coolify-Server | ✅ |
+| R8.2 | Konten | Technische Konten (Cloudflare, GitHub, Hetzner) laufen über das **technische Konto des Bräutigams**, nicht über das gemeinsame Hochzeits-Gmail; Gästeliste/Apps Script bleiben im gemeinsamen Konto | ✅ |
+| R8.3 | Repository | Eigenes privates Repo `hochzeit-website` (ohne alten Schlüssel-Commit); `main` wird von Cloudflare veröffentlicht | ✅ |
+| R8.4 | Fotos | Fotos vom Standesamt (Fotograf, Picdrop) kommen auf die Seite: Hauptbild, Bildbänder, Galerie; Übergabe per freigegebenem Drive-Ordner | ⏳ Fotos |
+
 ## Noch offen
 
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
