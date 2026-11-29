@@ -1,4 +1,4 @@
 # Cloudflare Pages: statische Dateien aus public/, Functions aus functions/.
-name = "hochzeit"
+name = "hochzeit-website"
 pages_build_output_dir = "public"
 compatibility_date = "2026-11-01"
