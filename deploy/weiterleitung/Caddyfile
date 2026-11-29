@@ -1,0 +1,5 @@
+# Leitet hochzeit-zimmermann.de (ohne www) dauerhaft auf die Website unter www um.
+# HTTPS übernimmt Coolify (Traefik); dieser Container lauscht nur intern auf Port 80.
+:80 {
+	redir https://www.hochzeit-zimmermann.de{uri} permanent
+}
