@@ -141,6 +141,9 @@ Vorschau zu dieser Runde: `docs/konzept/ideen-runde-11.html` (im Browser öffnen
 | R11.20 | Tagesablauf | Blütenblätter der Rose aus der Kapitel-Ranke wehen ober- und unterhalb der Zeitleiste mit, wenn man wischt oder scrollt (Richtung und Tempo folgen der Bewegung, kommen dann zur Ruhe); bei reduzierter Bewegung stehen sie still | ✅ |
 | R11.21 | Reihenfolge „Unsere Geschichte“ | Wisch nach rechts · Erstes Date (Schloss Nymphenburg) · **Mala** · Zusammenziehen · Antrag (Portofino) · Standesamt. Dateinamen im Drive-Ordner entsprechend: `1-match`, `2-erstes-date`, `3-mala`, `4-wohnung`, `5-antrag`, `6-standesamt` (ersetzt die Namen aus R11.17) | ✅ |
 | R11.22 | Fotos vom Paar (30.11.) | Tagesablauf: Sektempfang (Gläser im Garten), Platz nehmen (Tafel in der Tenne), Abendessen (Tisch bei Kerzenschein). Geschichte: Selfie vor Schloss Nymphenburg für das erste Date. Die Tagesablauf-Bilder stammen offenbar aus Instagram: Fotograf bzw. Freigabe noch klären und im Nachweis nennen | ✅ eingebaut, ⏳ Nachweis |
+| R11.23 | Karte „Der Wisch nach rechts“ | Wunsch: Tinder-Logo. Umgesetzt als eigene bewegte Match-Szene (Handy, zwei Profilkreise J und V finden zueinander, „Es ist ein Match!“) in den Farben der Seite; das Original-Logo ist eine geschützte Marke und wird nicht nachgebaut (bleibt bei R11.8). Alternative: eigenes Bildschirmfoto des Paars als `1-match` | ⏳ Paar bestätigt |
+| R11.24 | Karte „Die erste gemeinsame Wohnung“ | Statt Foto eine gezeichnete, in Schleife bewegte Szene: Umzugskartons, Pflanze, schwingende Lampe, Schlüsselbund, wehender Vorhang, Malas Napf | ⏳ Paar bestätigt |
+| R11.25 | Bewegung in Fotos | Beispiel in der Vorschau (schaltbar): langsames Heranfahren, leichtes Verschieben beim Ziehen der Karte, funkelnde Lichter über dem Abendessen-Bild, Glanzpunkte auf den Gläsern beim Sektempfang. Der Bildinhalt selbst wird nicht verändert; bei reduzierter Bewegung aus | ⏳ Paar entscheidet |
 
 ## Noch offen
 

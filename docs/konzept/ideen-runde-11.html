@@ -284,6 +284,45 @@ body{background:#FBF8F0}
 .blaetter.oben{top:0} .blaetter.unten{bottom:4px}
 .bw{position:absolute;left:0;top:0;will-change:transform}
 @media(prefers-reduced-motion:reduce){.stern{animation:none}}
+
+/* ===== Bewegte Szenen und Bewegung in den Fotos ===== */
+.szene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sz-tel{transform-origin:150px 150px;animation:szT 7s ease-in-out infinite}
+@keyframes szT{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.sz-av1{animation:szA1 5s ease-in-out infinite} .sz-av2{animation:szA2 5s ease-in-out infinite}
+@keyframes szA1{0%,15%,100%{transform:translateX(-24px)}35%,88%{transform:none}}
+@keyframes szA2{0%,15%,100%{transform:translateX(24px)}35%,88%{transform:none}}
+.sz-herz{transform-origin:150px 206px;animation:szH 5s ease-in-out infinite}
+@keyframes szH{0%,32%,96%,100%{transform:scale(0)}42%{transform:scale(1.3)}50%,88%{transform:scale(1)}}
+.sz-auf{animation:szAuf 5s ease-in infinite;animation-delay:var(--d);opacity:0}
+@keyframes szAuf{0%,36%{transform:translateY(0);opacity:0}46%{opacity:.9}100%{transform:translateY(-150px) translateX(var(--x));opacity:0}}
+.sz-titel{animation:szTi 5s ease-in-out infinite}
+@keyframes szTi{0%,30%,96%,100%{opacity:.15}42%,88%{opacity:1}}
+.sz-lampe{transform-origin:215px 0;animation:szL 6s ease-in-out infinite}
+@keyframes szL{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+.sz-glow{animation:szG 4.2s ease-in-out infinite} @keyframes szG{0%,100%{opacity:.55}45%{opacity:.9}60%{opacity:.7}}
+.sz-vorhang{transform-origin:128px 40px;animation:szV 7s ease-in-out infinite}
+@keyframes szV{0%,100%{transform:skewX(-2.5deg) scaleX(1)}50%{transform:skewX(3deg) scaleX(1.06)}}
+.sz-blatt{transform-origin:62px 200px;animation:szB 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes szB{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.4deg)}}
+.sz-schluessel{transform-origin:262px 112px;animation:szS 3.4s ease-in-out infinite}
+@keyframes szS{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.sz-staub{animation:szSt 9s linear infinite;animation-delay:var(--d);opacity:0}
+@keyframes szSt{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(18px,-46px);opacity:0}}
+/* Fotos: langsames Heranfahren; beim Ziehen verschiebt sich das Bild leicht gegen die Karte */
+.karte.oben .bild img{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1.17) translate(-1.5%,-1.5%)}}
+.station .bild img{animation:kb2 18s ease-in-out infinite alternate}
+@keyframes kb2{from{transform:scale(1)}to{transform:scale(1.09) translate(1%,-1%)}}
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx i{position:absolute;opacity:0}
+.fx.lichter i{border-radius:50%;background:radial-gradient(circle,rgba(255,238,196,.95),rgba(255,214,140,.38) 55%,transparent 70%);mix-blend-mode:screen;animation:fxL 4s ease-in-out infinite}
+@keyframes fxL{0%,100%{opacity:.05;transform:scale(.8)}50%{opacity:.8;transform:scale(1.12)}}
+.fx.glanz i{background:radial-gradient(circle,#fff 0,rgba(255,255,255,.92) 14%,transparent 62%);clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:fxG 5s ease-in-out infinite}
+@keyframes fxG{0%,68%,100%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1) rotate(25deg)}}
+body.ruhe-bilder .fx{display:none}
+body.ruhe-bilder .karte .bild img,body.ruhe-bilder .station .bild img,body.ruhe-bilder .szene *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.karte .bild img,.station .bild img,.szene *{animation:none!important}}
 </style>
 <!--/KOPF-->
 </head>
@@ -631,7 +670,8 @@ try{
     <div class="tasten"><button class="rund nein" data-s="1" data-r="-1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <button class="rund ja" data-s="1" data-r="1" aria-label="Gefällt mir"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0112 8a4 4 0 017 2.4C19 15.600 12 20 12 20z"/></svg></button></div>
     <div class="punkte" id="punkte1" aria-hidden="true"></div>
-    <p class="hinweis">Reiner Spaß, nichts davon wird gespeichert. Texte und Bilder sind Beispiele, bis eure Stationen da sind.</p></div>
+    <p class="hinweis">Reiner Spaß, nichts davon wird gespeichert. Die Texte sind Beispiele, bis eure da sind.</p>
+    <div class="schalter"><strong>Vorschau-Schalter</strong><span>Bewegung in den Bildern:</span><button data-bb="1" aria-pressed="true">an</button><button data-bb="0" aria-pressed="false">aus</button></div></div>
   <ol class="liste" id="liste1" hidden></ol>
   <p style="text-align:center;margin:18px 0 0"><button class="knopf" id="ansicht1">Lieber als Liste lesen</button></p>
 </div></section>
@@ -825,8 +865,8 @@ function nacht(){
    '<path d="M146 204Q230 226 314 204" fill="none" stroke="#3A4B40" stroke-width=".7"/>'+l+'</svg>';
 }
 var FEHLT='<div class="fehlt"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.500" r="3.500"/><path d="M9 7l1.500-3h3L15 7"/></svg>Foto fehlt noch</div>';
-$('#band').innerHTML=[['13:30','Ankunft der Gäste','Moarhof Samerberg','moarhof-scheune','Der Moarhof von außen'],['14:00','Freie Trauung','Unter dem Apfelbaum','moarhof-trauplatz','Der Trauplatz im Grünen'],['15:00','Sektempfang','Anstoßen im Garten','moarhof-sektempfang-glaeser','Gefüllte Gläser auf einem weißen Tisch im Garten, dahinter Sonnenschirme und gedeckte Tische','50% 78%'],['16:00','Hochzeitstorte','Mit Kaffee und Kuchen','moarhof-torte','Eine Hochzeitstorte mit Früchten'],['18:00','Platz nehmen','In der Tenne','moarhof-tenne-tafel','Lange gedeckte Tafel in der Tenne mit Eukalyptus und Trockenblumen','60% 62%'],['18:30','Abendessen','Gemeinsam tafeln in der Tenne','moarhof-abendessen-kerzen','Gedeckter Tisch bei Kerzenschein, darüber Lichterketten','50% 45%'],['21:00','Eröffnungstanz','Danach Party',''],['später','Mitternachtssnack','Ende der Feier um 02:00 Uhr','NACHT','']]
- .map(function(s){return '<article class="station"><div class="bild">'+(s[3]==='NACHT'?nacht():s[3]?'<img loading="lazy" src="'+B+s[3]+'-800.webp" alt="'+s[4]+'"'+(s[5]?' style="object-position:'+s[5]+'"':'')+'>':FEHLT)+'</div><div class="txt"><time>'+s[0]+'</time><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></article>'}).join('');
+$('#band').innerHTML=[['13:30','Ankunft der Gäste','Moarhof Samerberg','moarhof-scheune','Der Moarhof von außen'],['14:00','Freie Trauung','Unter dem Apfelbaum','moarhof-trauplatz','Der Trauplatz im Grünen'],['15:00','Sektempfang','Anstoßen im Garten','moarhof-sektempfang-glaeser','Gefüllte Gläser auf einem weißen Tisch im Garten, dahinter Sonnenschirme und gedeckte Tische','50% 78%','glanz'],['16:00','Hochzeitstorte','Mit Kaffee und Kuchen','moarhof-torte','Eine Hochzeitstorte mit Früchten'],['18:00','Platz nehmen','In der Tenne','moarhof-tenne-tafel','Lange gedeckte Tafel in der Tenne mit Eukalyptus und Trockenblumen','60% 62%'],['18:30','Abendessen','Gemeinsam tafeln in der Tenne','moarhof-abendessen-kerzen','Gedeckter Tisch bei Kerzenschein, darüber Lichterketten','50% 45%','lichter'],['21:00','Eröffnungstanz','Danach Party',''],['später','Mitternachtssnack','Ende der Feier um 02:00 Uhr','NACHT','']]
+ .map(function(s){return '<article class="station"><div class="bild">'+(s[3]==='NACHT'?nacht():s[3]?'<img loading="lazy" src="'+B+s[3]+'-800.webp" alt="'+s[4]+'"'+(s[5]?' style="object-position:'+s[5]+'"':'')+'>':FEHLT)+(s[6]?fx(s[6]):'')+'</div><div class="txt"><time>'+s[0]+'</time><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></article>'}).join('');
 
 /* ---------- Blütenblätter wehen beim Wischen durch den Tagesablauf ---------- */
 (function(){
@@ -859,6 +899,63 @@ $('#band').innerHTML=[['13:30','Ankunft der Gäste','Moarhof Samerberg','moarhof
   },{passive:true});
 })();
 
+/* ---------- Lichter und Glanz über Fotos ---------- */
+function fx(art){
+  var r=rng(art==='lichter'?4:8),s='<div class="fx '+art+'" aria-hidden="true">',i,g;
+  if(art==='lichter')for(i=0;i<16;i++){g=10+r()*16;s+='<i style="left:'+f(r()*96)+'%;top:'+f(6+r()*40)+'%;width:'+f(g)+'px;height:'+f(g)+'px;animation-delay:-'+f(r()*5)+'s;animation-duration:'+f(2.5+r()*3)+'s"></i>'}
+  else for(i=0;i<9;i++){g=9+r()*11;s+='<i style="left:'+f(8+r()*84)+'%;top:'+f(56+r()*36)+'%;width:'+f(g)+'px;height:'+f(g)+'px;animation-delay:-'+f(r()*6)+'s;animation-duration:'+f(3+r()*4)+'s"></i>'}
+  return s+'</div>';
+}
+/* ---------- Bewegte Szenen für Stationen ohne Foto ---------- */
+var SZENE={
+ match:function(){
+  var h='M0,6C-9,-2 -6,-10 0,-5C6,-10 9,-2 0,6Z',auf='',i;
+  for(i=0;i<6;i++)auf+='<path class="sz-auf" style="--d:'+f(i*0.22)+'s;--x:'+(i%2?14:-12)+'px" transform="translate('+(128+i*9)+','+(210-i%3*6)+') scale('+f(.7+i%3*.25)+')" d="'+h+'" fill="'+(i%2?'#D98C78':'#E9B7A6')+'"/>';
+  return '<svg class="szene" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ein Handy zeigt zwei Profilbilder, die zueinanderfinden, darüber steht: Es ist ein Match">'+
+   '<defs><radialGradient id="mB" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#FFF7EE"/><stop offset="1" stop-color="#F1D3C6"/></radialGradient>'+
+   '<linearGradient id="mS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F8E3D8"/></linearGradient>'+
+   '<linearGradient id="mR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B4A41"/><stop offset=".5" stop-color="#16211B"/><stop offset="1" stop-color="#2C3A32"/></linearGradient>'+
+   '<radialGradient id="mJ" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#A9C29B"/><stop offset="1" stop-color="#5E7D58"/></radialGradient>'+
+   '<radialGradient id="mV" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#E6CC92"/><stop offset="1" stop-color="#A9853F"/></radialGradient></defs>'+
+   '<rect width="300" height="300" fill="url(#mB)"/><ellipse cx="150" cy="276" rx="70" ry="9" fill="#2F4A3A" opacity=".16"/>'+
+   '<g class="sz-tel"><rect x="92" y="26" width="116" height="248" rx="24" fill="url(#mR)"/><rect x="98" y="32" width="104" height="236" rx="19" fill="url(#mS)"/><rect x="132" y="38" width="36" height="9" rx="4.500" fill="#16211B"/>'+
+   '<path d="M98 51V60A19 19 0 0 1 117 32H140Z" fill="#FFFFFF" opacity=".35"/>'+
+   '<g class="sz-titel"><text x="150" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.500" letter-spacing="2.5" fill="#7E5F28">ES IST EIN</text><text x="150" y="118" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="32" fill="#2F4A3A">Match!</text></g>'+
+   auf+
+   '<g class="sz-av1"><circle cx="131" cy="170" r="25" fill="#FFFFFF"/><circle cx="131" cy="170" r="22.500" fill="url(#mJ)"/><text x="131" y="178" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" fill="#FFFFFF">J</text></g>'+
+   '<g class="sz-av2"><circle cx="169" cy="170" r="25" fill="#FFFFFF"/><circle cx="169" cy="170" r="22.500" fill="url(#mV)"/><text x="169" y="178" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" fill="#FFFFFF">V</text></g>'+
+   '<g class="sz-herz"><circle cx="150" cy="204" r="11" fill="#FFFFFF"/><path transform="translate(150,205) scale(1.05)" d="'+h+'" fill="#C9614C"/></g>'+
+   '<circle cx="128" cy="240" r="12" fill="#FFFFFF" stroke="#E4DAC2"/><path d="M123.500 235.500l9 9M132.500 235.500l-9 9" stroke="#7E5F28" stroke-width="1.600" stroke-linecap="round"/>'+
+   '<circle cx="172" cy="240" r="12" fill="#2F4A3A"/><path transform="translate(172,241) scale(.8)" d="'+h+'" fill="#FFFFFF"/></g></svg>';
+ },
+ wohnung:function(){
+  var i,br='',st='',bl='';
+  for(i=0;i<8;i++)br+='<path d="M'+(i*40-10)+' 232L'+(i*46-40)+' 300" stroke="#8E6A45" stroke-width=".8" opacity=".5"/>';
+  for(i=0;i<7;i++)st+='<circle class="sz-staub" style="--d:-'+f(i*1.3)+'s" cx="'+(92+i*13)+'" cy="'+(150+(i*37)%60)+'" r="'+f(.9+i%3*.4)+'" fill="#FFFFFF"/>';
+  [[-58,46,0],[-28,54,.6],[4,58,1.2],[34,50,1.8],[62,40,2.4]].forEach(function(q){
+   bl+='<g class="sz-blatt" style="--d:-'+q[2]+'s"><g transform="translate(62,200) rotate('+q[0]+')"><path d="M0,0Q3,-'+(q[1]*.5)+' 0,-'+q[1]+'" fill="none" stroke="#5E7146" stroke-width="1.600"/><g transform="translate(0,-'+q[1]+')"><path d="M0,2C13,-2 15,-24 0,-32C-15,-24 -13,-2 0,2Z" fill="url(#eL)"/><path d="M0,2L0,-29M0,-8l7-5M0,-8l-7-5M0,-16l6-4M0,-16l-6-4" stroke="#DCE8CF" stroke-width=".7" opacity=".75" fill="none"/></g></g></g>'});
+  return '<svg class="szene" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ein Zimmer mit Umzugskartons, einer Zimmerpflanze, einer schwingenden Lampe und einem Schlüsselbund an der Wand">'+
+   '<defs><linearGradient id="wW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EEDF"/><stop offset="1" stop-color="#E9DDC7"/></linearGradient>'+
+   '<linearGradient id="wF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A97C50"/><stop offset="1" stop-color="#C79B6C"/></linearGradient>'+
+   '<linearGradient id="wH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BBD6E6"/><stop offset=".7" stop-color="#F3E3CC"/><stop offset="1" stop-color="#F8D9B0"/></linearGradient>'+
+   '<linearGradient id="wK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2A672"/><stop offset="1" stop-color="#A67A49"/></linearGradient>'+
+   '<linearGradient id="wT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C97B56"/><stop offset="1" stop-color="#9F5637"/></linearGradient>'+
+   '<radialGradient id="wG"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".95"/><stop offset=".5" stop-color="#FFD98A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>'+
+   '<rect width="300" height="232" fill="url(#wW)"/><rect y="232" width="300" height="68" fill="url(#wF)"/>'+br+'<rect y="226" width="300" height="7" fill="#FBF6EC"/><rect y="232" width="300" height="1.500" fill="#2F2014" opacity=".18"/>'+
+   '<rect x="26" y="36" width="108" height="128" rx="3" fill="#FBF6EC"/><rect x="32" y="42" width="96" height="116" fill="url(#wH)"/><path d="M32 128Q60 108 84 122T128 112V158H32Z" fill="#9DB592" opacity=".8"/><path d="M80 42V158M32 100H128" stroke="#FBF6EC" stroke-width="4"/>'+
+   '<path d="M34 160L128 160L196 232L60 232Z" fill="#FFFFFF" opacity=".16"/>'+st+
+   '<path class="sz-vorhang" d="M104 38H134V170Q124 162 118 170T104 166Z" fill="#F9F3E8" stroke="#E6DCC8" stroke-width=".8" opacity=".95"/><rect x="22" y="32" width="116" height="5" rx="2.500" fill="#B8975A"/>'+
+   '<g class="sz-lampe"><path d="M215 0V58" stroke="#33433A" stroke-width="1.400"/><circle class="sz-glow" cx="215" cy="88" r="58" fill="url(#wG)"/><path d="M197 84Q215 50 233 84Z" fill="#2F4A3A"/><ellipse cx="215" cy="84" rx="18" ry="3.500" fill="#FFE9B8"/></g>'+
+   '<ellipse cx="196" cy="234" rx="62" ry="6" fill="#2F2014" opacity=".2"/>'+
+   '<rect x="150" y="170" width="92" height="62" fill="url(#wK)"/><path d="M150 170H242V180H150Z" fill="#B88A58"/><rect x="190" y="170" width="12" height="62" fill="#EBD9AE" opacity=".85"/><rect x="158" y="196" width="26" height="14" fill="#FBF6EC"/><text x="171" y="206" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" font-weight="700" fill="#33433A">KÜCHE</text>'+
+   '<rect x="164" y="124" width="64" height="46" fill="url(#wK)"/><path d="M164 124H228V132H164Z" fill="#B88A58"/><rect x="191" y="124" width="10" height="46" fill="#EBD9AE" opacity=".85"/><rect x="170" y="144" width="18" height="11" fill="#FBF6EC"/><text x="179" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-size="4.500" font-weight="700" fill="#33433A">BÜCHER</text>'+
+   '<rect x="112" y="198" width="40" height="34" fill="url(#wK)"/><path d="M112 198H152V205H112Z" fill="#B88A58"/><rect x="128" y="198" width="8" height="34" fill="#EBD9AE" opacity=".85"/>'+
+   bl+'<ellipse cx="62" cy="234" rx="24" ry="4" fill="#2F2014" opacity=".2"/><path d="M42 198H82L77 232H47Z" fill="url(#wT)"/><rect x="40" y="194" width="44" height="7" rx="2" fill="#B8694A"/>'+
+   '<circle cx="262" cy="110" r="2.600" fill="#7E5F28"/><g class="sz-schluessel"><circle cx="262" cy="120" r="6.500" fill="none" stroke="#B8975A" stroke-width="1.500"/><path d="M259 126l-4 20M256.500 138l-4-.8M255.700 142l-3.500-.7" stroke="#B8975A" stroke-width="2" stroke-linecap="round"/><path d="M265 126l3 17M267 136l3.500-.6" stroke="#9A8250" stroke-width="2" stroke-linecap="round"/><path d="M262 127v8" stroke="#C9614C" stroke-width="3" stroke-linecap="round"/></g>'+
+   '<ellipse cx="258" cy="268" rx="20" ry="5" fill="#2F2014" opacity=".2"/><path d="M240 256H276L272 268H244Z" fill="#7E9672"/><ellipse cx="258" cy="256" rx="18" ry="4" fill="#5E7D58"/><text x="258" y="266" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5" font-weight="700" fill="#FFFFFF">MALA</text></svg>';
+ }
+};
+
 /* ---------- Wisch-Stapel ---------- */
 function Stapel(el,o){
   var karten=[],self=this;
@@ -871,7 +968,7 @@ function Stapel(el,o){
     });lege();
   };
   function lege(){karten.forEach(function(k,i){k.style.transform='translateY('+Math.min(i,2)*10+'px) scale('+(1-Math.min(i,2)*0.04)+')';k.style.opacity=i>2?0:1;k.classList.toggle('oben',i===0)});if(karten[0])greif(karten[0])}
-  function zeig(k,dx){k.style.transform='translate('+dx+'px,'+Math.abs(dx)*0.08+'px) rotate('+dx/16+'deg)';
+  function zeig(k,dx){var im=$('.bild img,.bild .szene',k);if(im&&!document.body.classList.contains('ruhe-bilder'))im.style.translate=(-dx*0.07).toFixed(1)+'px 0';k.style.transform='translate('+dx+'px,'+Math.abs(dx)*0.08+'px) rotate('+dx/16+'deg)';
     $('.ja',k).style.opacity=Math.max(0,Math.min(1,dx/36));$('.nein',k).style.opacity=Math.max(0,Math.min(1,-dx/36))}
   function greif(k){
     if(k.greifbar)return;k.greifbar=1;var x0=null,dx=0;
@@ -895,21 +992,21 @@ function Stapel(el,o){
 /* Unsere Geschichte */
 var MOT={match:'<path d="M32 50S12 38 12 24a10 10 0 0120-4 10 10 0 0120 4c0 14-20 26-20 26z"/><path d="M24 27l6 6 11-12"/>',kaffee:'<path d="M14 26h30v10a14 14 0 01-14 14h-2a14 14 0 01-14-14zM44 29h4a5 5 0 010 10h-4M22 12c-3 4 3 5 0 9M32 10c-3 4 3 5 0 9"/>',hund:'<path d="M20 22l-7-9v16M44 22l7-9v16M20 22a14 12 0 0124 0c2 8 3 13 0 19-3 7-21 7-24 0-3-6-2-11 0-19z"/><circle cx="26" cy="31" r="1.500"/><circle cx="38" cy="31" r="1.500"/><path d="M29 39h6l-3 3zM32 42v4"/>',haus:'<path d="M10 30L32 12l22 18M16 26v24h32V26M27 50V36h10v14"/><circle cx="44" cy="20" r=".1"/>',ring:'<circle cx="32" cy="40" r="13"/><path d="M26 28l-4-8 5-6h10l5 6-4 8M22 20h20"/>'};
 var STATIONEN=[
- {jahr:'Corona-Zeit',titel:'Der Wisch nach rechts',text:'Zwei Daumen, ein Match. Alles andere war geschlossen, also wurde viel geschrieben.',mot:'match',foto:'1-match'},
+ {jahr:'Corona-Zeit',titel:'Der Wisch nach rechts',text:'Zwei Daumen, ein Match. Alles andere war geschlossen, also wurde viel geschrieben.',szene:'match'},
  {jahr:'Schloss Nymphenburg',titel:'Das erste Date',text:'Beispieltext: Ein Spaziergang im Schlosspark, mit Schal und Sonnenbrille.',bild:'geschichte-2-erstes-date',alt:'Julia und Viktor lachen in die Kamera, im Hintergrund Schloss Nymphenburg',pos:'50% 30%'},
  {jahr:'Zu dritt',titel:'Mala zieht ein',text:'Beispieltext: Seitdem plant Mala unsere Wochenenden.',bild:'geschichte-3-mala',alt:'Mala als Welpe im Gras',pos:'50% 40%'},
- {jahr:'Zusammengezogen',titel:'Die erste gemeinsame Wohnung',text:'Beispieltext: Zwei Haushalte, ein Flur voller Kartons.',mot:'haus',foto:'4-wohnung'},
+ {jahr:'Zusammengezogen',titel:'Die erste gemeinsame Wohnung',text:'Beispieltext: Zwei Haushalte, ein Flur voller Kartons.',szene:'wohnung'},
  {jahr:'Portofino',titel:'Die eine Frage',text:'Beispieltext: Wie es war und wer zuerst geweint hat, erzählt ihr hier.',mot:'ring',foto:'5-antrag'},
  {jahr:'Standesamt',titel:'Ja gesagt',text:'Am See, mit Mala und Hut. Offiziell sind wir es also schon.',bild:'kuss-see',alt:'Ein Kuss am See, im Hintergrund die Berge'}];
 var herzen=0;
 var s1=new Stapel($('#stapel1'),{ja:'Gefällt mir',nein:'Weiter',
-  zeichne:function(d){return '<div class="bild">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'"'+(d.pos?' style="object-position:'+d.pos+'"':'')+'>':'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg><span class="folgt">Hier kommt euer Foto „'+d.foto+'“</span>')+'</div><div class="txt"><div class="jahr">Station '+(STATIONEN.indexOf(d)+1)+' von '+STATIONEN.length+' · '+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div>'},
+  zeichne:function(d){return '<div class="bild">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'"'+(d.pos?' style="object-position:'+d.pos+'"':'')+'>':d.szene?SZENE[d.szene]():'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg><span class="folgt">Hier kommt euer Foto „'+d.foto+'“</span>')+'</div><div class="txt"><div class="jahr">Station '+(STATIONEN.indexOf(d)+1)+' von '+STATIONEN.length+' · '+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div>'},
   gewischt:function(d,r,rest){if(r>0)herzen++;punkte(STATIONEN.length-rest);
     if(!rest)setTimeout(function(){s1.zeige(strauss()+'<h3>'+(herzen?'Es ist ein Match!':'Ganz schön wählerisch.')+'</h3><p>'+(herzen?herzen+' von '+STATIONEN.length+' Stationen haben euch gefallen. Die nächste schreiben wir gemeinsam mit euch, am 12. Juni 2027.':'Wir heiraten trotzdem. Und ihr kommt hoffentlich auch.')+'</p><button class="knopf" id="neu1" style="margin-top:10px">Noch einmal von vorn</button>');
       $('#neu1').onclick=function(){herzen=0;s1.fuelle(STATIONEN);punkte(0)}},300)}});
 function punkte(n){$('#punkte1').innerHTML=STATIONEN.map(function(_,i){return '<i class="'+(i<n?'vorbei':i===n?'da':'')+'"></i>'}).join('')}
 s1.fuelle(STATIONEN);punkte(0);
-$('#liste1').innerHTML=STATIONEN.map(function(d){return '<li><div class="lb">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'"'+(d.pos?' style="object-position:'+d.pos+'"':'')+'>':'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg>')+'</div><div><div class="jahr">'+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div></li>'}).join('');
+$('#liste1').innerHTML=STATIONEN.map(function(d){return '<li><div class="lb">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'"'+(d.pos?' style="object-position:'+d.pos+'"':'')+'>':d.szene?SZENE[d.szene]():'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg>')+'</div><div><div class="jahr">'+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div></li>'}).join('');
 $('#ansicht1').onclick=function(){var l=$('#liste1'),k=$('#geschichte .stapelwrap');l.hidden=!l.hidden;k.hidden=!l.hidden;this.textContent=l.hidden?'Lieber als Liste lesen':'Zurück zu den Karten'};
 
 /* Essenswahl */
@@ -1012,6 +1109,7 @@ function rsZeige(){
   $('#rs-aendern').onclick=rsForm;$('#rs-loeschen').onclick=function(){merke(null);rsZeige()};
 }
 hatRsvp=!!rs;kacheln();rsZeige();
+$$('[data-bb]').forEach(function(b){b.onclick=function(){document.body.classList.toggle('ruhe-bilder',b.dataset.bb==='0');$$('[data-bb]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
 $$('.rund').forEach(function(b){b.onclick=function(){s1.wisch(+b.dataset.r)}});
 
 /* ---------- Leiste: aktives Kapitel, Sprache ---------- */
