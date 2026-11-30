@@ -311,7 +311,12 @@ body{background:#FBF8F0}
 .sz-staub{animation:szSt 9s linear infinite;animation-delay:var(--d);opacity:0}
 @keyframes szSt{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(18px,-46px);opacity:0}}
 /* Fotos: langsames Heranfahren; beim Ziehen verschiebt sich das Bild leicht gegen die Karte */
-.karte.oben .bild img{animation:kb 16s ease-in-out infinite alternate}
+.zoom{position:absolute;inset:0}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.liste .lb{position:relative}
+.karte.oben .bild .zoom{animation:kb 16s ease-in-out infinite alternate}
+.stein{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.95) 16%,transparent 64%);clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);animation:fxS 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes fxS{0%,55%,100%{opacity:0;transform:scale(.25)}68%{opacity:1;transform:scale(1) rotate(20deg)}80%{opacity:.4;transform:scale(.6) rotate(35deg)}88%{opacity:.9;transform:scale(.85) rotate(45deg)}}
 @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1.17) translate(-1.5%,-1.5%)}}
 .station .bild img{animation:kb2 18s ease-in-out infinite alternate}
 @keyframes kb2{from{transform:scale(1)}to{transform:scale(1.09) translate(1%,-1%)}}
@@ -322,8 +327,9 @@ body{background:#FBF8F0}
 .fx.glanz i{background:radial-gradient(circle,#fff 0,rgba(255,255,255,.92) 14%,transparent 62%);clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:fxG 5s ease-in-out infinite}
 @keyframes fxG{0%,68%,100%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1) rotate(25deg)}}
 body.ruhe-bilder .fx{display:none}
-body.ruhe-bilder .karte .bild img,body.ruhe-bilder .station .bild img,body.ruhe-bilder .szene *{animation:none!important}
-@media(prefers-reduced-motion:reduce){.fx{display:none}.karte .bild img,.station .bild img,.szene *{animation:none!important}}
+body.ruhe-bilder .stein{display:none}
+body.ruhe-bilder .karte .bild .zoom,body.ruhe-bilder .station .bild img,body.ruhe-bilder .szene *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.fx,.stein{display:none}.karte .bild .zoom,.station .bild img,.szene *{animation:none!important}}
 </style>
 <!--/KOPF-->
 </head>
@@ -965,11 +971,11 @@ function Stapel(el,o){
     liste.slice().reverse().forEach(function(d){
       var k=document.createElement('div');k.className='karte ruhe';k.daten=d;
       k.innerHTML='<span class="stempel ja">'+o.ja+'</span><span class="stempel nein">'+o.nein+'</span>'+o.zeichne(d);
-      el.appendChild(k);karten.unshift(k);
+      el.appendChild(k);karten.unshift(k);if(o.danach)o.danach(k);
     });lege();
   };
   function lege(){karten.forEach(function(k,i){k.style.transform='translateY('+Math.min(i,2)*10+'px) scale('+(1-Math.min(i,2)*0.04)+')';k.style.opacity=i>2?0:1;k.classList.toggle('oben',i===0)});if(karten[0])greif(karten[0])}
-  function zeig(k,dx){var im=$('.bild img,.bild .szene',k);if(im&&!document.body.classList.contains('ruhe-bilder'))im.style.translate=(-dx*0.07).toFixed(1)+'px 0';k.style.transform='translate('+dx+'px,'+Math.abs(dx)*0.08+'px) rotate('+dx/16+'deg)';
+  function zeig(k,dx){var im=$('.bild .zoom,.bild .szene',k);if(im&&!document.body.classList.contains('ruhe-bilder'))im.style.translate=(-dx*0.07).toFixed(1)+'px 0';k.style.transform='translate('+dx+'px,'+Math.abs(dx)*0.08+'px) rotate('+dx/16+'deg)';
     $('.ja',k).style.opacity=Math.max(0,Math.min(1,dx/36));$('.nein',k).style.opacity=Math.max(0,Math.min(1,-dx/36))}
   function greif(k){
     if(k.greifbar)return;k.greifbar=1;var x0=null,dx=0;
@@ -997,17 +1003,26 @@ var STATIONEN=[
  {jahr:'Schloss Nymphenburg',titel:'Das erste Date',text:'Beispieltext: Ein Spaziergang im Schlosspark, mit Schal und Sonnenbrille.',bild:'geschichte-2-erstes-date',alt:'Julia und Viktor lachen in die Kamera, im Hintergrund Schloss Nymphenburg',pos:'50% 30%'},
  {jahr:'Zu dritt',titel:'Mala zieht ein',text:'Beispieltext: Seitdem plant Mala unsere Wochenenden.',bild:'geschichte-3-mala',alt:'Mala als Welpe im Gras',pos:'50% 40%'},
  {jahr:'Zusammengezogen',titel:'Die erste gemeinsame Wohnung',text:'Beispieltext: Zwei Haushalte, ein Flur voller Kartons.',szene:'wohnung'},
- {jahr:'Portofino',titel:'Die eine Frage',text:'Beispieltext: Wie es war und wer zuerst geweint hat, erzählt ihr hier.',mot:'ring',foto:'5-antrag'},
+ {jahr:'Portofino',titel:'Die eine Frage',text:'Beispieltext: Wie es war und wer zuerst geweint hat, erzählt ihr hier.',bild:'geschichte-5-antrag',alt:'Julias Hand mit dem Verlobungsring auf Viktors Hand, dahinter das Meer',pos:'50% 100%',stein:[0.479,0.776]},
  {jahr:'Standesamt',titel:'Ja gesagt',text:'Am See, mit Mala und Hut. Offiziell sind wir es also schon.',bild:'kuss-see',alt:'Ein Kuss am See, im Hintergrund die Berge'}];
+function foto(d,stein){return '<div class="zoom"><img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'"'+(d.pos?' style="object-position:'+d.pos+'"':'')+'>'+(stein&&d.stein?'<i class="stein" aria-hidden="true"></i>':'')+'</div>'}
+/* Funkeln genau auf einem Bildpunkt (z. B. dem Stein im Ring): rechnet den Bildausschnitt der Karte nach. */
+function steinSetzen(k){
+  var d=k.daten,s=$('.stein',k),im=$('.zoom img',k);if(!s||!im||!d.stein)return;
+  function setz(){var W=im.clientWidth,H=im.clientHeight,iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!W)return;
+    var sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc,pp=(d.pos||'50% 50%').split(' '),px=parseFloat(pp[0])/100,py=parseFloat(pp[1])/100;
+    s.style.left=((W-dw)*px+d.stein[0]*dw).toFixed(1)+'px';s.style.top=((H-dh)*py+d.stein[1]*dh).toFixed(1)+'px'}
+  if(im.complete)setz();im.addEventListener('load',setz);window.addEventListener('resize',setz);
+}
 var herzen=0;
-var s1=new Stapel($('#stapel1'),{ja:'Gefällt mir',nein:'Weiter',
-  zeichne:function(d){return '<div class="bild">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'"'+(d.pos?' style="object-position:'+d.pos+'"':'')+'>':d.szene?SZENE[d.szene]():'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg><span class="folgt">Hier kommt euer Foto „'+d.foto+'“</span>')+'</div><div class="txt"><div class="jahr">Station '+(STATIONEN.indexOf(d)+1)+' von '+STATIONEN.length+' · '+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div>'},
+var s1=new Stapel($('#stapel1'),{ja:'Gefällt mir',nein:'Weiter',danach:steinSetzen,
+  zeichne:function(d){return '<div class="bild">'+(d.bild?foto(d,1):d.szene?SZENE[d.szene]():'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg><span class="folgt">Hier kommt euer Foto „'+d.foto+'“</span>')+'</div><div class="txt"><div class="jahr">Station '+(STATIONEN.indexOf(d)+1)+' von '+STATIONEN.length+' · '+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div>'},
   gewischt:function(d,r,rest){if(r>0)herzen++;punkte(STATIONEN.length-rest);
     if(!rest)setTimeout(function(){s1.zeige(strauss()+'<h3>'+(herzen?'Es ist ein Match!':'Ganz schön wählerisch.')+'</h3><p>'+(herzen?herzen+' von '+STATIONEN.length+' Stationen haben euch gefallen. Die nächste schreiben wir gemeinsam mit euch, am 12. Juni 2027.':'Wir heiraten trotzdem. Und ihr kommt hoffentlich auch.')+'</p><button class="knopf" id="neu1" style="margin-top:10px">Noch einmal von vorn</button>');
       $('#neu1').onclick=function(){herzen=0;s1.fuelle(STATIONEN);punkte(0)}},300)}});
 function punkte(n){$('#punkte1').innerHTML=STATIONEN.map(function(_,i){return '<i class="'+(i<n?'vorbei':i===n?'da':'')+'"></i>'}).join('')}
 s1.fuelle(STATIONEN);punkte(0);
-$('#liste1').innerHTML=STATIONEN.map(function(d){return '<li><div class="lb">'+(d.bild?'<img src="'+B+d.bild+'-800.webp" alt="'+d.alt+'"'+(d.pos?' style="object-position:'+d.pos+'"':'')+'>':d.szene?SZENE[d.szene]():'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg>')+'</div><div><div class="jahr">'+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div></li>'}).join('');
+$('#liste1').innerHTML=STATIONEN.map(function(d){return '<li><div class="lb">'+(d.bild?foto(d,0):d.szene?SZENE[d.szene]():'<svg class="mot" viewBox="0 0 64 64">'+MOT[d.mot]+'</svg>')+'</div><div><div class="jahr">'+d.jahr+'</div><h3>'+d.titel+'</h3><p>'+d.text+'</p></div></li>'}).join('');
 $('#ansicht1').onclick=function(){var l=$('#liste1'),k=$('#geschichte .stapelwrap');l.hidden=!l.hidden;k.hidden=!l.hidden;this.textContent=l.hidden?'Lieber als Liste lesen':'Zurück zu den Karten'};
 
 /* Essenswahl */
