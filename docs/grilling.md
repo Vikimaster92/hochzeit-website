@@ -139,6 +139,8 @@ Vorschau zu dieser Runde: `docs/konzept/ideen-runde-11.html` (im Browser öffnen
 | R11.18 | Zeitleiste, letzte Station (Ende 02:00) | Kein Sonnenuntergang mehr: gezeichnete Nachtszene (Sternenhimmel, Mond, erleuchteter Hof), bis es ein echtes Nachtfoto gibt | ✅ |
 | R11.19 | Hauptgang-Bilder | Gemalte Teller im Stil der Blumen statt Strichsymbolen (Fleisch, Vegetarisch, Vegan); werden an die echten Gerichte angepasst, sobald der Caterer sie nennt | ✅ |
 | R11.20 | Tagesablauf | Blütenblätter der Rose aus der Kapitel-Ranke wehen ober- und unterhalb der Zeitleiste mit, wenn man wischt oder scrollt (Richtung und Tempo folgen der Bewegung, kommen dann zur Ruhe); bei reduzierter Bewegung stehen sie still | ✅ |
+| R11.21 | Reihenfolge „Unsere Geschichte“ | Wisch nach rechts · Erstes Date (Schloss Nymphenburg) · **Mala** · Zusammenziehen · Antrag (Portofino) · Standesamt. Dateinamen im Drive-Ordner entsprechend: `1-match`, `2-erstes-date`, `3-mala`, `4-wohnung`, `5-antrag`, `6-standesamt` (ersetzt die Namen aus R11.17) | ✅ |
+| R11.22 | Fotos vom Paar (30.11.) | Tagesablauf: Sektempfang (Gläser im Garten), Platz nehmen (Tafel in der Tenne), Abendessen (Tisch bei Kerzenschein). Geschichte: Selfie vor Schloss Nymphenburg für das erste Date. Die Tagesablauf-Bilder stammen offenbar aus Instagram: Fotograf bzw. Freigabe noch klären und im Nachweis nennen | ✅ eingebaut, ⏳ Nachweis |
 
 ## Noch offen
 
