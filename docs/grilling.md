@@ -189,6 +189,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
 - Kontaktdaten der Trauzeugen.
 - Hotel Hofwirt: Buchungsfrist (Fälligkeitsdatum der Option) und Buchungsweg bestätigen.
+- Hotel Ariadne: Angebot wird in der Woche ab 07.12.2026 erwartet; bis dahin Hinweis „Kontingent angefragt“.
 - Hotelfotos: Erlaubnis und Bilder von beiden Hotels.
 - Porträtfotos der Trauzeugen; Bild und Text für „Zusammengezogen“.
 - Save-the-Date-Video als Datei (liegt nicht im Google Drive) → dann Entscheidung mit/ohne Video.

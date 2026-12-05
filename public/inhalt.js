@@ -424,7 +424,7 @@ window.INHALT = {
       adresse: "Kirchenweg 38, 83026 Rosenheim",
       entfernung: "",
       karteUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Ariadne+Rosenheim",
-      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
+      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: { de: "Ein Kontingent ist angefragt – Details folgen.", ro: "Am solicitat un contingent de camere – detaliile urmează.", en: "We've asked about a room block – details to follow." }
     }
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Hotels“ (leer = ausgeblendet).
