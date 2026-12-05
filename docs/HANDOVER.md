@@ -23,6 +23,7 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite: Rückmeldeformul
 - **Kapitel**: Start (Kranz wächst, Countdown, „Termin speichern“, Foto im Bogen) · Kachel-Menü · Unsere Geschichte (Wisch-Karten oder Liste) · Tagesablauf (überall seitlich wischen/ziehen/Pfeile, kein Festhalten beim Scrollen) · Der Ort · Übernachten · Gut zu wissen + FAQ · Trauzeugen & Kontakt · Fotos (Polaroids) · Rückmeldung (Knopf öffnet das Formular) · Video.
 - **Inhalte pflegen**: alles in `public/inhalt.js` (`geschichte`, `ablauf` mit `bild`/`effekt`, `hotels`, `kontakte` …), Oberflächentexte in `public/texte.js` (Gruppe `k4`), Hauptgänge in `public/einstellungen.js`. Fotos über `tools/bilder.py`.
 - **Prüfen**: `npm test` (88 grün). Oberfläche lokal mit einem statischen Server auf `public/` plus Playwright; `npm run dev` braucht `npm install` (wrangler).
+- **Runde 13 (05.12.2026)**: Rückmeldungen des Paars eingearbeitet (Sprachwahl, Tagesablauf nur seitlich wischen, Ort-Bild, Hotelkarten mit Kontingenten und Buchungsformular, Trauzeugen-Porträts als Platzhalter, Fotos und Texte für Geschichte und Tagesablauf). Einzelheiten: `docs/grilling.md`, R13.1–R13.16. Hängt ein Cloudflare-Build, blockiert er alle folgenden: im Dashboard abbrechen und den neuesten Commit neu deployen.
 - **Vorschau für das Paar**: `https://claude-great-newton-7uul0t.hochzeit-website-2uf.pages.dev/` (eigener Umschlag-Login, Passwort der Vorschau-Umgebung).
 
 ## 3. Gestaltung (verbindlich)
