@@ -542,7 +542,7 @@ window.INHALT = {
     { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp Ghiță", bild: "trauzeuge-philipp", ausschnitt: "", telefon: "+49 176 21542228", email: "" },
     { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena Reitzle", bild: "trauzeugin-verena", ausschnitt: "", telefon: "+49 159 04665453", email: "" },
     { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena Keller", bild: "trauzeugin-elena", ausschnitt: "", telefon: "+49 176 84703238", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", bild: "trauzeugin-sarah", ausschnitt: "", telefon: "+49 159 02161948", email: "" }
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", bild: "trauzeugin-sarah", ausschnitt: "", telefon: "+49 159 02161984", email: "" }
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Kontakt“ (leer = ausgeblendet).
   kontakteHinweis: {

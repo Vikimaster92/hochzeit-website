@@ -187,7 +187,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.20 | Kachel „Rückmeldung“ | Gleich groß wie die anderen sieben Kacheln, als achte Kachel (vier pro Reihe, Handy zwei); grüne Farbe bleibt | ✅ (noch nicht deployt) |
 | R13.21 | Porträts der Trauzeugen | Ausschnitte aus drei Fotos vom Standesamt (Philipp, Verena, Elena, Sarah), quadratisch, Kopfgröße bei allen gleich (Kopf ≈ drei Viertel der Bildhöhe, mittig; bei Philipp so eng, dass Viktor nicht im Bild ist) | ✅ (noch nicht deployt) |
 | R13.22 | Hofwirt „Buchen bis“ | 11. Februar 2027 | ✅ (noch nicht deployt) |
-| R13.24 | Telefonnummern der Trauzeugen | Philipp +49 176 21542228, Verena +49 159 04665453, Elena +49 176 84703238, Sarah +49 159 02161948 | ✅ (noch nicht deployt) |
+| R13.24 | Telefonnummern der Trauzeugen | Philipp +49 176 21542228, Verena +49 159 04665453, Elena +49 176 84703238, Sarah +49 159 02161984 | ✅ (noch nicht deployt) |
 | R13.23 | Nachname des Trauzeugen | Auf der Seite steht „Philipp Ghiță“, in der Nachricht „Philipp Dietze“ – welcher Name stimmt? | ❓ offen |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
