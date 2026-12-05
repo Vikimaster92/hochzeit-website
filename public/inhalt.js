@@ -425,7 +425,7 @@ window.INHALT = {
         en: "€130–144 per night for a double room, depending on the room (€260–288 for both nights), breakfast not included"
       },
       stichwort: "Hochzeit Julia und Viktor Zimmermann",
-      buchenBis: "",
+      buchenBis: "2027-02-11",
       // "bilder" = Fotos vom Hotel/Zimmer (Dateistämme in public/bilder/) – nur mit Erlaubnis des Hotels.
       bilder: [],
       hinweis: {
@@ -539,10 +539,10 @@ window.INHALT = {
   //   stehen die Anfangsbuchstaben im Kreis. "ausschnitt" wie bei Fotos (Gesicht in die Mitte rücken).
   kontakte: [
     { rolle: { de: "Brautpaar", ro: "Mirii", en: "The couple" }, name: "Julia & Viktor", telefon: "", email: "juvizimmermann@gmail.com", hervorheben: true },
-    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp Ghiță", bild: "", ausschnitt: "", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena Reitzle", bild: "", ausschnitt: "", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena Keller", bild: "", ausschnitt: "", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", bild: "", ausschnitt: "", telefon: "", email: "" }
+    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp Ghiță", bild: "trauzeuge-philipp", ausschnitt: "", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena Reitzle", bild: "trauzeugin-verena", ausschnitt: "", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena Keller", bild: "trauzeugin-elena", ausschnitt: "", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", bild: "trauzeugin-sarah", ausschnitt: "", telefon: "", email: "" }
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Kontakt“ (leer = ausgeblendet).
   kontakteHinweis: {

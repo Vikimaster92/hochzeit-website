@@ -185,6 +185,9 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.18 | Foto „Ende der Feier“ | Schwarz-Weiß-Foto der Tafel unter Lichterketten ersetzt die gezeichnete Nachtszene (Quelle des Fotos klären). Auf Wunsch des Paars wird erst wieder hochgeladen, wenn die nächste Runde besprochen ist | ✅ (noch nicht hochgeladen) |
 | R13.19 | Hofwirt Frühstück | Laut Mail des Hotels vom 05.12.2026 nicht im Preis: kleines Frühstück 9 €, großes 18 € pro Person oder à la carte. Steht auf der Hotelkarte. „Buchen bis“ gewünscht, Datum fehlt noch | ⏳ Datum vom Paar |
 | R13.20 | Kachel „Rückmeldung“ | Gleich groß wie die anderen sieben Kacheln, als achte Kachel (vier pro Reihe, Handy zwei); grüne Farbe bleibt | ✅ (noch nicht deployt) |
+| R13.21 | Porträts der Trauzeugen | Ausschnitte aus drei Fotos vom Standesamt (Philipp, Verena, Elena, Sarah), quadratisch, Kopfgröße bei allen etwa gleich (Kopf ≈ halbe Bildhöhe) | ✅ (noch nicht deployt) |
+| R13.22 | Hofwirt „Buchen bis“ | 11. Februar 2027 | ✅ (noch nicht deployt) |
+| R13.23 | Nachname des Trauzeugen | Auf der Seite steht „Philipp Ghiță“, in der Nachricht „Philipp Dietze“ – welcher Name stimmt? | ❓ offen |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
 ## Noch offen
