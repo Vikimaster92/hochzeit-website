@@ -621,6 +621,7 @@ function renderHotels() {
     if (L(h.stichwort)) dl.appendChild(zeile(t("info.stichwort"), el("strong", { text: L(h.stichwort) })));
     if (L(h.buchenBis)) dl.appendChild(zeile(t("info.buchenBis"), tagText(L(h.buchenBis))));
     if (text(h.telefon)) dl.appendChild(zeile(t("info.telefon"), el("a", { href: telLink(h.telefon), text: text(h.telefon) })));
+    if (text(h.email)) dl.appendChild(zeile(t("formular.email"), el("a", { href: "mailto:" + text(h.email), text: text(h.email) })));
     wrap.appendChild(el("article", { class: "karte" + (L(h.kontingent) ? " karte-kontingent" : "") }, [
       L(h.kontingent) ? el("p", { class: "karte-marke", text: L(h.kontingent) }) : null,
       el("h3", { text: L(h.name) }),

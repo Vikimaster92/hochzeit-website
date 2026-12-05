@@ -386,19 +386,25 @@ window.INHALT = {
       url: "https://myhome-myhotel.com/rosenheim/",
       telefon: "+49 8031 617480",
       // "kontingent" = Zusage des Hotels (erscheint hervorgehoben oben auf der Karte, Karte steht dann vorn).
+      email: "info@myrosenheim.com",
       kontingent: {
-        de: "35 Zimmer für unsere Gäste reserviert",
-        ro: "35 de camere rezervate pentru invitații noștri",
-        en: "35 rooms held for our guests"
+        de: "25 Doppelzimmer für unsere Gäste reserviert",
+        ro: "25 de camere duble rezervate pentru invitații noștri",
+        en: "25 double rooms held for our guests"
       },
-      // "formularUrl" = Link zum Buchungsformular des Hotels (z. B. "/media/myhotel-formular.pdf").
-      //   Solange leer, erscheint nur der Hinweis unten.
-      formularUrl: "",
-      preis: "", stichwort: "", buchenBis: "",
+      // "formularUrl" = Link zum Buchungsformular des Hotels (Datei in public/media/).
+      formularUrl: "/media/myhotel-rosenheim-buchungsformular.docx",
+      preis: {
+        de: "142 € pro Nacht im Doppelzimmer (128 € bei Einzelnutzung), Frühstück 14,90 € pro Person",
+        ro: "142 € pe noapte în cameră dublă (128 € pentru o persoană), mic dejun 14,90 € de persoană",
+        en: "€142 per night for a double room (€128 single use), breakfast €14.90 per person"
+      },
+      stichwort: "Hochzeit Julia und Viktor Zimmermann",
+      buchenBis: "2027-04-01",
       hinweis: {
-        de: "Gebucht wird über ein eigenes Formular des Hotels – das Formular stellen wir hier bereit, sobald es vorliegt.",
-        ro: "Rezervarea se face printr-un formular al hotelului – îl punem aici de îndată ce îl primim.",
-        en: "Booking is done via the hotel's own form – we'll add it here as soon as we have it."
+        de: "So bucht ihr: Formular herunterladen, ausfüllen und direkt per E-Mail an das Hotel schicken. Das Kontingent gilt für den 11.–13. Juni 2027. Parkplätze und WLAN sind kostenfrei. Tipp: Wählt im Formular den Zahlungslink oder die Überweisung, dann müsst ihr keine Kreditkartendaten per E-Mail verschicken.",
+        ro: "Cum rezervați: descărcați formularul, completați-l și trimiteți-l direct hotelului prin e-mail. Contingentul este valabil pentru 11–13 iunie 2027. Parcarea și WLAN-ul sunt gratuite. Sfat: alegeți în formular linkul de plată sau transferul bancar, ca să nu trimiteți datele cardului prin e-mail. Formularul este în limba germană – vă ajutăm cu drag.",
+        en: "How to book: download the form, fill it in and email it straight to the hotel. The room block is for 11–13 June 2027. Parking and Wi-Fi are free. Tip: choose the payment link or bank transfer on the form so you don't have to email your card details. The form is in German – we're happy to help."
       }
     }
   ],
@@ -458,9 +464,9 @@ window.INHALT = {
     {
       frage: { de: "Wo können wir übernachten?", ro: "Unde ne putem caza?", en: "Where can we stay?" },
       antwort: {
-        de: "Unter „Übernachten“ findet ihr Unterkünfte in der Nähe. Im My Home My Hotel Rosenheim sind 35 Zimmer für euch reserviert.",
-        ro: "La „Cazare” găsiți locuri de cazare în apropiere. La My Home My Hotel Rosenheim sunt rezervate 35 de camere pentru voi.",
-        en: "Under “Where to stay” you'll find places nearby. 35 rooms are held for you at My Home My Hotel Rosenheim."
+        de: "Unter „Übernachten“ findet ihr Unterkünfte in der Nähe. Im My Home My Hotel Rosenheim sind 25 Doppelzimmer für euch reserviert (buchbar bis 1. April 2027).",
+        ro: "La „Cazare” găsiți locuri de cazare în apropiere. La My Home My Hotel Rosenheim sunt rezervate 25 de camere duble pentru voi (până la 1 aprilie 2027).",
+        en: "Under “Where to stay” you'll find places nearby. 25 double rooms are held for you at My Home My Hotel Rosenheim (book by 1 April 2027)."
       }
     },
     {

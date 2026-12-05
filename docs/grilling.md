@@ -176,6 +176,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.8 | Unsere Geschichte | Aufbau bleibt. Station „Zusammengezogen“: neues Bild und neuer Text vom Paar; Textvorschläge im Chat | ⏳ Paar |
 | R13.9 | Texte Tagesablauf | Werden noch angepasst | ⏳ Paar |
 | R13.10 | Gut zu wissen, FAQ | Passen so | ✅ |
+| R13.12 | Buchungsformular My Home My Hotel | Aus der Mail des Hotels vom 01.12.2026: Abrufkontingent über **25 Doppelzimmer** (das Paar nannte 35 – bitte klären), 142 € Doppel-/128 € Einzelnutzung, 11.–13.06.2027, gültig bis 01.04.2027. Formular liegt unter `public/media/myhotel-rosenheim-buchungsformular.docx`, Knopf auf der Hotelkarte; Hinweis, lieber Zahlungslink/Überweisung zu wählen statt Kartendaten zu mailen | ✅ (Zimmerzahl klären) |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
 ## Noch offen
@@ -185,7 +186,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
 - Kontaktdaten der Trauzeugen.
-- My Home My Hotel Rosenheim: Buchungsformular (liegt im Postfach juvizimmermann@gmail.com, auf das die Sitzung keinen Zugriff hat), Preis, Buchungsfrist.
+- My Home My Hotel Rosenheim: Zimmerzahl klären (Mail des Hotels: 25, Paar: 35).
 - Porträtfotos der Trauzeugen; Bild und Text für „Zusammengezogen“.
 - Save-the-Date-Video als Datei (liegt nicht im Google Drive) → dann Entscheidung mit/ohne Video.
 - Google-OAuth-Schlüssel in der Google Cloud Console löschen (Projekt hochzeit-488212).
