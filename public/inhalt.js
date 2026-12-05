@@ -365,21 +365,6 @@ window.INHALT = {
   // "karteUrl" = Link zu Google Maps (Button „Route planen“), "url" = Website des Hotels.
   hotels: [
     {
-      name: "Hotel Hofwirt",
-      adresse: "Marktplatz 5, 83115 Neubeuern",
-      entfernung: { de: "ca. 7 Minuten mit dem Auto", ro: "aprox. 7 minute cu mașina", en: "approx. 7 minutes by car" },
-      karteUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Hofwirt+Neubeuern",
-      kontingent: { de: "8 Zimmer für unsere Gäste reserviert", ro: "8 camere rezervate pentru invitații noștri", en: "8 rooms held for our guests" },
-      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
-    },
-    {
-      name: "Hotel Ariadne",
-      adresse: "Kirchenweg 38, 83026 Rosenheim",
-      entfernung: "",
-      karteUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Ariadne+Rosenheim",
-      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
-    },
-    {
       name: "My Home My Hotel Rosenheim",
       adresse: "Am Oberfeld 25, 83026 Rosenheim",
       entfernung: "",
@@ -393,6 +378,7 @@ window.INHALT = {
         ro: "35 de camere rezervate pentru invitații noștri",
         en: "35 rooms held for our guests"
       },
+      bilder: [],
       // "formularUrl" = Link zum Buchungsformular des Hotels (Datei in public/media/).
       formularUrl: "/media/myhotel-rosenheim-buchungsformular.docx",
       preis: {
@@ -407,6 +393,37 @@ window.INHALT = {
         ro: "Cum rezervați: descărcați formularul, completați-l și trimiteți-l direct hotelului prin e-mail. Contingentul este valabil pentru 11–13 iunie 2027. Parcarea și WLAN-ul sunt gratuite. Sfat: alegeți în formular linkul de plată sau transferul bancar, ca să nu trimiteți datele cardului prin e-mail. Formularul este în limba germană – vă ajutăm cu drag.",
         en: "How to book: download the form, fill it in and email it straight to the hotel. The room block is for 11–13 June 2027. Parking and Wi-Fi are free. Tip: choose the payment link or bank transfer on the form so you don't have to email your card details. The form is in German – we're happy to help."
       }
+    },
+    {
+      name: "Hotel Hofwirt",
+      adresse: "Marktplatz 5, 83115 Neubeuern",
+      entfernung: { de: "ca. 7 Minuten mit dem Auto", ro: "aprox. 7 minute cu mașina", en: "approx. 7 minutes by car" },
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Hofwirt+Neubeuern",
+      url: "https://hofwirt.info/",
+      telefon: "08035 966660",
+      email: "info@hofwirt.info",
+      kontingent: { de: "8 Zimmer für unsere Gäste reserviert", ro: "8 camere rezervate pentru invitații noștri", en: "8 rooms held for our guests" },
+      preis: {
+        de: "130 bis 144 € pro Nacht im Doppelzimmer, je nach Zimmer (260 bis 288 € für beide Nächte)",
+        ro: "130–144 € pe noapte în cameră dublă, în funcție de cameră (260–288 € pentru ambele nopți)",
+        en: "€130–144 per night for a double room, depending on the room (€260–288 for both nights)"
+      },
+      stichwort: "Hochzeit Julia und Viktor Zimmermann",
+      buchenBis: "",
+      // "bilder" = Fotos vom Hotel/Zimmer (Dateistämme in public/bilder/) – nur mit Erlaubnis des Hotels.
+      bilder: [],
+      hinweis: {
+        de: "So bucht ihr: direkt beim Hotel anrufen oder eine E-Mail schreiben und unsere Hochzeit als Stichwort nennen. Die Zimmer sind für den 11.–13. Juni 2027 reserviert. Check-in ab 15 Uhr, Check-out bis 10 Uhr. Bezahlt wird vor Ort.",
+        ro: "Cum rezervați: sunați direct la hotel sau scrieți un e-mail și menționați nunta noastră. Camerele sunt rezervate pentru 11–13 iunie 2027. Check-in de la ora 15, check-out până la ora 10. Plata se face la hotel.",
+        en: "How to book: call or email the hotel directly and mention our wedding. The rooms are held for 11–13 June 2027. Check-in from 3 pm, check-out by 10 am. You pay at the hotel."
+      }
+    },
+    {
+      name: "Hotel Ariadne",
+      adresse: "Kirchenweg 38, 83026 Rosenheim",
+      entfernung: "",
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Ariadne+Rosenheim",
+      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
     }
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Hotels“ (leer = ausgeblendet).

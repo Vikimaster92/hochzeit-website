@@ -13,7 +13,7 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite: Rückmeldeformul
 - **Eine Frist für alles: 12.04.2027** (danach Formular gesperrt, ADR 0003)
 - Altersgruppen: Erwachsen (ab 11) · Kind (3–10, beim Caterer kostenfrei, Kindermenü) · Kleinkind (0–2, kein Gericht)
 - Trauzeugen: Philipp Ghiță (ț U+021B, ă U+0103), Verena Reitzle, Elena Keller, Sarah Frick – Programmbeiträge laufen direkt über sie (nicht über die Website)
-- Hotels: Hofwirt (Marktplatz 5, 83115 Neubeuern, ca. 7 Min., 8 Zimmer reserviert), Ariadne (Kirchenweg 38, 83026 Rosenheim), My Home My Hotel Rosenheim (Am Oberfeld 25, 83026 Rosenheim; laut Mail des Hotels vom 01.12.2026 Abrufkontingent (laut Paar 35 Zimmer) bis 01.04.2027, 142 €; Formular unter public/media/). Holiday Inn Express und TRYP sind raus (Runde 13). Nicht: Hotel zur Post (ausgebucht), Moarhof.
+- Hotels: Hofwirt (Marktplatz 5, 83115 Neubeuern, ca. 7 Min., 8 Zimmer optional reserviert, 260–288 € für zwei Nächte), Ariadne (Kirchenweg 38, 83026 Rosenheim), My Home My Hotel Rosenheim (Am Oberfeld 25, 83026 Rosenheim; laut Mail des Hotels vom 01.12.2026 Abrufkontingent (laut Paar 35 Zimmer) bis 01.04.2027, 142 €; Formular unter public/media/). Holiday Inn Express und TRYP sind raus (Runde 13). Nicht: Hotel zur Post (ausgebucht), Moarhof.
 
 ## 2. Aufbau (ADR 0005, Runde 11 und 12) – umgesetzt
 

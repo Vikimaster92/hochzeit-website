@@ -177,6 +177,8 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.9 | Texte Tagesablauf | Werden noch angepasst | ⏳ Paar |
 | R13.10 | Gut zu wissen, FAQ | Passen so | ✅ |
 | R13.12 | Buchungsformular My Home My Hotel | Aus der Mail des Hotels vom 01.12.2026: Abrufkontingent über **35 Zimmer** (die Mail nannte noch 25; laut Paar inzwischen 35), dazu 8 Zimmer im Hotel Hofwirt, 142 € Doppel-/128 € Einzelnutzung, 11.–13.06.2027, gültig bis 01.04.2027. Formular liegt unter `public/media/myhotel-rosenheim-buchungsformular.docx`, Knopf auf der Hotelkarte; Hinweis, lieber Zahlungslink/Überweisung zu wählen statt Kartendaten zu mailen | ✅ |
+| R13.13 | Hotel Hofwirt | Aus der Mail des Hotels vom 17.11.2026 (optionale Reservierung): 8 Doppelzimmer 11.–13.06.2027, 260–288 € für beide Nächte, Zahlung vor Ort, Check-in 15 Uhr, Check-out 10 Uhr. Karte wie beim My Home My Hotel aufgebaut. Fälligkeitsdatum der Option steht nur im Gäste-Account des Paars | ⏳ Buchungsfrist, Buchungsweg bestätigen |
+| R13.14 | Hotelfotos | Karten können Fotos zeigen (`hotels[].bilder`). Fotos aus dem Internet nur mit Erlaubnis des Hotels; Dateien liegen dann lokal in `public/bilder/` (keine fremden Server, DSGVO) | ⏳ Erlaubnis/Fotos |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
 ## Noch offen
@@ -186,7 +188,8 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
 - Kontaktdaten der Trauzeugen.
-- Hotel Hofwirt: Preis, Stichwort, Buchungsfrist und Buchungsweg für die 8 Zimmer.
+- Hotel Hofwirt: Buchungsfrist (Fälligkeitsdatum der Option) und Buchungsweg bestätigen.
+- Hotelfotos: Erlaubnis und Bilder von beiden Hotels.
 - Porträtfotos der Trauzeugen; Bild und Text für „Zusammengezogen“.
 - Save-the-Date-Video als Datei (liegt nicht im Google Drive) → dann Entscheidung mit/ohne Video.
 - Google-OAuth-Schlüssel in der Google Cloud Console löschen (Projekt hochzeit-488212).

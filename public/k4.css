@@ -321,3 +321,5 @@ html[lang] .k4 .sprachwahl { padding: 0; }
 .k4 .hotel-raster > .karte-kontingent:has(.karte-hinweis) { flex: 1 1 100%; max-width: 720px; order: -1; }
 .k4 .karte-kontingent:has(.karte-hinweis) h3 { font-size: 1.9rem; }
 .k4 .karte-kontingent .karte-links { gap: 6px 26px; padding-top: 14px; }
+.hotel-bilder { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-bottom: 16px; }
+.hotel-bilder img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }

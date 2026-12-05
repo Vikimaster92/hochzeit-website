@@ -610,6 +610,20 @@ function zeile(label, wert) {
   return el("div", { class: "info-zeile" }, [el("dt", { text: label }), el("dd", {}, [wert])]);
 }
 
+/** Kleine Bildreihe auf der Hotelkarte (hotels[].bilder: Dateistämme oder { datei, alt }); fehlende Dateien fallen weg. */
+function hotelBilder(h) {
+  const liste = (Array.isArray(h.bilder) ? h.bilder : []).map((b) => (typeof b === "string" ? { datei: b } : b)).filter((b) => b && bildStamm(b.datei)).slice(0, 4);
+  if (!liste.length) return null;
+  const reihe = el("div", { class: "hotel-bilder" });
+  liste.forEach((b) => {
+    const stamm = bildStamm(b.datei);
+    const img = el("img", { src: bildUrl(stamm, BILD_BREITEN[0]), srcset: bildSrcset(stamm), sizes: "(min-width: 700px) 220px, 45vw", alt: L(b.alt) || L(h.name), loading: "lazy", decoding: "async" });
+    img.addEventListener("error", () => { img.remove(); if (!reihe.childNodes.length) reihe.remove(); }, { once: true });
+    reihe.appendChild(img);
+  });
+  return reihe;
+}
+
 function renderHotels() {
   const wrap = leeren("hotels-liste");
   const hotels = Array.isArray(INHALT.hotels) ? INHALT.hotels.filter((h) => h && L(h.name)) : [];
@@ -623,6 +637,7 @@ function renderHotels() {
     if (text(h.telefon)) dl.appendChild(zeile(t("info.telefon"), el("a", { href: telLink(h.telefon), text: text(h.telefon) })));
     if (text(h.email)) dl.appendChild(zeile(t("formular.email"), el("a", { href: "mailto:" + text(h.email), text: text(h.email) })));
     wrap.appendChild(el("article", { class: "karte" + (L(h.kontingent) ? " karte-kontingent" : "") }, [
+      hotelBilder(h),
       L(h.kontingent) ? el("p", { class: "karte-marke", text: L(h.kontingent) }) : null,
       el("h3", { text: L(h.name) }),
       L(h.adresse) ? el("address", { class: "mehrzeilig", text: L(h.adresse) }) : null,
