@@ -317,7 +317,8 @@ window.INHALT = {
     {
       zeit: "02:00",
       icon: "ende",
-      szene: "nacht",
+      bild: "ablauf-ende-lichter", ausschnitt: "50% 70%",
+      bildAlt: { de: "Die festlich gedeckte Tafel am Abend unter einem Himmel aus Lichterketten", ro: "Masa festivă seara, sub un cer de ghirlande luminoase", en: "The festive table at night beneath a sky of fairy lights" },
       titel: { de: "Ende der Feier", ro: "Încheierea petrecerii", en: "End of the celebration" },
       ort: "",
       beschreibung: { de: "Ein letzter Tanz, ein letztes Lied mit euch!", ro: "Un ultim dans, un ultim cântec alături de voi!", en: "One last dance, one last song with you!" }
