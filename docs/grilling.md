@@ -184,6 +184,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.17 | Rückmeldefrist | Auf den **12.03.2027** vorverlegt (eine Frist für alles: Rückmelden und Ändern). `einstellungen.js` und FAQ-Antwort angepasst. Die Buchungsfrist des My Home My Hotel (01.04.2027) bleibt davon unberührt | ✅ |
 | R13.18 | Foto „Ende der Feier“ | Schwarz-Weiß-Foto der Tafel unter Lichterketten ersetzt die gezeichnete Nachtszene (Quelle des Fotos klären). Auf Wunsch des Paars wird erst wieder hochgeladen, wenn die nächste Runde besprochen ist | ✅ (noch nicht hochgeladen) |
 | R13.19 | Hofwirt Frühstück | Laut Mail des Hotels vom 05.12.2026 nicht im Preis: kleines Frühstück 9 €, großes 18 € pro Person oder à la carte. Steht auf der Hotelkarte. „Buchen bis“ gewünscht, Datum fehlt noch | ⏳ Datum vom Paar |
+| R13.20 | Kachel „Rückmeldung“ | Gleich groß wie die anderen sieben Kacheln, als achte Kachel (vier pro Reihe, Handy zwei); grüne Farbe bleibt | ✅ (noch nicht deployt) |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
 ## Noch offen
