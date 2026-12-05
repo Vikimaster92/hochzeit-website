@@ -369,6 +369,7 @@ window.INHALT = {
       adresse: "Marktplatz 5, 83115 Neubeuern",
       entfernung: { de: "ca. 7 Minuten mit dem Auto", ro: "aprox. 7 minute cu mașina", en: "approx. 7 minutes by car" },
       karteUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Hofwirt+Neubeuern",
+      kontingent: { de: "8 Zimmer für unsere Gäste reserviert", ro: "8 camere rezervate pentru invitații noștri", en: "8 rooms held for our guests" },
       preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
     },
     {
@@ -388,9 +389,9 @@ window.INHALT = {
       // "kontingent" = Zusage des Hotels (erscheint hervorgehoben oben auf der Karte, Karte steht dann vorn).
       email: "info@myrosenheim.com",
       kontingent: {
-        de: "25 Doppelzimmer für unsere Gäste reserviert",
-        ro: "25 de camere duble rezervate pentru invitații noștri",
-        en: "25 double rooms held for our guests"
+        de: "35 Zimmer für unsere Gäste reserviert",
+        ro: "35 de camere rezervate pentru invitații noștri",
+        en: "35 rooms held for our guests"
       },
       // "formularUrl" = Link zum Buchungsformular des Hotels (Datei in public/media/).
       formularUrl: "/media/myhotel-rosenheim-buchungsformular.docx",
@@ -410,9 +411,9 @@ window.INHALT = {
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Hotels“ (leer = ausgeblendet).
   hotelsHinweis: {
-    de: "Im My Home My Hotel Rosenheim ist ein Zimmerkontingent für euch reserviert.",
-    ro: "La My Home My Hotel Rosenheim este rezervat un contingent de camere pentru voi.",
-    en: "A block of rooms is held for you at My Home My Hotel Rosenheim."
+    de: "Im My Home My Hotel Rosenheim und im Hotel Hofwirt sind Zimmer für euch reserviert.",
+    ro: "La My Home My Hotel Rosenheim și la Hotel Hofwirt sunt rezervate camere pentru voi.",
+    en: "Rooms are held for you at My Home My Hotel Rosenheim and at Hotel Hofwirt."
   },
 
   // Dresscode und Geschenke – erscheinen im Abschnitt „Infos“.
@@ -464,9 +465,9 @@ window.INHALT = {
     {
       frage: { de: "Wo können wir übernachten?", ro: "Unde ne putem caza?", en: "Where can we stay?" },
       antwort: {
-        de: "Unter „Übernachten“ findet ihr Unterkünfte in der Nähe. Im My Home My Hotel Rosenheim sind 25 Doppelzimmer für euch reserviert (buchbar bis 1. April 2027).",
-        ro: "La „Cazare” găsiți locuri de cazare în apropiere. La My Home My Hotel Rosenheim sunt rezervate 25 de camere duble pentru voi (până la 1 aprilie 2027).",
-        en: "Under “Where to stay” you'll find places nearby. 25 double rooms are held for you at My Home My Hotel Rosenheim (book by 1 April 2027)."
+        de: "Unter „Übernachten“ findet ihr Unterkünfte in der Nähe. Im My Home My Hotel Rosenheim sind 35 Zimmer und im Hotel Hofwirt 8 Zimmer für euch reserviert.",
+        ro: "La „Cazare” găsiți locuri de cazare în apropiere. La My Home My Hotel Rosenheim sunt rezervate 35 de camere pentru voi, iar la Hotel Hofwirt 8 camere.",
+        en: "Under “Where to stay” you'll find places nearby. 35 rooms are held for you at My Home My Hotel Rosenheim and 8 at Hotel Hofwirt."
       }
     },
     {
