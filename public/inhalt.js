@@ -389,9 +389,9 @@ window.INHALT = {
       stichwort: "Hochzeit Julia und Viktor Zimmermann",
       buchenBis: "2027-04-01",
       hinweis: {
-        de: "So bucht ihr: Formular herunterladen, ausfüllen und direkt per E-Mail an das Hotel schicken. Das Kontingent gilt für den 11.–13. Juni 2027. Parkplätze und WLAN sind kostenfrei.",
-        ro: "Cum rezervați: descărcați formularul, completați-l și trimiteți-l direct hotelului prin e-mail. Contingentul este valabil pentru 11–13 iunie 2027. Parcarea și WLAN-ul sunt gratuite. Formularul este în limba germană – vă ajutăm cu drag.",
-        en: "How to book: download the form, fill it in and email it straight to the hotel. The room block is for 11–13 June 2027. Parking and Wi-Fi are free. The form is in German – we're happy to help."
+        de: "So bucht ihr: Formular herunterladen, ausfüllen und direkt per E-Mail an das Hotel schicken. Das Kontingent gilt für den 11.–13. Juni 2027. Check-in ab 15 Uhr, Check-out bis 11 Uhr. Parkplätze und WLAN sind kostenfrei.",
+        ro: "Cum rezervați: descărcați formularul, completați-l și trimiteți-l direct hotelului prin e-mail. Contingentul este valabil pentru 11–13 iunie 2027. Check-in de la ora 15, check-out până la ora 11. Parcarea și WLAN-ul sunt gratuite. Formularul este în limba germană – vă ajutăm cu drag.",
+        en: "How to book: download the form, fill it in and email it straight to the hotel. The room block is for 11–13 June 2027. Check-in from 3 pm, check-out by 11 am. Parking and Wi-Fi are free. The form is in German – we're happy to help."
       }
     },
     {
