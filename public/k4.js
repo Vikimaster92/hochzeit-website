@@ -205,7 +205,13 @@ function nachtHtml(alt) {
     '<g fill="#FFD58A"><rect x="168" y="228" width="14" height="16" rx="1"/><rect x="194" y="228" width="14" height="16" rx="1"/><rect x="252" y="228" width="14" height="16" rx="1"/><rect x="278" y="228" width="14" height="16" rx="1"/></g><rect x="222" y="224" width="16" height="32" rx="1" fill="#FFE7B4"/>' +
     '<path d="M146 204Q230 226 314 204" fill="none" stroke="#3A4B40" stroke-width=".7"/>' + l + "</svg>";
 }
+/* Profilbild im Match: Foto im Kreis (bilder.match in inhalt.js), darunter als Ersatz der Anfangsbuchstabe. */
+function avatar(klasse, x, verlauf, buchstabe, stamm) {
+  const foto = bildDa(stamm) ? '<clipPath id="' + klasse + '-c"><circle cx="' + x + '" cy="168" r="25.5"/></clipPath><image href="' + esc(C.bildUrl(stamm, 800)) + '" x="' + (x - 25.5) + '" y="142.5" width="51" height="51" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + klasse + '-c)"/>' : "";
+  return '<g class="' + klasse + '"><circle cx="' + x + '" cy="168" r="28" fill="#FFFFFF"/><circle cx="' + x + '" cy="168" r="25.5" fill="url(#' + verlauf + ')"/><text x="' + x + '" y="176" text-anchor="middle" class="k4-sz-gross" font-size="24" fill="#FFFFFF">' + esc(buchstabe) + "</text>" + foto + "</g>";
+}
 function matchHtml() {
+  const m = ((C.INHALT.bilder || {}).match || {});
   const p = (C.INHALT.paar || {}), a = String(p.name1 || "J").charAt(0), b = String(p.name2 || "V").charAt(0);
   const h = "M0,6C-9,-2 -6,-10 0,-5C6,-10 9,-2 0,6Z"; let auf = "", i;
   for (i = 0; i < 6; i++) auf += '<path class="k4-sz-auf" style="--d:' + f(i * 0.22) + "s;--x:" + (i % 2 ? 14 : -12) + 'px" transform="translate(' + (128 + i * 9) + "," + (210 - i % 3 * 6) + ") scale(" + f(.7 + i % 3 * .25) + ')" d="' + h + '" fill="' + (i % 2 ? "#D98C78" : "#E9B7A6") + '"/>';
@@ -218,8 +224,7 @@ function matchHtml() {
     '<rect width="300" height="300" fill="url(#k4mB)"/><ellipse cx="150" cy="276" rx="70" ry="9" fill="#2F4A3A" opacity=".16"/>' +
     '<g class="k4-sz-tel"><rect x="92" y="26" width="116" height="248" rx="24" fill="url(#k4mR)"/><rect x="98" y="32" width="104" height="236" rx="19" fill="url(#k4mS)"/><rect x="132" y="38" width="36" height="9" rx="4.5" fill="#16211B"/>' +
     '<g class="k4-sz-titel"><text x="150" y="88" text-anchor="middle" class="k4-sz-klein" font-size="8.5" letter-spacing="2.5" fill="#7E5F28">' + esc(C.t("k4.matchKlein")) + '</text><text x="150" y="118" text-anchor="middle" class="k4-sz-gross" font-style="italic" font-size="32" fill="#2F4A3A">' + esc(C.t("k4.matchGross")) + "</text></g>" + auf +
-    '<g class="k4-sz-av1"><circle cx="131" cy="170" r="25" fill="#FFFFFF"/><circle cx="131" cy="170" r="22.5" fill="url(#k4mJ)"/><text x="131" y="178" text-anchor="middle" class="k4-sz-gross" font-size="24" fill="#FFFFFF">' + esc(a) + "</text></g>" +
-    '<g class="k4-sz-av2"><circle cx="169" cy="170" r="25" fill="#FFFFFF"/><circle cx="169" cy="170" r="22.5" fill="url(#k4mV)"/><text x="169" y="178" text-anchor="middle" class="k4-sz-gross" font-size="24" fill="#FFFFFF">' + esc(b) + "</text></g>" +
+    avatar("k4-sz-av1", 127, "k4mJ", a, m.links) + avatar("k4-sz-av2", 173, "k4mV", b, m.rechts) +
     '<g class="k4-sz-herz"><circle cx="150" cy="204" r="11" fill="#FFFFFF"/><path transform="translate(150,205) scale(1.05)" d="' + h + '" fill="#C9614C"/></g>' +
     '<circle cx="128" cy="240" r="12" fill="#FFFFFF" stroke="#E4DAC2"/><path d="M123.5 235.5l9 9M132.5 235.5l-9 9" stroke="#7E5F28" stroke-width="1.6" stroke-linecap="round"/>' +
     '<circle cx="172" cy="240" r="12" fill="#2F4A3A"/><path transform="translate(172,241) scale(.8)" d="' + h + '" fill="#FFFFFF"/></g></svg>';

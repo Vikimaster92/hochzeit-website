@@ -72,6 +72,9 @@ window.INHALT = {
       alt: { de: "Julia und Viktor mit ihrem Hund auf dem Steg am See", ro: "Julia și Viktor cu câinele lor pe ponton, la lac", en: "Julia and Viktor with their dog on the jetty by the lake" }
     },
     // Optional: sehr helles, dezentes Hintergrundfoto hinter dem Startbereich (leer = keins)
+    // Profilbilder in der Match-Szene von „Unsere Geschichte“ (quadratisch zugeschnitten; "links" schaut nach rechts
+    // und umgekehrt, damit sich beide ansehen). Leer = Anfangsbuchstaben im Kreis.
+    match: { links: "match-julia", rechts: "match-viktor" },
     startHintergrund: { datei: "moarhof-panorama-abend", ausschnitt: "50% 60%" },
     // Weitere Hauptbilder NUR zum Vergleichen: Adresse mit ?hauptbild=kuss-see aufrufen
     // (zurück mit ?hauptbild=steg-hund). Für Gäste gilt immer "hauptbild" oben.
@@ -180,11 +183,16 @@ window.INHALT = {
       jahr: { de: "Zusammengezogen", ro: "Ne-am mutat împreună", en: "Moving in" },
       titel: { de: "Die erste gemeinsame Wohnung", ro: "Prima noastră locuință împreună", en: "Our first home together" },
       text: {
-        de: "Zwei Haushalte, ein Zuhause.",
-        ro: "Două gospodării, o singură casă.",
-        en: "Two households, one home."
+        de: "Kartons, Taschen und die Frage, wessen Kommode bleibt. Aus zwei Haushalten wurde ein Zuhause.",
+        ro: "Cutii, genți și întrebarea a cui comodă rămâne. Din două gospodării a ieșit un singur „acasă”.",
+        en: "Boxes, bags and the question of whose chest of drawers stays. Two households became one home."
       },
-      szene: "wohnung"
+      bild: "geschichte-4-umzug", ausschnitt: "50% 60%",
+      alt: {
+        de: "Ein Wohnzimmer voller Umzugskartons, Taschen und halb aufgebauter Möbel",
+        ro: "O sufragerie plină de cutii de mutare, genți și mobilă pe jumătate montată",
+        en: "A living room full of moving boxes, bags and half-assembled furniture"
+      }
     },
     {
       jahr: { de: "Portofino", ro: "Portofino", en: "Portofino" },
@@ -296,6 +304,8 @@ window.INHALT = {
     {
       zeit: { de: "Später am Abend", ro: "Mai târziu în noapte", en: "Later in the evening" },
       icon: "snack",
+      bild: "ablauf-mitternachtssnack", ausschnitt: "55% 50%",
+      bildAlt: { de: "Brezen an Haken über kleinen Schälchen mit Aufstrichen", ro: "Covrigi agățați deasupra unor boluri mici cu creme tartinabile", en: "Pretzels hanging on hooks above small bowls of spreads" },
       titel: { de: "Mitternachtssnack", ro: "Gustarea de la miezul nopții", en: "Midnight snack" },
       ort: "",
       beschreibung: ""
