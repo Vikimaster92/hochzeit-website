@@ -13,14 +13,14 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite: Rückmeldeformul
 - **Eine Frist für alles: 12.04.2027** (danach Formular gesperrt, ADR 0003)
 - Altersgruppen: Erwachsen (ab 11) · Kind (3–10, beim Caterer kostenfrei, Kindermenü) · Kleinkind (0–2, kein Gericht)
 - Trauzeugen: Philipp Ghiță (ț U+021B, ă U+0103), Verena Reitzle, Elena Keller, Sarah Frick – Programmbeiträge laufen direkt über sie (nicht über die Website)
-- Hotels: Hofwirt (Marktplatz 5, 83115 Neubeuern, ca. 7 Min.), Ariadne (Kirchenweg 38, 83026 Rosenheim), Holiday Inn Express (Gießereistraße 2, 83022 Rosenheim), TRYP by Wyndham (Brixstraße 3, 83022 Rosenheim, ca. 22 Min.), MyHotel (Rosenheim, Adresse unbestätigt). Nicht: Hotel zur Post (ausgebucht), Moarhof.
+- Hotels: Hofwirt (Marktplatz 5, 83115 Neubeuern, ca. 7 Min.), Ariadne (Kirchenweg 38, 83026 Rosenheim), My Home My Hotel Rosenheim (Am Oberfeld 25, 83026 Rosenheim; 35 Zimmer als Kontingent bestätigt, Buchung über ein Formular des Hotels, das noch fehlt). Holiday Inn Express und TRYP sind raus (Runde 13). Nicht: Hotel zur Post (ausgebucht), Moarhof.
 
 ## 2. Aufbau (ADR 0005, Runde 11 und 12) – umgesetzt
 
 **Konzept 4 „Mischung“ im Glas-Look ist in der echten Website umgesetzt** (Branch `claude/great-newton-7uul0t`, noch nicht auf `main`). Entscheidungen: `docs/grilling.md` Runde 11 (Details) und Runde 12 (Umsetzung).
 
 - **Dateien**: `public/k4.js` (Kranz, Kachel-Menü, „Unsere Geschichte“, Zeitleiste, gemalte Teller, Pille, Kalender) und `public/k4.css` (Glas-Look, eine Leiste) bauen auf `index.html` / `app.js` / `styles.css` auf. `app.js` ruft `K4.init()` einmal und `K4.rendern()` nach jedem Sprachwechsel auf.
-- **Kapitel**: Start (Kranz wächst, Countdown, „Termin speichern“, Foto im Bogen) · Kachel-Menü · Unsere Geschichte (Wisch-Karten oder Liste) · Tagesablauf (Desktop gepinnt seitwärts, Handy Wischen) · Der Ort · Übernachten · Gut zu wissen + FAQ · Trauzeugen & Kontakt · Fotos (Polaroids) · Rückmeldung (Knopf öffnet das Formular) · Video.
+- **Kapitel**: Start (Kranz wächst, Countdown, „Termin speichern“, Foto im Bogen) · Kachel-Menü · Unsere Geschichte (Wisch-Karten oder Liste) · Tagesablauf (überall seitlich wischen/ziehen/Pfeile, kein Festhalten beim Scrollen) · Der Ort · Übernachten · Gut zu wissen + FAQ · Trauzeugen & Kontakt · Fotos (Polaroids) · Rückmeldung (Knopf öffnet das Formular) · Video.
 - **Inhalte pflegen**: alles in `public/inhalt.js` (`geschichte`, `ablauf` mit `bild`/`effekt`, `hotels`, `kontakte` …), Oberflächentexte in `public/texte.js` (Gruppe `k4`), Hauptgänge in `public/einstellungen.js`. Fotos über `tools/bilder.py`.
 - **Prüfen**: `npm test` (88 grün). Oberfläche lokal mit einem statischen Server auf `public/` plus Playwright; `npm run dev` braucht `npm install` (wrangler).
 - **Vorschau für das Paar**: `https://claude-great-newton-7uul0t.hochzeit-website-2uf.pages.dev/` (eigener Umschlag-Login, Passwort der Vorschau-Umgebung).

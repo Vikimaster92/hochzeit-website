@@ -52,7 +52,7 @@ window.TEXTE = {
       szeneWohnung: "Ein Zimmer mit Umzugskartons, einer Zimmerpflanze, einer schwingenden Lampe und einem Schlüsselbund an der Wand",
       szeneNacht: "Sternenhimmel über dem Moarhof, die Fenster leuchten warm",
       kartonKueche: "KÜCHE", kartonBuecher: "BÜCHER",
-      bandLabel: "Tagesablauf, seitlich wischbar", bandWisch: "Wischen für den ganzen Tag", bandScroll: "Weiterscrollen, der Tag läuft mit",
+      bandLabel: "Tagesablauf, seitlich wischbar", bandWisch: "Seitlich wischen oder die Pfeile nutzen",
       bandZurueck: "Vorherige Station", bandWeiter: "Nächste Station",
       kranz: "Monogramm {a} und {b} in einem Kranz aus Eukalyptus, Olivenzweigen und Blüten"
     },
@@ -96,7 +96,7 @@ window.TEXTE = {
       adresseKopiert: "Adresse kopiert.",
       adresseFehler: "Kopieren ging nicht automatisch – bitte markiert die Adresse von Hand.",
       ortFoto: "Foto: {ort}",
-      website: "Zur Website",
+      website: "Zur Hotel-Website", formular: "Buchungsformular",
       entfernung: "Entfernung", preis: "Preis", stichwort: "Stichwort", buchenBis: "Buchen bis", telefon: "Telefon",
       dresscode: "Dresscode", geschenke: "Geschenke"
     },
@@ -347,7 +347,7 @@ window.TEXTE = {
       szeneWohnung: "O cameră cu cutii de mutat, o plantă, o lampă care se leagănă și chei pe perete",
       szeneNacht: "Cer înstelat deasupra Moarhof-ului, ferestrele luminează cald",
       kartonKueche: "BUCĂTĂRIE", kartonBuecher: "CĂRȚI",
-      bandLabel: "Programul zilei, se derulează lateral", bandWisch: "Glisați pentru toată ziua", bandScroll: "Derulați mai departe, ziua merge cu voi",
+      bandLabel: "Programul zilei, se derulează lateral", bandWisch: "Glisați lateral sau folosiți săgețile",
       bandZurueck: "Momentul anterior", bandWeiter: "Momentul următor",
       kranz: "Monograma {a} și {b} într-o coroniță de eucalipt, ramuri de măslin și flori"
     },
@@ -391,7 +391,7 @@ window.TEXTE = {
       adresseKopiert: "Adresa a fost copiată.",
       adresseFehler: "Copierea automată nu a funcționat – vă rugăm să selectați adresa manual.",
       ortFoto: "Fotografie: {ort}",
-      website: "Către site",
+      website: "Către site-ul hotelului", formular: "Formular de rezervare",
       entfernung: "Distanță", preis: "Preț", stichwort: "Cod de rezervare", buchenBis: "Rezervare până la", telefon: "Telefon",
       dresscode: "Ținuta", geschenke: "Cadouri"
     },
@@ -642,7 +642,7 @@ window.TEXTE = {
       szeneWohnung: "A room with moving boxes, a house plant, a swinging lamp and a bunch of keys on the wall",
       szeneNacht: "A starry sky above the Moarhof, its windows glowing warmly",
       kartonKueche: "KITCHEN", kartonBuecher: "BOOKS",
-      bandLabel: "The day, scrolls sideways", bandWisch: "Swipe for the whole day", bandScroll: "Keep scrolling, the day moves along",
+      bandLabel: "The day, scrolls sideways", bandWisch: "Swipe sideways or use the arrows",
       bandZurueck: "Previous moment", bandWeiter: "Next moment",
       kranz: "Monogram {a} and {b} in a wreath of eucalyptus, olive branches and blossoms"
     },
@@ -686,7 +686,7 @@ window.TEXTE = {
       adresseKopiert: "Address copied.",
       adresseFehler: "Copying didn't work automatically – please select the address by hand.",
       ortFoto: "Photo: {ort}",
-      website: "Visit website",
+      website: "Hotel website", formular: "Booking form",
       entfernung: "Distance", preis: "Price", stichwort: "Booking code", buchenBis: "Book by", telefon: "Phone",
       dresscode: "Dress code", geschenke: "Gifts"
     },

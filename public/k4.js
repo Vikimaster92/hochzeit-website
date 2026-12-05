@@ -13,7 +13,6 @@ let rsvpOffen = false;
 let listenAnsicht = false;
 const blaetter = [];          // Blütenblätter an der Zeitleiste
 let blattLaeuft = false;
-let pinAktiv = false, pinWeg = 0, pinAlt = 0;
 
 const $ = (id) => document.getElementById(id);
 const alle = (sel, wurzel) => Array.prototype.slice.call((wurzel || document).querySelectorAll(sel));
@@ -415,7 +414,7 @@ function bandRendern() {
 function bandPunkte() {
   const band = $("k4-band"), ps = alle("#k4-bandpunkte i"); if (!band || !ps.length) return;
   const max = Math.max(1, band.scrollWidth - band.clientWidth);
-  const p = pinAktiv ? pinAlt : band.scrollLeft / max;
+  const p = band.scrollLeft / max;
   const n = Math.round(p * (ps.length - 1));
   ps.forEach((x, i) => x.classList.toggle("k4-da", i === n));
   const fo = $("k4-fortschritt"); if (fo) fo.style.transform = "scaleX(" + Math.max(0, Math.min(1, p)).toFixed(4) + ")";
@@ -450,36 +449,36 @@ function blaetterAnlegen() {
   });
   requestAnimationFrame(blattSchritt);
 }
-/* Desktop: Zeitleiste bleibt stehen und läuft beim senkrechten Scrollen seitwärts. */
+/* Die Zeitleiste wird nur seitlich gewischt (Finger, Maus-Ziehen, Pfeile). Senkrechtes Scrollen bleibt frei. */
 function pinLayout() {
-  const raum = $("k4-pinraum"), pin = $("k4-pin"), band = $("k4-band"); if (!raum || !pin || !band) return;
-  const soll = window.innerWidth >= 1000 && window.innerHeight >= 640 && !ruhig();
-  raum.classList.toggle("k4-gepinnt", soll);
-  band.style.transform = ""; raum.style.height = "";
-  pinAktiv = false; pinAlt = 0;
-  if (soll) {
-    pinWeg = Math.max(0, band.scrollWidth - band.clientWidth);
-    if (pinWeg > 40) { raum.style.height = (pin.offsetHeight + pinWeg) + "px"; pinAktiv = true; pinScroll(); }
-    else raum.classList.remove("k4-gepinnt");
-  }
-  $("k4-bandhinweis").textContent = C.t(pinAktiv ? "k4.bandScroll" : "k4.bandWisch");
+  const h = $("k4-bandhinweis"); if (h) h.textContent = C.t("k4.bandWisch");
 }
-function pinScroll() {
-  if (!pinAktiv) return;
-  const raum = $("k4-pinraum"), pin = $("k4-pin"), band = $("k4-band");
-  const oben = parseFloat(getComputedStyle(pin).top) || 0;
-  const p = Math.max(0, Math.min(1, (oben - raum.getBoundingClientRect().top) / pinWeg));
-  if (p === pinAlt && band.style.transform) return;
-  blattStoss((p - pinAlt) * pinWeg);
-  pinAlt = p;
-  band.style.transform = "translate3d(" + (-p * pinWeg).toFixed(1) + "px,0,0)";
-  bandPunkte();
+function bandZiehen(band) {
+  let start = null, bewegt = false;
+  band.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    start = { x: e.clientX, l: band.scrollLeft }; bewegt = false;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    const d = e.clientX - start.x;
+    if (!bewegt && Math.abs(d) < 5) return;
+    if (!bewegt) { bewegt = true; band.classList.add("k4-zieht"); }
+    band.scrollLeft = start.l - d;
+  });
+  const ende = () => { if (!start) return; start = null; setTimeout(() => band.classList.remove("k4-zieht"), 0); };
+  window.addEventListener("pointerup", ende);
+  window.addEventListener("pointercancel", ende);
+  band.addEventListener("dragstart", (e) => e.preventDefault());
+  band.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); bandSchritt(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); bandSchritt(-1); }
+  });
 }
 function bandSchritt(richtung) {
   const band = $("k4-band"), karte = band.querySelector(".k4-station"); if (!karte) return;
   const weite = karte.getBoundingClientRect().width + 16;
-  if (pinAktiv) window.scrollBy({ top: richtung * weite, behavior: ruhig() ? "auto" : "smooth" });
-  else band.scrollBy({ left: richtung * weite, behavior: ruhig() ? "auto" : "smooth" });
+  band.scrollBy({ left: richtung * weite, behavior: ruhig() ? "auto" : "smooth" });
 }
 
 /* =========================================================
@@ -662,16 +661,17 @@ export function init(kontext) {
     band.addEventListener("scroll", () => { const d = band.scrollLeft - alt; alt = band.scrollLeft; blattStoss(d); bandPunkte(); }, { passive: true });
     $("k4-band-zurueck").addEventListener("click", () => bandSchritt(-1));
     $("k4-band-weiter").addEventListener("click", () => bandSchritt(1));
+    bandZiehen(band);
   }
   let ticking = false;
   const beiScroll = () => {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
-      pinScroll(); pilleZeigen();
+      pilleZeigen();
       if (!ruhig()) {
         const bg = document.querySelector("#ort-hintergrund img");
-        if (bg) { const r = bg.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) bg.style.transform = "translate3d(0," + ((r.top + r.height / 2 - window.innerHeight / 2) * -0.08).toFixed(1) + "px,0) scale(1.16)"; }
+        if (bg) { const r = bg.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) bg.style.transform = "translate3d(0," + ((r.top + r.height / 2 - window.innerHeight / 2) * -0.05).toFixed(1) + "px,0) scale(1.1)"; }
       }
     });
   };

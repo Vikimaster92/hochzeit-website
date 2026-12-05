@@ -86,10 +86,7 @@ window.INHALT = {
     //   "start", "begruessung", "galerie", "ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt"
     // Das Band erscheint nur, wenn dieser Abschnitt auf der Seite sichtbar ist.
     // Weitere Bänder: Eintrag { … } kopieren, mit Komma getrennt.
-    zwischen: [
-      { datei: "trausaal", nachAbschnitt: "ablauf", alt: { de: "Blick in den historischen Trausaal während der Zeremonie", ro: "Privire în sala istorică de cununii în timpul ceremoniei", en: "A view of the historic wedding hall during the ceremony" } },
-      { datei: "seeufer-hut", nachAbschnitt: "kontakt", ausschnitt: "55% 20%", alt: { de: "Julia und Viktor am Seeufer, Viktor mit weißem Hut", ro: "Julia și Viktor pe malul lacului, Viktor cu pălărie albă", en: "Julia and Viktor on the lakeshore, Viktor in a white hat" } }
-    ],
+    zwischen: [],
     // Galerie: eigener Abschnitt mit allen Fotos; Klick vergrößert das Foto.
     // Reihenfolge hier = Reihenfolge auf der Seite. Weitere Fotos: Zeile kopieren.
     galerie: [
@@ -360,7 +357,7 @@ window.INHALT = {
   ],
   // Optional: dezentes, stark aufgehelltes Hintergrundfoto für den Abschnitt „Ort“
   // (z. B. die Location von außen). Leeres "datei" = kein Hintergrundbild.
-  ortBild: { datei: "moarhof-samerberg-landschaft", ausschnitt: "50% 72%" },
+  ortBild: { datei: "moarhof-samerberg-landschaft", ausschnitt: "42% 86%" },
 
   // Hotels / Unterkünfte. Alles außer "name" ist optional.
   // "buchenBis" z. B. "2027-03-01" (wird als Datum in der jeweiligen Sprache angezeigt).
@@ -382,33 +379,34 @@ window.INHALT = {
       preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
     },
     {
-      name: "Holiday Inn Express Rosenheim",
-      adresse: "Gießereistraße 2, 83022 Rosenheim",
+      name: "My Home My Hotel Rosenheim",
+      adresse: "Am Oberfeld 25, 83026 Rosenheim",
       entfernung: "",
-      karteUrl: "https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Express+Rosenheim",
-      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "",
-      hinweis: { de: "Nahe am Bahnhof Rosenheim.", ro: "Aproape de gara din Rosenheim.", en: "Close to Rosenheim station." }
-    },
-    {
-      name: "TRYP by Wyndham Rosenheim",
-      adresse: "Brixstraße 3, 83022 Rosenheim",
-      entfernung: { de: "ca. 22 Minuten mit dem Auto", ro: "aprox. 22 de minute cu mașina", en: "approx. 22 minutes by car" },
-      karteUrl: "https://www.google.com/maps/search/?api=1&query=TRYP+by+Wyndham+Rosenheim",
-      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
-    },
-    {
-      name: "MyHotel Rosenheim",
-      adresse: "Rosenheim",
-      entfernung: "",
-      karteUrl: "https://www.google.com/maps/search/?api=1&query=MyHotel+Rosenheim",
-      preis: "", stichwort: "", buchenBis: "", url: "", telefon: "", hinweis: ""
+      karteUrl: "https://www.google.com/maps/search/?api=1&query=My+Home+My+Hotel+Rosenheim+Am+Oberfeld+25",
+      url: "https://www.myhome-myhotel.com/",
+      telefon: "+49 8031 617480",
+      // "kontingent" = Zusage des Hotels (erscheint hervorgehoben oben auf der Karte, Karte steht dann vorn).
+      kontingent: {
+        de: "35 Zimmer für unsere Gäste reserviert",
+        ro: "35 de camere rezervate pentru invitații noștri",
+        en: "35 rooms held for our guests"
+      },
+      // "formularUrl" = Link zum Buchungsformular des Hotels (z. B. "/media/myhotel-formular.pdf").
+      //   Solange leer, erscheint nur der Hinweis unten.
+      formularUrl: "",
+      preis: "", stichwort: "", buchenBis: "",
+      hinweis: {
+        de: "Gebucht wird über ein eigenes Formular des Hotels – das Formular stellen wir hier bereit, sobald es vorliegt.",
+        ro: "Rezervarea se face printr-un formular al hotelului – îl punem aici de îndată ce îl primim.",
+        en: "Booking is done via the hotel's own form – we'll add it here as soon as we have it."
+      }
     }
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Hotels“ (leer = ausgeblendet).
   hotelsHinweis: {
-    de: "Zimmerkontingente sind angefragt – Details folgen.",
-    ro: "Am solicitat contingente de camere – detaliile urmează.",
-    en: "We've enquired about room allocations – details to follow."
+    de: "Im My Home My Hotel Rosenheim ist ein Zimmerkontingent für euch reserviert.",
+    ro: "La My Home My Hotel Rosenheim este rezervat un contingent de camere pentru voi.",
+    en: "A block of rooms is held for you at My Home My Hotel Rosenheim."
   },
 
   // Dresscode und Geschenke – erscheinen im Abschnitt „Infos“.
@@ -460,9 +458,9 @@ window.INHALT = {
     {
       frage: { de: "Wo können wir übernachten?", ro: "Unde ne putem caza?", en: "Where can we stay?" },
       antwort: {
-        de: "Unter „Hotels“ findet ihr Unterkünfte in der Nähe. Zimmerkontingente sind angefragt – Details folgen.",
-        ro: "La „Cazare” găsiți locuri de cazare în apropiere. Am solicitat contingente de camere – detaliile urmează.",
-        en: "Under “Hotels” you'll find places to stay nearby. We've enquired about room allocations – details to follow."
+        de: "Unter „Übernachten“ findet ihr Unterkünfte in der Nähe. Im My Home My Hotel Rosenheim sind 35 Zimmer für euch reserviert.",
+        ro: "La „Cazare” găsiți locuri de cazare în apropiere. La My Home My Hotel Rosenheim sunt rezervate 35 de camere pentru voi.",
+        en: "Under “Where to stay” you'll find places nearby. 35 rooms are held for you at My Home My Hotel Rosenheim."
       }
     },
     {
@@ -497,12 +495,14 @@ window.INHALT = {
 
   // Ansprechpersonen (z. B. für Überraschungen und Programmbeiträge).
   // Leeres telefon/email = wird nicht angezeigt. hervorheben: true = eigene, größere Karte oben.
+  // "bild" = Porträtfoto (Dateistamm in public/bilder/, z. B. "trauzeuge-philipp"); solange leer,
+  //   stehen die Anfangsbuchstaben im Kreis. "ausschnitt" wie bei Fotos (Gesicht in die Mitte rücken).
   kontakte: [
     { rolle: { de: "Brautpaar", ro: "Mirii", en: "The couple" }, name: "Julia & Viktor", telefon: "", email: "juvizimmermann@gmail.com", hervorheben: true },
-    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp Ghiță", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena Reitzle", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena Keller", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", telefon: "", email: "" }
+    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp Ghiță", bild: "", ausschnitt: "", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena Reitzle", bild: "", ausschnitt: "", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena Keller", bild: "", ausschnitt: "", telefon: "", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", bild: "", ausschnitt: "", telefon: "", email: "" }
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Kontakt“ (leer = ausgeblendet).
   kontakteHinweis: {

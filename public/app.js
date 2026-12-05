@@ -613,6 +613,7 @@ function zeile(label, wert) {
 function renderHotels() {
   const wrap = leeren("hotels-liste");
   const hotels = Array.isArray(INHALT.hotels) ? INHALT.hotels.filter((h) => h && L(h.name)) : [];
+  hotels.sort((a, b) => (L(b.kontingent) ? 1 : 0) - (L(a.kontingent) ? 1 : 0));
   hotels.forEach((h) => {
     const dl = el("dl", { class: "info-liste" });
     if (L(h.entfernung)) dl.appendChild(zeile(t("info.entfernung"), L(h.entfernung)));
@@ -620,12 +621,13 @@ function renderHotels() {
     if (L(h.stichwort)) dl.appendChild(zeile(t("info.stichwort"), el("strong", { text: L(h.stichwort) })));
     if (L(h.buchenBis)) dl.appendChild(zeile(t("info.buchenBis"), tagText(L(h.buchenBis))));
     if (text(h.telefon)) dl.appendChild(zeile(t("info.telefon"), el("a", { href: telLink(h.telefon), text: text(h.telefon) })));
-    wrap.appendChild(el("article", { class: "karte" }, [
+    wrap.appendChild(el("article", { class: "karte" + (L(h.kontingent) ? " karte-kontingent" : "") }, [
+      L(h.kontingent) ? el("p", { class: "karte-marke", text: L(h.kontingent) }) : null,
       el("h3", { text: L(h.name) }),
       L(h.adresse) ? el("address", { class: "mehrzeilig", text: L(h.adresse) }) : null,
       dl.childNodes.length ? dl : null,
       L(h.hinweis) ? el("p", { class: "karte-hinweis mehrzeilig", text: L(h.hinweis) }) : null,
-      el("div", { class: "karte-links" }, [linkAussen(h.karteUrl, t("info.karte")), linkAussen(h.url, t("info.website"))])
+      el("div", { class: "karte-links" }, [linkAussen(h.formularUrl, t("info.formular")), linkAussen(h.url, t("info.website")), linkAussen(h.karteUrl, t("info.karte"))])
     ]));
   });
   abschnittHinweis("hotels-hinweis", INHALT.hotelsHinweis);
@@ -691,6 +693,21 @@ function renderFotos() {
   return !!(intro || fs.link);
 }
 
+/** Rundes Porträt einer Ansprechperson; ohne Foto (oder wenn die Datei fehlt) die Anfangsbuchstaben. */
+function kontaktPortraet(x) {
+  const initialen = L(x.name).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("");
+  const rahmen = el("div", { class: "kontakt-portraet", "aria-hidden": "true" }, [el("span", { text: initialen })]);
+  const stamm = bildStamm(x.bild);
+  if (stamm) {
+    const img = el("img", { src: bildUrl(stamm, BILD_BREITEN[0]), alt: "", loading: "lazy", decoding: "async" });
+    const pos = bildAusschnitt(x.ausschnitt);
+    if (pos) img.style.objectPosition = pos;
+    img.addEventListener("error", () => img.remove(), { once: true });
+    rahmen.appendChild(img);
+  }
+  return rahmen;
+}
+
 function renderKontakte() {
   const wrap = leeren("kontakt-liste");
   const k = Array.isArray(INHALT.kontakte) ? INHALT.kontakte.filter((x) => x && L(x.name)) : [];
@@ -701,6 +718,7 @@ function renderKontakte() {
     if (text(x.telefon)) links.appendChild(el("li", {}, [el("a", { href: telLink(x.telefon), text: text(x.telefon) })]));
     if (text(x.email)) links.appendChild(el("li", {}, [el("a", { href: "mailto:" + text(x.email), text: text(x.email) })]));
     reihen[x.hervorheben === true ? 0 : 1].appendChild(el("article", { class: "karte karte-kontakt" + (x.hervorheben === true ? " karte-kontakt-gross" : "") }, [
+      x.hervorheben === true ? null : kontaktPortraet(x),
       L(x.rolle) ? el("p", { class: "karte-vorzeile", text: L(x.rolle) }) : null,
       el("h3", { text: L(x.name) }),
       links.childNodes.length ? links : null

@@ -162,6 +162,22 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R12.8 | Countdown danach | „Verheiratet seit … Tagen“ in drei Sprachen mit richtiger Mehrzahl | ✅ |
 | R12.9 | Alte Vorschau-Adresse `/vorschau/` | Leitet auf die Startseite weiter (der Link, den Julia hat, funktioniert weiter) | ✅ |
 
+## Runde 13 – Rückmeldung des Paars zur fertigen Seite (05.12.2026)
+
+| # | Punkt | Entscheidung / Umsetzung | Status |
+|---|---|---|---|
+| R13.1 | Sprachwahl im Vollbild | Gewählte Sprache füllt ihr Feld jetzt vollständig (Innenabstand aus dem alten Layout entfernt, auch in Rumänisch). Geprüft bei 1366 und 1920 px in DE/RO/EN | ✅ |
+| R13.2 | Tagesablauf | Kein Festhalten der Leiste beim Scrollen mehr. Auf allen Bildschirmen: seitlich wischen, mit der Maus ziehen, Pfeile oder Pfeiltasten; senkrechtes Scrollen läuft normal weiter. Ersetzt R12.4 (Desktop gepinnt) | ✅ |
+| R13.3 | Bild Trausaal unter dem Tagesablauf | Entfernt (`bilder.zwischen`) | ✅ |
+| R13.4 | Bild über „Unser Standesamt“ (Seeufer mit Hut) | Entfernt, Julia gefällt es nicht. Ersatzfoto offen | ⏳ Paar |
+| R13.5 | Ort-Bild | Ausschnitt so gesetzt, dass Kirche und Moarhof sichtbar sind; Überschrift überdeckt den Hof nicht mehr (Handy: Überschrift unter dem Bild) | ✅ |
+| R13.6 | Hotels | Holiday Inn Express und TRYP by Wyndham entfernt. My Home My Hotel Rosenheim steht vorn mit „35 Zimmer für unsere Gäste reserviert“, Adresse (Am Oberfeld 25, 83026 Rosenheim), Telefon, Website, Route. Adresse/Telefon/Website stammen aus einer Websuche – bitte prüfen. Buchungsformular des Hotels fehlt noch (`formularUrl`) | ⏳ Formular vom Paar |
+| R13.7 | Trauzeugen | Runde Porträts; bis die Fotos da sind, stehen die Anfangsbuchstaben im Kreis (`kontakte[].bild`). Telefon/E-Mail erst nach Absprache mit den Trauzeugen | ⏳ Fotos, Kontaktdaten |
+| R13.8 | Unsere Geschichte | Aufbau bleibt. Station „Zusammengezogen“: neues Bild und neuer Text vom Paar; Textvorschläge im Chat | ⏳ Paar |
+| R13.9 | Texte Tagesablauf | Werden noch angepasst | ⏳ Paar |
+| R13.10 | Gut zu wissen, FAQ | Passen so | ✅ |
+| R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
+
 ## Noch offen
 
 - Stationen und Texte für „Unsere Geschichte“ (Kennenlernen, erstes Treffen, Antrag, Standesamt …) und passende Fotos.
@@ -169,6 +185,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 
 - Welche Hauptgänge gibt es (nach Absprache mit Caterer)?
 - Kontaktdaten der Trauzeugen.
-- Hotelkontingente – Stichwort, Preise, Buchungsfrist, sobald bestätigt; genaue Adresse von MyHotel Rosenheim.
+- My Home My Hotel Rosenheim: Buchungsformular, Preis, Buchungsfrist; Adresse/Telefon/Website gegenprüfen.
+- Porträtfotos der Trauzeugen; Ersatzfoto über „Unser Standesamt“; Bild und Text für „Zusammengezogen“.
 - Save-the-Date-Video als Datei (liegt nicht im Google Drive) → dann Entscheidung mit/ohne Video.
 - Google-OAuth-Schlüssel in der Google Cloud Console löschen (Projekt hochzeit-488212).
