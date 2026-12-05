@@ -367,7 +367,8 @@ window.INHALT = {
     {
       name: "My Home My Hotel Rosenheim",
       adresse: "Am Oberfeld 25, 83026 Rosenheim",
-      entfernung: "",
+      // Fahrzeit zum Moarhof geschätzt (ca. 17 km) – bei Gelegenheit im Routenplaner gegenprüfen.
+      entfernung: { de: "ca. 20 Minuten mit dem Auto", ro: "aprox. 20 de minute cu mașina", en: "approx. 20 minutes by car" },
       karteUrl: "https://www.google.com/maps/search/?api=1&query=My+Home+My+Hotel+Rosenheim+Am+Oberfeld+25",
       url: "https://myhome-myhotel.com/rosenheim/",
       telefon: "+49 8031 617480",
