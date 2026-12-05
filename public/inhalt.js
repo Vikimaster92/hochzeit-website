@@ -539,10 +539,10 @@ window.INHALT = {
   //   stehen die Anfangsbuchstaben im Kreis. "ausschnitt" wie bei Fotos (Gesicht in die Mitte rücken).
   kontakte: [
     { rolle: { de: "Brautpaar", ro: "Mirii", en: "The couple" }, name: "Julia & Viktor", telefon: "", email: "juvizimmermann@gmail.com", hervorheben: true },
-    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp Ghiță", bild: "trauzeuge-philipp", ausschnitt: "", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena Reitzle", bild: "trauzeugin-verena", ausschnitt: "", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena Keller", bild: "trauzeugin-elena", ausschnitt: "", telefon: "", email: "" },
-    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", bild: "trauzeugin-sarah", ausschnitt: "", telefon: "", email: "" }
+    { rolle: { de: "Trauzeuge", ro: "Martor", en: "Best man" }, name: "Philipp Ghiță", bild: "trauzeuge-philipp", ausschnitt: "", telefon: "+49 176 21542228", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Verena Reitzle", bild: "trauzeugin-verena", ausschnitt: "", telefon: "+49 159 04665453", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Elena Keller", bild: "trauzeugin-elena", ausschnitt: "", telefon: "+49 176 84703238", email: "" },
+    { rolle: { de: "Trauzeugin", ro: "Martoră", en: "Maid of honour" }, name: "Sarah Frick", bild: "trauzeugin-sarah", ausschnitt: "", telefon: "+49 159 02161948", email: "" }
   ],
   // Gemeinsamer Hinweis unter der Überschrift „Kontakt“ (leer = ausgeblendet).
   kontakteHinweis: {
