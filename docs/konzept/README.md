@@ -15,3 +15,5 @@ Die Vorschau beginnt mit dem Umschlag. Er ist eine Kopie aus `functions/_lib/log
 Fotos für „Unsere Geschichte“ kommen aus dem Drive-Ordner „Website-Fotos / Unsere Geschichte“ (Dateinamen siehe `docs/grilling.md` R11.17) und werden mit `tools/bilder.py --name geschichte` aufbereitet.
 
 `public/vorschau/index.html` ist eine Kopie dieser Vorschau für die passwortgeschützte Branch-Vorschau (`/vorschau/`), damit das Paar sie mit dem Website-Passwort ansehen kann. Vor dem Zusammenführen nach `main` wieder löschen.
+
+**Stand 05.12.2026:** Konzept 4 samt Runde 11 ist in der echten Website umgesetzt (`public/k4.js`, `public/k4.css`, siehe `docs/grilling.md` Runde 12). Die Dateien hier sind nur noch Referenz; `public/vorschau/` leitet auf die Startseite weiter.

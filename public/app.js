@@ -4,6 +4,7 @@
  * Fristen: einstellungen.js. Hier muss das Brautpaar nichts ändern.
  */
 import { EINSTELLUNGEN } from "/einstellungen.js";
+import * as K4 from "/k4.js";
 
 const INHALT = window.INHALT || {};
 const TEXTE = window.TEXTE || {};
@@ -395,7 +396,9 @@ function countdownTick() {
   const diff = hochzeit.getTime() - jetzt;
   if (diff <= 0) {
     box.hidden = true;
-    vorbei.textContent = berlinTag(new Date(jetzt)) === berlinTag(hochzeit) ? t("hero.heute") : t("hero.vorbei");
+    const amTag = berlinTag(new Date(jetzt)) === berlinTag(hochzeit);
+    const tage = Math.max(1, Math.floor((tagesBeginn(berlinTag(new Date(jetzt))).getTime() - tagesBeginn(berlinTag(hochzeit)).getTime()) / 86400000));
+    vorbei.textContent = amTag ? t("hero.heute") : tn("hero.seit", tage) + " " + t("hero.vorbei");
     vorbei.hidden = false;
     return false;
   }
@@ -709,7 +712,7 @@ function renderKontakte() {
 }
 
 // Reihenfolge wie in index.html (für den Wechsel der Hintergrundtöne)
-const ABSCHNITTE = ["galerie", "ablauf", "orte", "hotels", "infos", "faq", "fotos", "kontakt", "rueckmeldung", "video"];
+const ABSCHNITTE = ["geschichte", "ablauf", "orte", "hotels", "infos", "faq", "kontakt", "galerie", "fotos", "rueckmeldung", "video"];
 // Töne reihum (Elfenbein → Salbei → Creme), damit benachbarte Abschnitte sich immer unterscheiden.
 const TOENE = ["ton-elfenbein", "ton-salbei", "ton-creme"];
 let sichtbar = { rueckmeldung: true, video: false };
@@ -717,6 +720,7 @@ let sichtbar = { rueckmeldung: true, video: false };
 function renderAbschnitte() {
   renderBegruessung();
   sichtbar = {
+    geschichte: K4.hatGeschichte(INHALT),
     galerie: renderGalerie(),
     ablauf: renderAblauf(),
     orte: renderOrte(),
@@ -1159,6 +1163,8 @@ const GANG_ICONS = {
   kinder: ["M12 3.5l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"]
 };
 function gangIcon(id) {
+  const teller = K4.tellerElement(id);
+  if (teller) return el("span", { class: "gang-icon gang-teller", "aria-hidden": "true" }, [teller]);
   const pfade = GANG_ICONS[id];
   if (!pfade) return null;
   const NS = "http://www.w3.org/2000/svg";
@@ -1641,6 +1647,7 @@ function rsvpRahmenRendern() {
   if (m === "nurLesen") lesenRendern();
   if (m === "danke") dankeRendern();
   personenAktualisieren();
+  K4.status(k4Kontext);
 }
 
 function modusSetzen(m) {
@@ -1958,6 +1965,16 @@ function initRsvp() {
    Start
    ========================================================= */
 
+/* Brücke zu k4.js (Aufbau Konzept 4: Kranz, Kacheln, Geschichte, Zeitleiste, Pille). */
+const k4Kontext = {
+  INHALT, ST, t, tn, L, text, el, $, bildUrl, tagText, fristen, fotoStatus, anzeigeJetzt, berlinTag, datumLang, datumMittel,
+  sprache: () => sprache,
+  hochzeit: () => hochzeit,
+  sichtbar: () => sichtbar,
+  modus: () => zustand.modus,
+  hatRueckmeldung: () => !!(aktuelleId || speicherLesen())
+};
+
 function allesRendern() {
   texteAnwenden(document);
   zeigen($("entwurf-band"), INHALT.entwurf === true);
@@ -1968,6 +1985,7 @@ function allesRendern() {
   renderAbschnitte();
   renderBilderTexte();
   if (form) rsvpTexteRendern();
+  K4.rendern(k4Kontext);
 }
 
 function start() {
@@ -1980,6 +1998,7 @@ function start() {
   startCountdown();
   initNavigation();
   initSprachwahl();
+  K4.init(k4Kontext);
 }
 
 start();

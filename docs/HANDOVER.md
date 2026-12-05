@@ -1,6 +1,6 @@
 # Handover – Hochzeitswebsite Julia & Viktor
 
-Stand: 29.11.2026, Abend. Für eine neue Unterhaltung: Dieses Dokument zuerst lesen, Details in den verlinkten Dateien nachschlagen statt hier zu wiederholen.
+Stand: 05.12.2026. Für eine neue Unterhaltung: Dieses Dokument zuerst lesen, Details in den verlinkten Dateien nachschlagen statt hier zu wiederholen.
 
 **Arbeitsbranch: `design-v2`** (enthält alles von `main` plus die Überarbeitung). `main` = Live-Seite.
 
@@ -15,18 +15,15 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite: Rückmeldeformul
 - Trauzeugen: Philipp Ghiță (ț U+021B, ă U+0103), Verena Reitzle, Elena Keller, Sarah Frick – Programmbeiträge laufen direkt über sie (nicht über die Website)
 - Hotels: Hofwirt (Marktplatz 5, 83115 Neubeuern, ca. 7 Min.), Ariadne (Kirchenweg 38, 83026 Rosenheim), Holiday Inn Express (Gießereistraße 2, 83022 Rosenheim), TRYP by Wyndham (Brixstraße 3, 83022 Rosenheim, ca. 22 Min.), MyHotel (Rosenheim, Adresse unbestätigt). Nicht: Hotel zur Post (ausgebucht), Moarhof.
 
-## 2. Gewählter Aufbau (ADR 0005) – nächster großer Schritt
+## 2. Aufbau (ADR 0005, Runde 11 und 12) – umgesetzt
 
-**Konzept 4 „Mischung“ mit Animationsstufe „dezent“**, gewählt anhand der klickbaren Demo **`docs/konzept/hochzeit-konzepte.html`** (im Browser öffnen, `#k4-dezent`; Beschreibung in `docs/konzept/README.md`). Kurz:
+**Konzept 4 „Mischung“ im Glas-Look ist in der echten Website umgesetzt** (Branch `claude/great-newton-7uul0t`, noch nicht auf `main`). Entscheidungen: `docs/grilling.md` Runde 11 (Details) und Runde 12 (Umsetzung).
 
-1. **Startbereich**: Monogramm „J & V“ mit Kranz, „Wir heiraten“, Namen groß, Datum, Ort, Countdown (zählt beim ersten Anzeigen hoch), darunter überlappendes Hauptfoto.
-2. **Kachel-Menü „Wohin möchtet ihr?“**: Icon-Kacheln je Bereich (Ablauf, Ort, Hotels, Infos, Trauzeugen, Fotos), Rückmeldung als hervorgehobene breite Kachel. Tipp → sanftes Scrollen zum Kapitel + kurze Ankunfts-Animation (Überschrift gleitet herein, Ornament zeichnet sich neu).
-3. **Klebende Kapitel-Leiste** (Chips) unter der Hauptnavigation, aktives Kapitel markiert.
-4. **Kapitel** (bildschirmfüllend, abwechselnd getönte Flächen): Tagesablauf als **waagrechte Zeitleiste** (Desktop: gepinnt, läuft beim vertikalen Scrollen seitwärts, mit Fortschrittslinie; Handy: Wisch-Karussell mit Punkten/Pfeilen) · Ort mit großem, sanft parallaxem Landschaftsbild und Karte darüber · Hotels · Infos (Dresscode/Geschenke mit großen Zeichnungen) · Trauzeugen · Fotos als sich auffächernde Polaroid-Galerie · Rückmelde-Kapitel · Video ganz unten · Fußzeile.
-5. **Schwebende Pille „Zurückmelden“** unten rechts, sobald man scrollt (verschwindet im Rückmelde-Kapitel).
-6. Bewegung „dezent“: Einblenden beim Scrollen, leichte Parallax, Ornamente zeichnen sich – nur `transform`/`opacity`, CSS scroll-driven animations mit IntersectionObserver-Fallback, keine Bibliothek. `prefers-reduced-motion` → nur kurze Überblendungen.
-
-**Umsetzung**: auf `design-v2` (oder neuem Branch `design-v3` von `design-v2`) die bestehende Seite (`public/index.html`, `public/app.js`, `public/styles.css`) auf diesen Aufbau umbauen. Inhalte kommen weiter aus `public/inhalt.js`/`texte.js` (DE/RO/EN), Design-Tokens aus `styles.css` `:root` (siehe unten). Server, Login, API, Datenmodell bleiben unverändert. Danach dem Paar die Vorschau zeigen (`https://<branch>.hochzeit-website-2uf.pages.dev`, gleiches Passwort), Korrekturen, dann merge nach `main`.
+- **Dateien**: `public/k4.js` (Kranz, Kachel-Menü, „Unsere Geschichte“, Zeitleiste, gemalte Teller, Pille, Kalender) und `public/k4.css` (Glas-Look, eine Leiste) bauen auf `index.html` / `app.js` / `styles.css` auf. `app.js` ruft `K4.init()` einmal und `K4.rendern()` nach jedem Sprachwechsel auf.
+- **Kapitel**: Start (Kranz wächst, Countdown, „Termin speichern“, Foto im Bogen) · Kachel-Menü · Unsere Geschichte (Wisch-Karten oder Liste) · Tagesablauf (Desktop gepinnt seitwärts, Handy Wischen) · Der Ort · Übernachten · Gut zu wissen + FAQ · Trauzeugen & Kontakt · Fotos (Polaroids) · Rückmeldung (Knopf öffnet das Formular) · Video.
+- **Inhalte pflegen**: alles in `public/inhalt.js` (`geschichte`, `ablauf` mit `bild`/`effekt`, `hotels`, `kontakte` …), Oberflächentexte in `public/texte.js` (Gruppe `k4`), Hauptgänge in `public/einstellungen.js`. Fotos über `tools/bilder.py`.
+- **Prüfen**: `npm test` (88 grün). Oberfläche lokal mit einem statischen Server auf `public/` plus Playwright; `npm run dev` braucht `npm install` (wrangler).
+- **Vorschau für das Paar**: `https://claude-great-newton-7uul0t.hochzeit-website-2uf.pages.dev/` (eigener Umschlag-Login, Passwort der Vorschau-Umgebung).
 
 ## 3. Gestaltung (verbindlich)
 
@@ -52,12 +49,12 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite: Rückmeldeformul
 
 ## 5. Danach (Reihenfolge)
 
-1. Konzept 4 umsetzen (siehe 2.), Vorschau zeigen, Korrekturen, merge nach `main`.
-2. **Google-Tabelle anbinden** (README → „1. Google-Tabelle + Apps Script“, erst auf Kopie). Danach Secrets `APPS_SCRIPT_URL` + `APPS_SCRIPT_TOKEN`, Deploy, Test-Rückmeldung; Prüfadresse `GET /api/status` (zeigt nur ja/nein) danach entfernen (`functions/api/status.js` + Zeile in `functions/_middleware.js`).
-3. **`www.hochzeit-zimmermann.de`** verbinden (`docs/anleitung-domain-hetzner.md`, Schritt E: erst Cloudflare → Custom domains, dann Hetzner `CNAME www → hochzeit-website-2uf.pages.dev.`).
+1. Paar sieht die Vorschau durch → Korrekturen → Branch nach `main` zusammenführen (erst dann ist es live; damit kommen auch die Schutz-Kopfzeilen und die Bremse gegen Passwort-Raten auf die Live-Seite).
+2. **Google-Tabelle anbinden** (README → „1. Google-Tabelle + Apps Script“, erst auf Kopie). Danach Secrets `APPS_SCRIPT_URL` + `APPS_SCRIPT_TOKEN` (Production **und** Preview), Deploy, Test-Rückmeldung; Prüfadresse `GET /api/status` danach entfernen (`functions/api/status.js` + Zeile in `functions/_middleware.js`).
+3. **`www.hochzeit-zimmermann.de`** verbinden (`docs/anleitung-domain-hetzner.md`, Schritt E).
 4. Weiterleitung ohne www in Coolify (`deploy/weiterleitung/README.md`).
-5. Offen (`docs/grilling.md` Runde 10 + „Noch offen“): Titelbild, Wasserzeichen im Landschaftsfoto, FAQ „Wie kommen wir zum Moarhof?“, Palette/Siegel final, Hauptgänge (`public/einstellungen.js`), Trauzeugen-Kontakte, Hotelkontingente, Video-Datei (`public/media/`), Fotoalbum-Link (`inhalt.js` → `fotos.link`).
-6. Vor Versand: echtes Gästepasswort als `SITE_PASSWORD` + Deploy, `entwurf: false`, Google-OAuth-Schlüssel des Dashboard-Projekts erneuern.
+5. Offene Inhalte (`docs/grilling.md` → „Noch offen“): Hotelkontingente, Kontaktdaten der Trauzeugen, echte Gerichte vom Caterer (dann Teller in `k4.js` anpassen), Foto Eröffnungstanz, Fotos `1-match` / `4-wohnung` (optional, sonst bleiben die Szenen), Video-Datei, Fotoalbum-Link, Bildnachweis für die drei Tagesablauf-Fotos (Sektempfang, Tenne, Abendessen: Quelle klären), Titelbild/Wasserzeichen/FAQ „Wie kommen wir zum Moarhof?“ aus Runde 10.
+6. Vor Versand: echtes Gästepasswort als `SITE_PASSWORD` (lang, nicht das Beispiel aus `.dev.vars.example`) + Deploy, `entwurf: false`, Google-OAuth-Schlüssel des Dashboard-Projekts erneuern.
 
 ## 6. Arbeitsweise, die sich bewährt hat
 

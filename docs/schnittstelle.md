@@ -213,3 +213,10 @@ Designrichtung „A hell“, überarbeitet in `design-v2` (Feedback „zu weiß,
 - Fließtext: System-Sans (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`).
 - Keine eingebetteten Karten oder externen Skripte (DSGVO); nur Links zu Karten.
 - Fotos: weißer Abstand + feine Goldlinie, Ladefläche `--bild-platz`; Lightbox hell (`--lightbox-bg`), keine externe Bibliothek.
+
+## Inhalte für Konzept 4 (`public/inhalt.js`)
+
+- `geschichte`: Liste der Stationen für „Unsere Geschichte“. Je Station `jahr`, `titel`, `text` (jeweils `{ de, ro, en }`) und entweder `bild` (Dateistamm, dazu `alt`, optional `ausschnitt` und `funkeln: [x, y]` mit Werten 0–1) oder `szene` (`"match"` | `"wohnung"`). Leere Liste blendet das Kapitel und seine Kachel aus.
+- `ablauf[]`: zusätzlich optional `bild`, `bildAlt`, `ausschnitt`, `effekt` (`"lichter"` | `"glanz"`) oder `szene: "nacht"`. Ohne Foto erscheint die Zeichnung zu `icon`.
+- Oberflächentexte dazu stehen in `public/texte.js` unter `k4` (alle drei Sprachen mit denselben Schlüsseln, geprüft in `tests/backend/inhalt.test.mjs`).
+- Im Browser wird nur die Kennung der eigenen Rückmeldung gemerkt (`localStorage`, Schlüssel `hz_rsvp_id`, wie bisher); daraus entstehen „Eure Rückmeldung ist da“ auf Kachel und Pille.

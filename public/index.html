@@ -11,12 +11,16 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/k4.css">
   <link rel="modulepreload" href="/einstellungen.js">
+  <link rel="modulepreload" href="/k4.js">
   <script src="/texte.js" defer></script>
   <script src="/inhalt.js" defer></script>
   <script src="/app.js" type="module"></script>
 </head>
-<body>
+<body class="k4">
+  <!-- Weiches Licht hinter den Glasflächen (Konzept 4, siehe k4.css) -->
+  <div class="k4-licht" aria-hidden="true"></div>
   <!-- Ornamente (Gold: Linie/Raute, Salbei: Blätter) – Farben aus styles.css -->
   <svg class="svg-defs" aria-hidden="true" focusable="false">
     <defs>
@@ -82,15 +86,15 @@
       </div>
       <nav class="hauptnavigation" id="hauptnavigation" data-ta="aria-label:nav.label" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="#start" data-nav="start" data-t="nav.start">Start</a></li>
-          <li hidden><a href="#galerie" data-nav="galerie" data-t="nav.galerie">Galerie</a></li>
-          <li><a href="#ablauf" data-nav="ablauf" data-t="nav.ablauf">Ablauf</a></li>
-          <li><a href="#orte" data-nav="orte" data-t="nav.orte">Ort</a></li>
-          <li><a href="#hotels" data-nav="hotels" data-t="nav.hotels">Hotels</a></li>
-          <li><a href="#infos" data-nav="infos" data-t="nav.infos">Infos</a></li>
-          <li><a href="#faq" data-nav="faq" data-t="nav.faq">FAQ</a></li>
+          <li><a href="#geschichte" data-nav="geschichte" data-t="nav.geschichte">Unsere Geschichte</a></li>
+          <li><a href="#ablauf" data-nav="ablauf" data-t="nav.ablauf">Tagesablauf</a></li>
+          <li><a href="#orte" data-nav="orte" data-t="nav.orte">Der Ort</a></li>
+          <li><a href="#hotels" data-nav="hotels" data-t="nav.hotels">Übernachten</a></li>
+          <li><a href="#infos" data-nav="infos" data-t="nav.infos">Gut zu wissen</a></li>
+          <li hidden><a href="#faq" data-nav="faq" data-t="nav.faq">FAQ</a></li>
+          <li><a href="#kontakt" data-nav="kontakt" data-t="nav.kontakt">Trauzeugen</a></li>
+          <li hidden><a href="#galerie" data-nav="galerie" data-t="nav.galerie">Fotos</a></li>
           <li><a href="#fotos" data-nav="fotos" data-t="nav.fotos">Fotos</a></li>
-          <li><a href="#kontakt" data-nav="kontakt" data-t="nav.kontakt">Kontakt</a></li>
           <li hidden><a href="#video" data-nav="video" data-t="nav.video">Video</a></li>
           <li><a href="#rueckmeldung" data-nav="rueckmeldung" class="nav-cta" data-t="nav.rueckmeldung">Rückmeldung</a></li>
         </ul>
@@ -114,6 +118,7 @@
           <svg class="hero-ecke hero-ecke-ur" aria-hidden="true" focusable="false"><use href="#zweig"/></svg>
           <figure class="hero-bild" id="hero-bild" hidden></figure>
           <div class="hero-text">
+          <svg class="k4-kranz k4-fl" id="k4-kranz" viewBox="-165 -165 330 330" role="img" focusable="false"></svg>
           <svg class="hero-wappen" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
             <circle class="wappen-ring" cx="50" cy="50" r="48" stroke-width="1"/>
             <circle class="wappen-ring" cx="50" cy="50" r="43" stroke-width=".6"/>
@@ -140,10 +145,12 @@
           </div>
           <p class="countdown-vorbei" id="countdown-vorbei" hidden></p>
           <div class="hero-aktionen">
+            <button type="button" class="button button-sekundaer k4-kalender" id="k4-kalender"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><span data-t="k4.kalender">Termin speichern</span></button>
             <a class="button button-gold hero-fotos" id="hero-fotos" href="#fotos" target="_blank" rel="noopener noreferrer" hidden><span data-t="fotos.button">Fotos hochladen &amp; ansehen</span><span class="visually-hidden" data-t="allgemein.neuerTab"></span></a>
             <a class="button button-primary hero-cta" id="hero-cta" href="#rueckmeldung" data-t="hero.cta">Jetzt zurückmelden</a>
             <a class="button button-sekundaer hero-ablauf" id="hero-ablauf" href="#ablauf" data-t="nav.ablauf">Ablauf</a>
           </div>
+          <p class="visually-hidden" id="k4-kalender-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -157,20 +164,37 @@
       <div class="container schmal" id="begruessung-text"></div>
     </section>
 
-    <section class="abschnitt" id="galerie" aria-labelledby="galerie-titel" hidden>
-      <div class="deko" aria-hidden="true">
-        <svg class="deko-zweig deko-ecke-lo" focusable="false"><use href="#olivenzweig"/></svg>
-        <svg class="deko-zweig deko-ecke-ru" focusable="false"><use href="#eukalyptus"/></svg>
-      </div>
+    <!-- Kachel-Menü „Wohin möchtet ihr?“ (Kacheln baut k4.js aus den sichtbaren Kapiteln) -->
+    <section class="k4-menue" id="menue" aria-labelledby="menue-titel">
       <div class="container">
         <header class="abschnitt-kopf">
-          <p class="abschnitt-vorzeile" data-t="abschnitt.galerieVor">In Bildern</p>
-          <h2 id="galerie-titel">Galerie</h2>
+          <p class="abschnitt-vorzeile" data-t="k4.menueVor">Alles auf einen Blick</p>
+          <h2 id="menue-titel" data-t="k4.menue">Wohin möchtet ihr?</h2>
+        </header>
+        <nav class="k4-kacheln" id="k4-kacheln" aria-labelledby="menue-titel"></nav>
+      </div>
+    </section>
+
+    <!-- Unsere Geschichte: Karten zum Wischen (inhalt.js → geschichte), wahlweise als Liste -->
+    <section class="abschnitt" id="geschichte" aria-labelledby="geschichte-titel" hidden>
+      <div class="container">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="k4.geschichteVor">Seit einem Wisch nach rechts</p>
+          <h2 id="geschichte-titel" data-t="k4.geschichte">Unsere Geschichte</h2>
           <svg class="ornament zier" viewBox="0 0 260 24" aria-hidden="true" focusable="false"><use href="#zier"/></svg>
         </header>
-        <p class="abschnitt-hinweis galerie-text" id="galerie-text" hidden></p>
-        <ul class="galerie-raster" id="galerie-liste"></ul>
-        <p class="galerie-nachweis" id="galerie-nachweis" hidden></p>
+        <p class="abschnitt-hinweis" data-t="k4.geschichteText"></p>
+        <div class="k4-stapelwrap" id="k4-stapelwrap">
+          <div class="k4-stapel" id="k4-stapel" tabindex="0" role="group" data-ta="aria-label:k4.stapelLabel"></div>
+          <div class="k4-tasten">
+            <button type="button" class="k4-rund k4-nein" id="k4-nein" data-ta="aria-label:k4.weiter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" class="k4-rund k4-ja" id="k4-ja" data-ta="aria-label:k4.gefaellt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="k4-punkte" id="k4-punkte" aria-hidden="true"></div>
+          <p class="k4-klein" data-t="k4.spass"></p>
+        </div>
+        <ol class="k4-liste" id="k4-liste" hidden></ol>
+        <p class="k4-mitte"><button type="button" class="button button-sekundaer" id="k4-ansicht"></button></p>
       </div>
     </section>
 
@@ -186,6 +210,20 @@
           <svg class="ornament zier" viewBox="0 0 260 24" aria-hidden="true" focusable="false"><use href="#zier"/></svg>
         </header>
         <ol class="zeitstrahl" id="ablauf-liste"></ol>
+        <p class="k4-bandhinweis" id="k4-bandhinweis"></p>
+      </div>
+      <div class="k4-pinraum" id="k4-pinraum">
+        <div class="k4-pin" id="k4-pin">
+          <div class="k4-wehen" id="k4-wehen">
+            <div class="k4-band" id="k4-band" tabindex="0" role="group" data-ta="aria-label:k4.bandLabel"></div>
+          </div>
+          <div class="k4-bandfuss">
+            <button type="button" class="k4-pfeil" id="k4-band-zurueck" data-ta="aria-label:k4.bandZurueck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+            <div class="k4-bandpunkte" id="k4-bandpunkte" aria-hidden="true"></div>
+            <div class="k4-fortschritt" aria-hidden="true"><i id="k4-fortschritt"></i></div>
+            <button type="button" class="k4-pfeil" id="k4-band-weiter" data-ta="aria-label:k4.bandWeiter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -249,20 +287,6 @@
       </div>
     </section>
 
-    <section class="abschnitt" id="fotos" aria-labelledby="fotos-titel" hidden>
-      <div class="deko" aria-hidden="true">
-        <svg class="deko-zweig deko-ecke-lu" focusable="false"><use href="#olivenzweig"/></svg>
-      </div>
-      <div class="container schmal">
-        <header class="abschnitt-kopf">
-          <p class="abschnitt-vorzeile" data-t="abschnitt.fotosVor">Erinnerungen</p>
-          <h2 id="fotos-titel" data-t="abschnitt.fotos">Fotos</h2>
-          <svg class="ornament zier" viewBox="0 0 260 24" aria-hidden="true" focusable="false"><use href="#zier"/></svg>
-        </header>
-        <div class="fotos-inhalt" id="fotos-inhalt"></div>
-      </div>
-    </section>
-
     <section class="abschnitt" id="kontakt" aria-labelledby="kontakt-titel" hidden>
       <div class="deko" aria-hidden="true">
         <svg class="deko-zweig deko-ecke-lo" focusable="false"><use href="#olivenzweig"/></svg>
@@ -276,6 +300,37 @@
         </header>
         <p class="abschnitt-hinweis" id="kontakt-hinweis" hidden></p>
         <div class="kontakt-raster" id="kontakt-liste"></div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="galerie" aria-labelledby="galerie-titel" hidden>
+      <div class="deko" aria-hidden="true">
+        <svg class="deko-zweig deko-ecke-lo" focusable="false"><use href="#olivenzweig"/></svg>
+        <svg class="deko-zweig deko-ecke-ru" focusable="false"><use href="#eukalyptus"/></svg>
+      </div>
+      <div class="container">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.galerieVor">In Bildern</p>
+          <h2 id="galerie-titel">Galerie</h2>
+          <svg class="ornament zier" viewBox="0 0 260 24" aria-hidden="true" focusable="false"><use href="#zier"/></svg>
+        </header>
+        <p class="abschnitt-hinweis galerie-text" id="galerie-text" hidden></p>
+        <ul class="galerie-raster" id="galerie-liste"></ul>
+        <p class="galerie-nachweis" id="galerie-nachweis" hidden></p>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="fotos" aria-labelledby="fotos-titel" hidden>
+      <div class="deko" aria-hidden="true">
+        <svg class="deko-zweig deko-ecke-lu" focusable="false"><use href="#olivenzweig"/></svg>
+      </div>
+      <div class="container schmal">
+        <header class="abschnitt-kopf">
+          <p class="abschnitt-vorzeile" data-t="abschnitt.fotosVor">Erinnerungen</p>
+          <h2 id="fotos-titel" data-t="abschnitt.fotos">Fotos</h2>
+          <svg class="ornament zier" viewBox="0 0 260 24" aria-hidden="true" focusable="false"><use href="#zier"/></svg>
+        </header>
+        <div class="fotos-inhalt" id="fotos-inhalt"></div>
       </div>
     </section>
 
@@ -313,6 +368,8 @@
             <span lang="ro">Pentru formularul de confirmare este nevoie de JavaScript.</span><br>
             <span lang="en">The RSVP form requires JavaScript.</span></p>
         </noscript>
+
+        <p class="k4-mitte k4-rsvp-auf" id="k4-rsvp-auf-zeile" hidden><button type="button" class="button button-primary button-gross" id="k4-rsvp-auf"></button></p>
 
         <form class="rsvp-form" id="rsvp-form" novalidate hidden>
           <div class="fehler-zusammenfassung" id="fehler-zusammenfassung" tabindex="-1" role="alert" hidden></div>
@@ -425,6 +482,9 @@
       </div>
     </section>
   </main>
+
+  <!-- Schwebende Pille „Zurückmelden“ (k4.js blendet sie ein und im Rückmelde-Kapitel aus) -->
+  <a class="k4-pille" id="k4-pille" href="#rueckmeldung" hidden></a>
 
   <footer class="site-footer">
     <div class="container">

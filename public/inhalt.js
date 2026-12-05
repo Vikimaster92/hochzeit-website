@@ -135,16 +135,103 @@ window.INHALT = {
         "Please let us know via the form below whether you can make it."
   },
 
+  // „Unsere Geschichte“ – Karten zum Durchwischen (direkt nach der Startansicht).
+  // Reihenfolge = Reihenfolge der Karten. Leere Liste [] = der Abschnitt verschwindet.
+  // Je Station: "jahr" (kleine Zeile), "titel", "text" und ENTWEDER
+  //   bild:  Dateistamm in public/bilder/ (mit "alt" = Bildbeschreibung, optional "ausschnitt" wie bei Fotos,
+  //          optional "funkeln": [x, y] = Punkt im Foto von 0 bis 1, auf dem ein Lichtstern blinkt), ODER
+  //   szene: gezeichnete, bewegte Szene – "match" (Handy mit Match) oder "wohnung" (Zimmer mit Umzugskartons).
+  // Fotos kommen aus dem Drive-Ordner „Website-Fotos / Unsere Geschichte“ und werden mit tools/bilder.py aufbereitet.
+  geschichte: [
+    {
+      jahr: { de: "Corona-Zeit", ro: "În pandemie", en: "During lockdown" },
+      titel: { de: "Der Wisch nach rechts", ro: "Swipe la dreapta", en: "The swipe right" },
+      text: {
+        de: "Alles hatte geschlossen, also wurde gewischt. Zwei Daumen nach rechts, ein Match.",
+        ro: "Totul era închis, așa că am dat swipe. Două degete spre dreapta și un match.",
+        en: "Everything was closed, so we swiped. Two thumbs to the right, one match."
+      },
+      szene: "match"
+    },
+    {
+      jahr: { de: "Schloss Nymphenburg", ro: "Palatul Nymphenburg", en: "Nymphenburg Palace" },
+      titel: { de: "Das erste Date", ro: "Prima întâlnire", en: "The first date" },
+      text: {
+        de: "Unser erstes Treffen: ein Spaziergang am Schloss Nymphenburg.",
+        ro: "Prima noastră întâlnire: o plimbare la Palatul Nymphenburg.",
+        en: "Our first meeting: a walk at Nymphenburg Palace."
+      },
+      bild: "geschichte-2-erstes-date", ausschnitt: "50% 30%",
+      alt: {
+        de: "Julia und Viktor lachen in die Kamera, im Hintergrund Schloss Nymphenburg",
+        ro: "Julia și Viktor zâmbesc spre cameră, în fundal Palatul Nymphenburg",
+        en: "Julia and Viktor smiling at the camera with Nymphenburg Palace behind them"
+      }
+    },
+    {
+      jahr: { de: "Zu dritt", ro: "În trei", en: "Three of us" },
+      titel: { de: "Mala zieht ein", ro: "Mala se mută la noi", en: "Mala moves in" },
+      text: {
+        de: "Aus zwei werden drei: Mala kommt zu uns.",
+        ro: "Din doi devenim trei: Mala vine la noi.",
+        en: "Two become three: Mala joins us."
+      },
+      bild: "geschichte-3-mala", ausschnitt: "50% 40%",
+      alt: { de: "Mala als Welpe im Gras", ro: "Mala, pui, în iarbă", en: "Mala as a puppy in the grass" }
+    },
+    {
+      jahr: { de: "Zusammengezogen", ro: "Ne-am mutat împreună", en: "Moving in" },
+      titel: { de: "Die erste gemeinsame Wohnung", ro: "Prima noastră locuință împreună", en: "Our first home together" },
+      text: {
+        de: "Zwei Haushalte, ein Zuhause.",
+        ro: "Două gospodării, o singură casă.",
+        en: "Two households, one home."
+      },
+      szene: "wohnung"
+    },
+    {
+      jahr: { de: "Portofino", ro: "Portofino", en: "Portofino" },
+      titel: { de: "Die eine Frage", ro: "Marea întrebare", en: "The big question" },
+      text: {
+        de: "Am Meer in Portofino. Die Antwort war Ja.",
+        ro: "La mare, în Portofino. Răspunsul a fost Da.",
+        en: "By the sea in Portofino. The answer was yes."
+      },
+      bild: "geschichte-5-antrag", ausschnitt: "50% 100%", funkeln: [0.479, 0.776],
+      alt: {
+        de: "Julias Hand mit dem Verlobungsring auf Viktors Hand, dahinter das Meer",
+        ro: "Mâna Juliei cu inelul de logodnă pe mâna lui Viktor, în spate marea",
+        en: "Julia's hand with the engagement ring resting on Viktor's hand, the sea behind"
+      }
+    },
+    {
+      jahr: { de: "Standesamt", ro: "Cununia civilă", en: "Civil ceremony" },
+      titel: { de: "Ja gesagt", ro: "Am spus Da", en: "We said yes" },
+      text: {
+        de: "Am See, mit Mala und Hut. Offiziell sind wir es also schon.",
+        ro: "La lac, cu Mala și cu pălărie. Oficial, suntem deja căsătoriți.",
+        en: "By the lake, with Mala and a hat. Officially, we already are."
+      },
+      bild: "kuss-see",
+      alt: { de: "Ein Kuss am See, im Hintergrund die Berge", ro: "Un sărut la lac, cu munții în fundal", en: "A kiss by the lake with the mountains behind them" }
+    }
+  ],
+
   // Tagesablauf. Reihenfolge = Reihenfolge auf der Seite.
   // "zeit" ist eine Uhrzeit ("14:00") oder ein Text in drei Sprachen (z. B. „Später am Abend“).
   // "ort" und "beschreibung" dürfen leer bleiben ("").
   // hervorheben: true → der Punkt wird etwas größer dargestellt (für die Höhepunkte des Tages).
   // "icon" = kleine Zeichnung im Kreis: "ankunft", "trauung", "sekt", "torte", "platz", "essen",
   //   "tanz", "snack", "ende" (leer oder unbekannt = Raute statt Zeichnung).
+  // "bild" (optional) = Foto der Station (Dateistamm in public/bilder/), dazu "bildAlt" (Beschreibung),
+  //   "ausschnitt" (wie bei Fotos) und "effekt": "lichter" (funkelnde Lichter) oder "glanz" (Glanzpunkte).
+  //   Ohne Foto: szene: "nacht" (gezeichneter Sternenhimmel) oder nichts (dann große Zeichnung).
   ablauf: [
     {
       zeit: "13:30",
       icon: "ankunft",
+      bild: "moarhof-scheune", ausschnitt: "50% 60%",
+      bildAlt: { de: "Die Hofscheune des Moarhofs von außen", ro: "Hambarul de la Moarhof văzut din exterior", en: "The Moarhof barn from outside" },
       titel: { de: "Ankunft der Gäste", ro: "Sosirea invitaților", en: "Guests arrive" },
       ort: "Moarhof Samerberg",
       beschreibung: ""
@@ -152,6 +239,8 @@ window.INHALT = {
     {
       zeit: "14:00",
       icon: "trauung",
+      bild: "moarhof-trauplatz",
+      bildAlt: { de: "Der Trauplatz unter dem Apfelbaum", ro: "Locul ceremoniei, sub măr", en: "The ceremony spot under the apple tree" },
       titel: { de: "Freie Trauung", ro: "Ceremonia de cununie", en: "Wedding ceremony" },
       ort: "",
       beschreibung: "",
@@ -160,6 +249,8 @@ window.INHALT = {
     {
       zeit: "15:00",
       icon: "sekt",
+      bild: "moarhof-sektempfang-glaeser", ausschnitt: "50% 78%", effekt: "glanz",
+      bildAlt: { de: "Gefüllte Gläser auf einem weißen Tisch im Garten, dahinter Sonnenschirme und gedeckte Tische", ro: "Pahare pline pe o masă albă în grădină, în spate umbrele și mese aranjate", en: "Filled glasses on a white table in the garden, with parasols and laid tables behind" },
       titel: { de: "Sektempfang", ro: "Cocktail de bun venit", en: "Drinks reception" },
       ort: "",
       beschreibung: ""
@@ -167,6 +258,8 @@ window.INHALT = {
     {
       zeit: "16:00",
       icon: "torte",
+      bild: "moarhof-torte",
+      bildAlt: { de: "Eine Hochzeitstorte mit Früchten", ro: "Un tort de nuntă cu fructe", en: "A wedding cake decorated with fruit" },
       titel: { de: "Anschnitt der Hochzeitstorte", ro: "Tăierea tortului de nuntă", en: "Cutting the wedding cake" },
       ort: "",
       beschreibung: { de: "Mit Kaffee & Kuchen.", ro: "Cu cafea și prăjituri.", en: "With coffee and cake." }
@@ -174,6 +267,8 @@ window.INHALT = {
     {
       zeit: "18:00",
       icon: "platz",
+      bild: "moarhof-tenne-tafel", ausschnitt: "60% 62%",
+      bildAlt: { de: "Lange gedeckte Tafel in der Tenne mit Eukalyptus und Trockenblumen", ro: "Masă lungă aranjată în șură, cu eucalipt și flori uscate", en: "A long laid table in the threshing hall with eucalyptus and dried flowers" },
       titel: { de: "Platz nehmen zum Abendessen", ro: "Așezarea la mese", en: "Taking our seats for dinner" },
       ort: "",
       beschreibung: ""
@@ -181,6 +276,8 @@ window.INHALT = {
     {
       zeit: "18:30",
       icon: "essen",
+      bild: "moarhof-abendessen-kerzen", ausschnitt: "50% 45%", effekt: "lichter",
+      bildAlt: { de: "Gedeckter Tisch bei Kerzenschein, darüber Lichterketten", ro: "Masă aranjată la lumina lumânărilor, deasupra ghirlande luminoase", en: "A laid table by candlelight with fairy lights above" },
       titel: { de: "Abendessen", ro: "Cina", en: "Dinner" },
       ort: "",
       beschreibung: ""
@@ -188,6 +285,8 @@ window.INHALT = {
     {
       zeit: "21:00",
       icon: "tanz",
+      bild: "moarhof-tenne-abend",
+      bildAlt: { de: "Die Tenne am Abend in farbigem Licht", ro: "Șura seara, în lumină colorată", en: "The threshing hall in the evening, bathed in coloured light" },
       titel: { de: "Eröffnungstanz & Party", ro: "Dansul mirilor și petrecerea", en: "First dance & party" },
       ort: "",
       beschreibung: {
@@ -207,6 +306,7 @@ window.INHALT = {
     {
       zeit: "02:00",
       icon: "ende",
+      szene: "nacht",
       titel: { de: "Ende der Feier", ro: "Încheierea petrecerii", en: "End of the celebration" },
       ort: "",
       beschreibung: ""
