@@ -383,7 +383,7 @@ window.INHALT = {
       adresse: "Am Oberfeld 25, 83026 Rosenheim",
       entfernung: "",
       karteUrl: "https://www.google.com/maps/search/?api=1&query=My+Home+My+Hotel+Rosenheim+Am+Oberfeld+25",
-      url: "https://www.myhome-myhotel.com/",
+      url: "https://myhome-myhotel.com/rosenheim/",
       telefon: "+49 8031 617480",
       // "kontingent" = Zusage des Hotels (erscheint hervorgehoben oben auf der Karte, Karte steht dann vorn).
       kontingent: {
