@@ -180,6 +180,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.13 | Hotel Hofwirt | Aus der Mail des Hotels vom 17.11.2026 (optionale Reservierung): 8 Doppelzimmer 11.–13.06.2027, 260–288 € für beide Nächte, Zahlung vor Ort, Check-in 15 Uhr, Check-out 10 Uhr. Karte wie beim My Home My Hotel aufgebaut. Fälligkeitsdatum der Option steht nur im Gäste-Account des Paars | ⏳ Buchungsfrist, Buchungsweg bestätigen |
 | R13.14 | Hotelfotos | Karten können Fotos zeigen (`hotels[].bilder`). Fotos aus dem Internet nur mit Erlaubnis des Hotels; Dateien liegen dann lokal in `public/bilder/` (keine fremden Server, DSGVO) | ⏳ Erlaubnis/Fotos |
 | R13.15 | Fotos vom Paar (05.12.) | „Zusammengezogen“ zeigt das Umzugsfoto statt der gezeichneten Wohnung, neuer Text dazu. Mitternachtssnack zeigt das Brezen-Foto. Match-Szene: Profilfotos statt „J“ und „V“ (Julia gespiegelt, beide sehen sich an; `bilder.match`) | ✅ (Quelle Brezen-Foto klären) |
+| R13.16 | Texte vom Paar (05.12.) | Einleitung und alle Stationstexte von „Unsere Geschichte“, alle Beschreibungen im Tagesablauf (Mitternachtssnack jetzt 00:00 Uhr) und der Ort-Text nach Vorgabe des Paars, RO/EN übersetzt. Ergebnis nach dem Wischen: alle rechts = „Es ist ein Match!“, teils links = „Fast ein Match!“ mit Verweis auf die Hochzeit, alle links = „Ganz schön wählerisch.“ (unverändert). Erledigt R13.8 und R13.9 | ✅ |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
 ## Noch offen

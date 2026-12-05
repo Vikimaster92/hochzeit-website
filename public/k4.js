@@ -380,8 +380,10 @@ function geschichteRendern() {
 }
 function matchZeigen() {
   const l = stationen(), h = C.hochzeit();
-  stapel.zeige(straussHtml() + "<h3>" + esc(C.t(herzen ? "k4.match" : "k4.waehlerisch")) + "</h3><p>" +
-    esc(herzen ? C.t("k4.matchText", { n: herzen, gesamt: l.length, datum: h ? C.datumMittel(h) : "" }) : C.t("k4.waehlerischText")) +
+  // alle gefallen = Match · ein Teil = „fast“ · keine = „wählerisch“
+  const art = herzen >= l.length ? "match" : herzen ? "fast" : "waehlerisch";
+  stapel.zeige(straussHtml() + "<h3>" + esc(C.t("k4." + art)) + "</h3><p>" +
+    esc(C.t("k4." + art + "Text", { n: herzen, gesamt: l.length, datum: h ? C.datumMittel(h) : "" })) +
     '</p><button type="button" class="button button-sekundaer" id="k4-nochmal">' + esc(C.t("k4.nochmal")) + "</button>");
   const b = $("k4-nochmal");
   if (b) b.addEventListener("click", () => { herzen = 0; stapel.fuelle(stationen()); punkte(0); $("k4-stapel").focus(); });

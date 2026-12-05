@@ -144,7 +144,7 @@ window.INHALT = {
   // Fotos kommen aus dem Drive-Ordner „Website-Fotos / Unsere Geschichte“ und werden mit tools/bilder.py aufbereitet.
   geschichte: [
     {
-      jahr: { de: "Corona-Zeit", ro: "În pandemie", en: "During lockdown" },
+      jahr: { de: "2021 · Corona-Zeit", ro: "2021 · În pandemie", en: "2021 · During lockdown" },
       titel: { de: "Der Wisch nach rechts", ro: "Swipe la dreapta", en: "The swipe right" },
       text: {
         de: "Alles hatte geschlossen, also wurde gewischt. Zwei Daumen nach rechts, ein Match.",
@@ -157,9 +157,9 @@ window.INHALT = {
       jahr: { de: "Schloss Nymphenburg", ro: "Palatul Nymphenburg", en: "Nymphenburg Palace" },
       titel: { de: "Das erste Date", ro: "Prima întâlnire", en: "The first date" },
       text: {
-        de: "Unser erstes Treffen: ein Spaziergang am Schloss Nymphenburg.",
-        ro: "Prima noastră întâlnire: o plimbare la Palatul Nymphenburg.",
-        en: "Our first meeting: a walk at Nymphenburg Palace."
+        de: "Unser erstes Date: ein gemeinsamer Spaziergang am Schloss Nymphenburg an einem sonnigen Julitag.",
+        ro: "Prima noastră întâlnire: o plimbare împreună la Palatul Nymphenburg, într-o zi însorită de iulie.",
+        en: "Our first date: a walk together at Nymphenburg Palace on a sunny July day."
       },
       bild: "geschichte-2-erstes-date", ausschnitt: "50% 30%",
       alt: {
@@ -172,9 +172,9 @@ window.INHALT = {
       jahr: { de: "Zu dritt", ro: "În trei", en: "Three of us" },
       titel: { de: "Mala zieht ein", ro: "Mala se mută la noi", en: "Mala moves in" },
       text: {
-        de: "Aus zwei werden drei: Mala kommt zu uns.",
-        ro: "Din doi devenim trei: Mala vine la noi.",
-        en: "Two become three: Mala joins us."
+        de: "Nur ein Jahr später bringt Mausezahn viele Spaziergänge und noch mehr Liebe in unser Leben!",
+        ro: "Doar un an mai târziu, „Mausezahn” ne aduce în viață multe plimbări și și mai multă iubire!",
+        en: "Just one year later, our “Mausezahn” brings lots of walks and even more love into our lives!"
       },
       bild: "geschichte-3-mala", ausschnitt: "50% 40%",
       alt: { de: "Mala als Welpe im Gras", ro: "Mala, pui, în iarbă", en: "Mala as a puppy in the grass" }
@@ -183,9 +183,9 @@ window.INHALT = {
       jahr: { de: "Zusammengezogen", ro: "Ne-am mutat împreună", en: "Moving in" },
       titel: { de: "Die erste gemeinsame Wohnung", ro: "Prima noastră locuință împreună", en: "Our first home together" },
       text: {
-        de: "Kartons, Taschen und die Frage, wessen Kommode bleibt. Aus zwei Haushalten wurde ein Zuhause.",
-        ro: "Cutii, genți și întrebarea a cui comodă rămâne. Din două gospodării a ieșit un singur „acasă”.",
-        en: "Boxes, bags and the question of whose chest of drawers stays. Two households became one home."
+        de: "Aus zwei mach eins. Viel Chaos, noch mehr Kartons – aber endlich zusammen wohnen!",
+        ro: "Din două, una. Mult haos, și mai multe cutii – dar în sfârșit locuim împreună!",
+        en: "Two become one. Lots of chaos, even more boxes – but finally living together!"
       },
       bild: "geschichte-4-umzug", ausschnitt: "50% 60%",
       alt: {
@@ -198,9 +198,9 @@ window.INHALT = {
       jahr: { de: "Portofino", ro: "Portofino", en: "Portofino" },
       titel: { de: "Die eine Frage", ro: "Marea întrebare", en: "The big question" },
       text: {
-        de: "Am Meer in Portofino. Die Antwort war Ja.",
-        ro: "La mare, în Portofino. Răspunsul a fost Da.",
-        en: "By the sea in Portofino. The answer was yes."
+        de: "Am 12. September 2025 hält Viktor am Strand von Portofino in Italien um Julias Hand an.",
+        ro: "Pe 12 septembrie 2025, pe plaja din Portofino, în Italia, Viktor o cere pe Julia de soție.",
+        en: "On 12 September 2025, on the beach at Portofino in Italy, Viktor asks for Julia's hand."
       },
       bild: "geschichte-5-antrag", ausschnitt: "50% 100%", funkeln: [0.479, 0.776],
       alt: {
@@ -213,9 +213,9 @@ window.INHALT = {
       jahr: { de: "Standesamt", ro: "Cununia civilă", en: "Civil ceremony" },
       titel: { de: "Ja gesagt", ro: "Am spus Da", en: "We said yes" },
       text: {
-        de: "Am See, mit Mala und Hut. Offiziell sind wir es also schon.",
-        ro: "La lac, cu Mala și cu pălărie. Oficial, suntem deja căsătoriți.",
-        en: "By the lake, with Mala and a hat. Officially, we already are."
+        de: "Offiziell sind wir es schon: verheiratet! Im Standesamt am Schliersee, an einem wunderschönen Spätsommertag.",
+        ro: "Oficial suntem deja: căsătoriți! La starea civilă de la Schliersee, într-o minunată zi de sfârșit de vară.",
+        en: "Officially, we already are: married! At the registry office by Lake Schliersee, on a beautiful late-summer day."
       },
       bild: "kuss-see",
       alt: { de: "Ein Kuss am See, im Hintergrund die Berge", ro: "Un sărut la lac, cu munții în fundal", en: "A kiss by the lake with the mountains behind them" }
@@ -238,8 +238,8 @@ window.INHALT = {
       bild: "moarhof-scheune", ausschnitt: "50% 60%",
       bildAlt: { de: "Die Hofscheune des Moarhofs von außen", ro: "Hambarul de la Moarhof văzut din exterior", en: "The Moarhof barn from outside" },
       titel: { de: "Ankunft der Gäste", ro: "Sosirea invitaților", en: "Guests arrive" },
-      ort: "Moarhof Samerberg",
-      beschreibung: ""
+      ort: "",
+      beschreibung: { de: "Am Moarhof in Samerberg.", ro: "La Moarhof, în Samerberg.", en: "At the Moarhof in Samerberg." }
     },
     {
       zeit: "14:00",
@@ -248,7 +248,11 @@ window.INHALT = {
       bildAlt: { de: "Der Trauplatz unter dem Apfelbaum", ro: "Locul ceremoniei, sub măr", en: "The ceremony spot under the apple tree" },
       titel: { de: "Freie Trauung", ro: "Ceremonia de cununie", en: "Wedding ceremony" },
       ort: "",
-      beschreibung: "",
+      beschreibung: {
+        de: "Bei schönem Wetter im Apfelbaumgarten, bei schlechtem Wetter in der Loggia.",
+        ro: "Pe vreme frumoasă în livada de meri, pe vreme rea în loggia.",
+        en: "In the apple orchard if the weather is fine, in the loggia if it isn't."
+      },
       hervorheben: true
     },
     {
@@ -258,7 +262,7 @@ window.INHALT = {
       bildAlt: { de: "Gefüllte Gläser auf einem weißen Tisch im Garten, dahinter Sonnenschirme und gedeckte Tische", ro: "Pahare pline pe o masă albă în grădină, în spate umbrele și mese aranjate", en: "Filled glasses on a white table in the garden, with parasols and laid tables behind" },
       titel: { de: "Sektempfang", ro: "Cocktail de bun venit", en: "Drinks reception" },
       ort: "",
-      beschreibung: ""
+      beschreibung: { de: "Lasst uns gemeinsam anstoßen!", ro: "Să ciocnim împreună!", en: "Let's raise a glass together!" }
     },
     {
       zeit: "16:00",
@@ -267,16 +271,16 @@ window.INHALT = {
       bildAlt: { de: "Eine Hochzeitstorte mit Früchten", ro: "Un tort de nuntă cu fructe", en: "A wedding cake decorated with fruit" },
       titel: { de: "Anschnitt der Hochzeitstorte", ro: "Tăierea tortului de nuntă", en: "Cutting the wedding cake" },
       ort: "",
-      beschreibung: { de: "Mit Kaffee & Kuchen.", ro: "Cu cafea și prăjituri.", en: "With coffee and cake." }
+      beschreibung: { de: "Mit Kaffee oder wahlweise weiter alkoholischen Getränken ;-)", ro: "Cu cafea sau, la alegere, în continuare cu băuturi alcoolice ;-)", en: "With coffee – or carry on with something stronger ;-)" }
     },
     {
       zeit: "18:00",
       icon: "platz",
       bild: "moarhof-tenne-tafel", ausschnitt: "60% 62%",
       bildAlt: { de: "Lange gedeckte Tafel in der Tenne mit Eukalyptus und Trockenblumen", ro: "Masă lungă aranjată în șură, cu eucalipt și flori uscate", en: "A long laid table in the threshing hall with eucalyptus and dried flowers" },
-      titel: { de: "Platz nehmen zum Abendessen", ro: "Așezarea la mese", en: "Taking our seats for dinner" },
+      titel: { de: "Platz nehmen", ro: "Așezarea la mese", en: "Taking our seats" },
       ort: "",
-      beschreibung: ""
+      beschreibung: { de: "Zum Abendessen in der historischen Tenne.", ro: "Pentru cină, în șura istorică.", en: "For dinner in the historic threshing hall." }
     },
     {
       zeit: "18:30",
@@ -285,7 +289,7 @@ window.INHALT = {
       bildAlt: { de: "Gedeckter Tisch bei Kerzenschein, darüber Lichterketten", ro: "Masă aranjată la lumina lumânărilor, deasupra ghirlande luminoase", en: "A laid table by candlelight with fairy lights above" },
       titel: { de: "Abendessen", ro: "Cina", en: "Dinner" },
       ort: "",
-      beschreibung: ""
+      beschreibung: { de: "Genießt ein köstliches 3-Gänge-Menü.", ro: "Savurați un meniu delicios cu trei feluri.", en: "Enjoy a delicious three-course dinner." }
     },
     {
       zeit: "21:00",
@@ -295,20 +299,20 @@ window.INHALT = {
       titel: { de: "Eröffnungstanz & Party", ro: "Dansul mirilor și petrecerea", en: "First dance & party" },
       ort: "",
       beschreibung: {
-        de: "Wir eröffnen die Tanzfläche – danach wird gefeiert.",
-        ro: "Deschidem ringul de dans – apoi petrecem împreună.",
-        en: "We'll open the dance floor – and then the party begins."
+        de: "Wir eröffnen die Tanzfläche – danach wird gefeiert!",
+        ro: "Deschidem ringul de dans – apoi petrecem împreună!",
+        en: "We'll open the dance floor – and then the party begins!"
       },
       hervorheben: true
     },
     {
-      zeit: { de: "Später am Abend", ro: "Mai târziu în noapte", en: "Later in the evening" },
+      zeit: "00:00",
       icon: "snack",
       bild: "ablauf-mitternachtssnack", ausschnitt: "55% 50%",
       bildAlt: { de: "Brezen an Haken über kleinen Schälchen mit Aufstrichen", ro: "Covrigi agățați deasupra unor boluri mici cu creme tartinabile", en: "Pretzels hanging on hooks above small bowls of spreads" },
       titel: { de: "Mitternachtssnack", ro: "Gustarea de la miezul nopții", en: "Midnight snack" },
       ort: "",
-      beschreibung: ""
+      beschreibung: { de: "Eine kleine Stärkung, um weiterzufeiern.", ro: "O mică gustare, ca să putem petrece mai departe.", en: "A little something to keep the party going." }
     },
     {
       zeit: "02:00",
@@ -316,7 +320,7 @@ window.INHALT = {
       szene: "nacht",
       titel: { de: "Ende der Feier", ro: "Încheierea petrecerii", en: "End of the celebration" },
       ort: "",
-      beschreibung: ""
+      beschreibung: { de: "Ein letzter Tanz, ein letztes Lied mit euch!", ro: "Un ultim dans, un ultim cântec alături de voi!", en: "One last dance, one last song with you!" }
     }
   ],
 
@@ -329,9 +333,9 @@ window.INHALT = {
       name: "Moarhof Samerberg",
       adresse: "Roßholzen 2\n83122 Samerberg",
       hinweis: {
-        de: "Freie Trauung und Feier finden beide hier statt – im Chiemgau, Oberbayern.",
-        ro: "Atât ceremonia, cât și petrecerea au loc aici – în regiunea Chiemgau, Bavaria Superioară.",
-        en: "Both the ceremony and the celebration take place here – in the Chiemgau region of Upper Bavaria."
+        de: "Freie Trauung und Feier finden beide hier statt – im Chiemgau in Oberbayern, umgeben von Wiesen und Bergen.",
+        ro: "Atât ceremonia, cât și petrecerea au loc aici – în regiunea Chiemgau din Bavaria Superioară, printre pajiști și munți.",
+        en: "Both the ceremony and the celebration take place here – in the Chiemgau region of Upper Bavaria, surrounded by meadows and mountains."
       },
       karteUrl: "https://www.google.com/maps/search/?api=1&query=Moarhof+Samerberg+Ro%C3%9Fholzen+2+83122+Samerberg",
       // "titel" = kurze Bildunterschrift, "alt" = Bildbeschreibung (leer = Bildunterschrift wird genutzt)
