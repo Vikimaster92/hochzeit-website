@@ -17,7 +17,7 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite: Rückmeldeformul
 
 ## 2. Aufbau (ADR 0005, Runde 11 und 12) – umgesetzt
 
-**Konzept 4 „Mischung“ im Glas-Look ist in der echten Website umgesetzt** (Branch `claude/great-newton-7uul0t`, noch nicht auf `main`). Entscheidungen: `docs/grilling.md` Runde 11 (Details) und Runde 12 (Umsetzung).
+**Konzept 4 „Mischung“ im Glas-Look ist in der echten Website umgesetzt** (seit 05.12.2026 auf `main` und damit live; Arbeitsbranch `claude/great-newton-7uul0t`). Entscheidungen: `docs/grilling.md` Runde 11 (Details) und Runde 12 (Umsetzung).
 
 - **Dateien**: `public/k4.js` (Kranz, Kachel-Menü, „Unsere Geschichte“, Zeitleiste, gemalte Teller, Pille, Kalender) und `public/k4.css` (Glas-Look, eine Leiste) bauen auf `index.html` / `app.js` / `styles.css` auf. `app.js` ruft `K4.init()` einmal und `K4.rendern()` nach jedem Sprachwechsel auf.
 - **Kapitel**: Start (Kranz wächst, Countdown, „Termin speichern“, Foto im Bogen) · Kachel-Menü · Unsere Geschichte (Wisch-Karten oder Liste) · Tagesablauf (überall seitlich wischen/ziehen/Pfeile, kein Festhalten beim Scrollen) · Der Ort · Übernachten · Gut zu wissen + FAQ · Trauzeugen & Kontakt · Fotos (Polaroids) · Rückmeldung (Knopf öffnet das Formular) · Video.
@@ -50,7 +50,7 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite: Rückmeldeformul
 
 ## 5. Danach (Reihenfolge)
 
-1. Paar sieht die Vorschau durch → Korrekturen → Branch nach `main` zusammenführen (erst dann ist es live; damit kommen auch die Schutz-Kopfzeilen und die Bremse gegen Passwort-Raten auf die Live-Seite).
+1. ✅ Runde 13 vom Paar freigegeben und am 05.12.2026 nach `main` übernommen (live, inkl. Schutz-Kopfzeilen und Bremse gegen Passwort-Raten).
 2. **Google-Tabelle anbinden** (README → „1. Google-Tabelle + Apps Script“, erst auf Kopie). Danach Secrets `APPS_SCRIPT_URL` + `APPS_SCRIPT_TOKEN` (Production **und** Preview), Deploy, Test-Rückmeldung; Prüfadresse `GET /api/status` danach entfernen (`functions/api/status.js` + Zeile in `functions/_middleware.js`).
 3. **`www.hochzeit-zimmermann.de`** verbinden (`docs/anleitung-domain-hetzner.md`, Schritt E).
 4. Weiterleitung ohne www in Coolify (`deploy/weiterleitung/README.md`).
