@@ -420,18 +420,18 @@ window.INHALT = {
       email: "info@hofwirt.info",
       kontingent: { de: "8 Zimmer für unsere Gäste reserviert", ro: "8 camere rezervate pentru invitații noștri", en: "8 rooms held for our guests" },
       preis: {
-        de: "130 bis 144 € pro Nacht im Doppelzimmer, je nach Zimmer (260 bis 288 € für beide Nächte)",
-        ro: "130–144 € pe noapte în cameră dublă, în funcție de cameră (260–288 € pentru ambele nopți)",
-        en: "€130–144 per night for a double room, depending on the room (€260–288 for both nights)"
+        de: "130 bis 144 € pro Nacht im Doppelzimmer, je nach Zimmer (260 bis 288 € für beide Nächte), ohne Frühstück",
+        ro: "130–144 € pe noapte în cameră dublă, în funcție de cameră (260–288 € pentru ambele nopți), fără mic dejun",
+        en: "€130–144 per night for a double room, depending on the room (€260–288 for both nights), breakfast not included"
       },
       stichwort: "Hochzeit Julia und Viktor Zimmermann",
       buchenBis: "",
       // "bilder" = Fotos vom Hotel/Zimmer (Dateistämme in public/bilder/) – nur mit Erlaubnis des Hotels.
       bilder: [],
       hinweis: {
-        de: "So bucht ihr: direkt beim Hotel anrufen oder eine E-Mail schreiben und unsere Hochzeit als Stichwort nennen. Die Zimmer sind für den 11.–13. Juni 2027 reserviert. Check-in ab 15 Uhr, Check-out bis 10 Uhr. Bezahlt wird vor Ort.",
-        ro: "Cum rezervați: sunați direct la hotel sau scrieți un e-mail și menționați nunta noastră. Camerele sunt rezervate pentru 11–13 iunie 2027. Check-in de la ora 15, check-out până la ora 10. Plata se face la hotel.",
-        en: "How to book: call or email the hotel directly and mention our wedding. The rooms are held for 11–13 June 2027. Check-in from 3 pm, check-out by 10 am. You pay at the hotel."
+        de: "So bucht ihr: direkt beim Hotel anrufen oder eine E-Mail schreiben und unsere Hochzeit als Stichwort nennen. Die Zimmer sind für den 11.–13. Juni 2027 reserviert. Check-in ab 15 Uhr, Check-out bis 10 Uhr. Bezahlt wird vor Ort.\n\nFrühstück (7:30 bis 10:30 Uhr) kommt dazu: kleines Frühstück für 9 € pro Person (Butterbreze, gekochtes Ei, O-Saft, Heißgetränk), großes Frühstück für 18 € pro Person (Wurst, Käse, Marmelade, Semmel und Brot, gekochtes Ei, O-Saft, Heißgetränk) oder morgens à la carte im Restaurant.",
+        ro: "Cum rezervați: sunați direct la hotel sau scrieți un e-mail și menționați nunta noastră. Camerele sunt rezervate pentru 11–13 iunie 2027. Check-in de la ora 15, check-out până la ora 10. Plata se face la hotel.\n\nMicul dejun (7:30–10:30) se plătește separat: mic dejun mic, 9 € de persoană (covrig cu unt, ou fiert, suc de portocale, băutură caldă), mic dejun mare, 18 € de persoană (mezeluri, brânză, gem, chiflă și pâine, ou fiert, suc de portocale, băutură caldă) sau à la carte, dimineața, în restaurant.",
+        en: "How to book: call or email the hotel directly and mention our wedding. The rooms are held for 11–13 June 2027. Check-in from 3 pm, check-out by 10 am. You pay at the hotel.\n\nBreakfast (7:30 to 10:30 am) is extra: small breakfast €9 per person (buttered pretzel, boiled egg, orange juice, hot drink), large breakfast €18 per person (cold cuts, cheese, jam, roll and bread, boiled egg, orange juice, hot drink), or à la carte in the restaurant in the morning."
       }
     },
     {

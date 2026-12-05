@@ -183,6 +183,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.16 | Texte vom Paar (05.12.) | Einleitung und alle Stationstexte von „Unsere Geschichte“, alle Beschreibungen im Tagesablauf (Mitternachtssnack jetzt 00:00 Uhr) und der Ort-Text nach Vorgabe des Paars, RO/EN übersetzt. Ergebnis nach dem Wischen: alle rechts = „Es ist ein Match!“, teils links = „Fast ein Match!“ mit Verweis auf die Hochzeit, alle links = „Ganz schön wählerisch.“ (unverändert). Erledigt R13.8 und R13.9 | ✅ |
 | R13.17 | Rückmeldefrist | Auf den **12.03.2027** vorverlegt (eine Frist für alles: Rückmelden und Ändern). `einstellungen.js` und FAQ-Antwort angepasst. Die Buchungsfrist des My Home My Hotel (01.04.2027) bleibt davon unberührt | ✅ |
 | R13.18 | Foto „Ende der Feier“ | Schwarz-Weiß-Foto der Tafel unter Lichterketten ersetzt die gezeichnete Nachtszene (Quelle des Fotos klären). Auf Wunsch des Paars wird erst wieder hochgeladen, wenn die nächste Runde besprochen ist | ✅ (noch nicht hochgeladen) |
+| R13.19 | Hofwirt Frühstück | Laut Mail des Hotels vom 05.12.2026 nicht im Preis: kleines Frühstück 9 €, großes 18 € pro Person oder à la carte. Steht auf der Hotelkarte. „Buchen bis“ gewünscht, Datum fehlt noch | ⏳ Datum vom Paar |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
 ## Noch offen
