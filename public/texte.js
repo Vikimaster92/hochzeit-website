@@ -68,7 +68,8 @@ window.TEXTE = {
     },
     video: {
       folgt: "Video folgt",
-      fallback: "Euer Browser kann dieses Video leider nicht abspielen."
+      fallback: "Euer Browser kann dieses Video leider nicht abspielen.",
+      tonAn: "Ton einschalten", tonAus: "Ton ausschalten"
     },
     einheit: {
       tag: { one: "Tag", few: "Tage", other: "Tage" },
@@ -364,7 +365,8 @@ window.TEXTE = {
     },
     video: {
       folgt: "Videoclipul urmează",
-      fallback: "Din păcate, browserul vostru nu poate reda acest videoclip."
+      fallback: "Din păcate, browserul vostru nu poate reda acest videoclip.",
+      tonAn: "Pornește sunetul", tonAus: "Oprește sunetul"
     },
     einheit: {
       tag: { one: "zi", few: "zile", other: "zile" },
@@ -660,7 +662,8 @@ window.TEXTE = {
     },
     video: {
       folgt: "Video coming soon",
-      fallback: "Unfortunately, your browser can't play this video."
+      fallback: "Unfortunately, your browser can't play this video.",
+      tonAn: "Turn sound on", tonAus: "Turn sound off"
     },
     einheit: {
       tag: { one: "day", few: "days", other: "days" },

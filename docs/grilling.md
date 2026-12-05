@@ -191,6 +191,7 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.23 | Nachname des Trauzeugen | „Philipp Ghiță“ ist richtig („Dietze“ war ein Diktierfehler) | ✅ |
 | R13.25 | Essensauswahl | „Gericht folgt“ bei Fleisch, Vegetarisch und Vegan entfernt – es zählt nur die Variante, kein Bild vom Gericht | ✅ |
 | R13.26 | Band „Entwurf – Inhalte folgen“ | Abgeschaltet (`entwurf: false`) | ✅ |
+| R13.27 | Save-the-Date-Video | Datei eingebaut (Hochformat 5:9, letzter Abschnitt). Startet stumm von allein, sobald es im Bild ist, und pausiert beim Wegscrollen; Ton per Knopf „Ton einschalten“ (Browser erlauben Selbststart nur ohne Ton). Blumenkranz wächst unten aus der Mitte an beiden Rändern nach oben. Ersetzt „nur per Klick“ aus R2.7 | ✅ |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
 ## Noch offen

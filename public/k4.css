@@ -155,6 +155,11 @@ html[lang] .k4 .sprachwahl { padding: 0; }
 @keyframes k4-wipp { 0% { transform: scale(.6) rotate(-14deg); } 60% { transform: scale(1.12) rotate(5deg); } }
 @media (max-width: 480px) { .k4-teller { width: 64px; height: 64px; } }
 .k4 .abschnitt-video { background: linear-gradient(180deg, #20362A, #1B2D23); color: #E8EEE6; margin: 0; padding-top: 40px; }
+.k4 .abschnitt-video { overflow: hidden; padding-bottom: 72px; }
+.k4 .video-buehne { margin-top: 64px; margin-bottom: 44px; }
+.k4 .video-rahmen { padding: 0; border: 0; outline: 0; border-radius: 14px; overflow: hidden; background: #14231B; box-shadow: 0 24px 60px rgba(0, 0, 0, .38); }
+.k4-videokranz { position: absolute; left: -22.5%; top: -12.5%; width: 145%; height: 125%; overflow: visible; pointer-events: none; z-index: 2; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .3)); }
+.k4 .video-ton { position: relative; z-index: 3; color: #F1EBDD; border-color: #D9C08A; }
 .k4 .abschnitt-video h2 { color: #fff; } .k4 .abschnitt-video .abschnitt-vorzeile { color: #D9C08A; }
 .k4 .site-footer { background: #1B2D23; color: #CFDACB; margin: 0; }
 .k4 .site-footer .footer-paar, .k4 .site-footer a, .k4 .site-footer .button-link { color: #fff; } .k4 .site-footer .hero-und { color: #E3CC98; }

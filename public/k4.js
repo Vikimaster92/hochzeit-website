@@ -141,6 +141,49 @@ function rankeHtml(seed) {
   const b = zweig(arm(-1), { n: 11, von: 0.08, L0: 19, L1: 9, dauer: 1.8, start: 0.2, olive: true, dick: 1.4 }, r);
   return a.stiel + b.stiel + a.blaetter + b.blaetter + beeren(40, -6, 20, 16, 1, r) + beeren(-52, -2, -25, 15, 1.1, r) + knospe(-22, -2, -60, 4.5, 0.9) + knospe(24, -2, 62, 4.5, 0.9) + rose(0, 0, 15, 0.2, r);
 }
+/* Kranz um das Save-the-Date-Video: zwei Zweige wachsen unten aus der Mitte an den Rändern entlang nach oben.
+   Koordinaten: Rahmen = hw × hh (halbe Breite/Höhe), der Stiel läuft knapp außerhalb. */
+function videoKranzHtml(hw, hh) {
+  const r = rng(47), a = hw + 5, b = hh + 5, c = 18, eck = Math.PI * c / 2;
+  const teile = [a - c, eck, 2 * b - 2 * c, eck, a - c], ges = teile.reduce((x, y) => x + y, 0);
+  const arm = (s, bis) => (t) => {
+    let l = t * bis * ges, x, y;
+    if (l <= teile[0]) { x = l; y = b; }
+    else if ((l -= teile[0]) <= eck) { const w = l / c; x = a - c + Math.sin(w) * c; y = b - c + Math.cos(w) * c; }
+    else if ((l -= eck) <= teile[2]) { x = a + Math.sin(l / 46) * 2.6; y = b - c - l; }
+    else if ((l -= teile[2]) <= eck) { const w = l / c; x = a - c + Math.cos(w) * c; y = -b + c - Math.sin(w) * c; }
+    else { l -= eck; x = a - c - l; y = -b; }
+    return [s * x, y];
+  };
+  const pl = arm(-1, 0.965), pr = arm(1, 0.95);
+  const l = zweig(pl, { n: 34, von: 0.04, L0: 27, L1: 12, dauer: 4.2, start: 0.2, olive: true, dick: 1.7 }, r);
+  const re = zweig(pr, { n: 32, von: 0.06, L0: 26, L1: 12, dauer: 4.2, start: 0.3, olive: true, dick: 1.7 }, r);
+  const z = (p, t) => 0.3 + t * 4.2 * 0.92;
+  const q = (p, t) => p(t);
+  const L1 = q(pl, 0.19), L2 = q(pl, 0.5), L3 = q(pl, 0.8), R1 = q(pr, 0.2), R2 = q(pr, 0.44), R3 = q(pr, 0.79), O = q(pl, 1), O2 = q(pr, 1);
+  return l.stiel + re.stiel + l.blaetter + re.blaetter +
+    beeren(-30, b + 4, -100, 24, 0.8, r) + beeren(34, b + 3, 100, 22, 0.9, r) +
+    beeren(L2[0] - 3, L2[1], -60, 22, z(pl, 0.5), r) + beeren(R2[0] + 3, R2[1] - 20, 55, 22, z(pr, 0.44), r) +
+    beeren(L3[0], L3[1] - 6, -40, 20, z(pl, 0.8), r) + beeren(O[0] + 4, O[1], 70, 18, 4.1, r) + beeren(O2[0] - 4, O2[1], -70, 17, 4.2, r) +
+    knospe(-18, b + 8, -150, 6, 0.9) + knospe(22, b + 9, 145, 5.5, 1) +
+    knospe(L2[0] - 2, L2[1] + 14, -110, 5.5, z(pl, 0.5) + 0.2) + knospe(R3[0] + 2, R3[1] + 12, 70, 5.5, z(pr, 0.79)) + knospe(R1[0] + 2, R1[1] - 16, 60, 5, z(pr, 0.2) + 0.3) +
+    anemone(L1[0] - 3, L1[1] - 2, 15, z(pl, 0.19), r) + rose(R1[0] + 4, R1[1] + 2, 16, z(pr, 0.2), r) +
+    rose(L2[0] - 6, L2[1] - 12, 13, z(pl, 0.5), r) + anemone(R2[0] + 6, R2[1], 12, z(pr, 0.44), r) +
+    rose(L3[0] + 2, L3[1], 17, z(pl, 0.8), r) + anemone(R3[0] - 1, R3[1] - 4, 15, z(pr, 0.79), r) +
+    rose(-13, b + 12, 15, 0.5, r) + anemone(15, b + 13, 14, 0.6, r) + rose(1, b + 17, 21, 0.3, r);
+}
+function videoKranz() {
+  const b = $("video-buehne"); if (!b) return;
+  const hoch = b.classList.contains("video-hoch"), hw = 100, hh = hoch ? 180 : 56.25;
+  const alt = b.querySelector(".k4-videokranz");
+  if (alt && alt.getAttribute("data-hh") === String(hh)) return;
+  if (alt) alt.remove();
+  // Der Kranz ragt links/rechts 22,5 % und oben/unten 12,5 % über den Rahmen hinaus (siehe k4.css).
+  const vw = hw * 2 * 1.45, vh = hh * 2 * (hoch ? 1.25 : 1.8);
+  const svg = html('<svg class="k4-videokranz k4-fl" data-hh="' + hh + '" viewBox="' + f(-vw / 2) + " " + f(-vh / 2) + " " + f(vw) + " " + f(vh) + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + videoKranzHtml(hw, hh) + "</svg>");
+  if (!hoch) { svg.style.top = "-40%"; svg.style.height = "180%"; }
+  b.appendChild(svg);
+}
 function straussHtml() {
   const r = rng(5);
   const arm = (s) => (t) => [s * t * t * 52, 60 - t * 96];
@@ -599,7 +642,7 @@ function einblendenBeobachten() {
       einBeobachter.unobserve(e.target);
     }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   }
-  alle(".k4-ein:not([data-k4-b]),.k4-ranke:not([data-k4-b])").forEach((n) => { n.setAttribute("data-k4-b", "1"); einBeobachter.observe(n); });
+  alle(".k4-ein:not([data-k4-b]),.k4-ranke:not([data-k4-b]),.k4-videokranz:not([data-k4-b])").forEach((n) => { n.setAttribute("data-k4-b", "1"); einBeobachter.observe(n); });
 }
 function einblendenMarkieren() {
   alle("main .abschnitt-kopf, main .karte, main .info-block, main .faq-liste > *, #galerie-liste > li, .ort, .k4-station").forEach((n) => n.classList.add("k4-ein"));
@@ -634,6 +677,7 @@ export function rendern(kontext) {
   geschichteRendern();
   bandRendern();
   kachelnRendern();
+  videoKranz();
   status();
   einblendenMarkieren();
 }

@@ -110,12 +110,14 @@ window.INHALT = {
 
   // Optional: Save-the-Date-Video ganz unten auf der Seite (letzter Abschnitt vor der Fußzeile).
   // anzeigen: false = Video komplett ausblenden. Datei in public/media/ ablegen.
-  // Startet nur per Klick (kein Autoplay). Solange die Datei fehlt, erscheint „Video folgt“.
+  // Startet stumm von allein, sobald es im Bild ist (Ton per Knopf). Solange die Datei fehlt, erscheint „Video folgt“.
+  // hochformat: true = Rahmen im Handy-Hochformat (5:9) statt 16:9.
   // Zum Vergleich in der Vorschau: Adresse mit ?video=0 (ohne) bzw. ?video=1 (mit) aufrufen.
   video: {
     anzeigen: true,
     datei: "/media/save-the-date.mp4",
     poster: "/media/save-the-date.jpg",
+    hochformat: true,
     titel: { de: "Unser Save-the-Date", ro: "Save the date – filmulețul nostru", en: "Our save-the-date" }
   },
 

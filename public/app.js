@@ -469,16 +469,44 @@ async function initVideo() {
   if (!(await dateiDa(datei, "video/"))) return;
   const posterOk = poster ? await dateiDa(poster, "image/") : false;
   const typ = /\.webm$/i.test(datei) ? "video/webm" : (/\.mov$/i.test(datei) ? "video/quicktime" : "video/mp4");
-  const video = el("video", { controls: true, preload: "none", playsinline: true, poster: posterOk ? poster : null }, [
+  const video = el("video", { controls: true, preload: "metadata", playsinline: true, poster: posterOk ? poster : null }, [
     el("source", { src: datei, type: typ }),
     el("p", { "data-t": "video.fallback", text: t("video.fallback") })
   ]);
-  const zurueck = () => { rahmen.textContent = ""; rahmen.appendChild(videoPlatzhalter()); };
+  video.muted = true;
+  const ton = $("video-ton");
+  const zurueck = () => { rahmen.textContent = ""; rahmen.appendChild(videoPlatzhalter()); ton.hidden = true; };
   video.addEventListener("error", zurueck);
   video.querySelector("source").addEventListener("error", zurueck);
   rahmen.textContent = "";
   rahmen.appendChild(video);
+  ton.hidden = false;
+  ton.addEventListener("click", () => {
+    video.muted = !video.muted;
+    if (!video.muted && video.paused) video.play().catch(() => {});
+  });
+  video.addEventListener("volumechange", renderVideoTexte);
+  videoAutomatik(video);
   renderVideoTexte();
+}
+
+/** Spielt das Video stumm ab, sobald es gut sichtbar ist, und hält es an, wenn es aus dem Blick gerät.
+ *  Browser erlauben den Selbststart nur ohne Ton – den Ton schaltet der Gast per Knopf ein. */
+function videoAutomatik(video) {
+  const ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (ruhig || typeof IntersectionObserver !== "function") return;
+  let vonHand = false;      // der Gast hat selbst angehalten – dann nicht wieder von allein starten
+  let automatisch = false;  // die nächste Pause stammt von uns, nicht vom Gast
+  video.addEventListener("pause", () => { if (!automatisch && !video.ended) vonHand = true; automatisch = false; });
+  video.addEventListener("play", () => { vonHand = false; });
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting && e.intersectionRatio >= 0.6) {
+      if (video.paused && !vonHand && !video.ended) video.play().catch(() => {});
+    } else if (!video.paused) {
+      automatisch = true;
+      video.pause();
+    }
+  }), { threshold: [0, 0.6] }).observe(video);
 }
 
 function renderVideoTexte() {
@@ -488,6 +516,12 @@ function renderVideoTexte() {
   $("video-titel").hidden = !titel;
   const video = $("video-rahmen").querySelector("video");
   if (video) video.setAttribute("aria-label", titel || t("video.folgt"));
+  const ton = $("video-ton");
+  if (ton && video) {
+    ton.textContent = t(video.muted ? "video.tonAn" : "video.tonAus");
+    ton.setAttribute("aria-pressed", video.muted ? "false" : "true");
+  }
+  $("video-buehne").classList.toggle("video-hoch", v.hochformat === true);
 }
 
 function leeren(id) {

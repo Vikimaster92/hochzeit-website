@@ -1639,6 +1639,22 @@ textarea[aria-invalid="true"] { border-color: var(--error); }
   background: var(--ink);
   object-fit: cover;
 }
+.video-buehne { position: relative; max-width: 820px; margin: 0 auto; }
+.video-buehne.video-hoch { max-width: min(340px, 68vw); }
+.video-hoch .video-rahmen { aspect-ratio: 5 / 9; }
+.video-ton {
+  margin-top: 26px;
+  padding: 10px 22px;
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.video-ton:hover, .video-ton:focus-visible { background: rgba(184, 151, 90, 0.16); }
 .video-platzhalter {
   height: 100%;
   display: flex;
