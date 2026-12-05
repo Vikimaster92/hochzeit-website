@@ -11,8 +11,8 @@
  * `id` nie nachträglich ändern (steht so in der Gästeliste), Namen dürfen angepasst werden.
  */
 export const EINSTELLUNGEN = {
-  rueckmeldefrist: "2027-04-12",   // Bitte um Rückmeldung bis (Ende des Tages, Europe/Berlin)
-  aenderungsfrist: "2027-04-12",   // bis dahin kann per Bearbeitungslink geändert werden – gleich lassen!
+  rueckmeldefrist: "2027-03-12",   // Bitte um Rückmeldung bis (Ende des Tages, Europe/Berlin)
+  aenderungsfrist: "2027-03-12",   // bis dahin kann per Bearbeitungslink geändert werden – gleich lassen!
   neueNachFrist: false,            // nach der Frist keine neuen Rückmeldungen mehr
 
   // Platzhalter – echte Gerichte folgen nach Absprache mit dem Caterer.

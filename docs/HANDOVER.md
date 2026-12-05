@@ -10,7 +10,7 @@ Passwortgeschützte, dreisprachige (DE/RO/EN) Hochzeitswebsite: Rückmeldeformul
 
 - **Samstag, 12.06.2027**: 13:30 Ankunft · 14:00 freie Trauung unter dem Apfelbaum · 15:00 Sektempfang · 16:00 Torte mit Kaffee & Kuchen · 18:00 Platz nehmen · 18:30 Abendessen · 21:00 Eröffnungstanz, danach Party · später Mitternachtssnack · **02:00 Ende** (hartes Ende, kein „open end“)
 - Ort: **Moarhof Samerberg**, Roßholzen 2, 83122 Samerberg („Moarhof unter Almen“ = Gästehaus, nicht erwähnen)
-- **Eine Frist für alles: 12.04.2027** (danach Formular gesperrt, ADR 0003)
+- **Eine Frist für alles: 12.03.2027** (am 05.12.2026 vom 12.04. vorverlegt) (danach Formular gesperrt, ADR 0003)
 - Altersgruppen: Erwachsen (ab 11) · Kind (3–10, beim Caterer kostenfrei, Kindermenü) · Kleinkind (0–2, kein Gericht)
 - Trauzeugen: Philipp Ghiță (ț U+021B, ă U+0103), Verena Reitzle, Elena Keller, Sarah Frick – Programmbeiträge laufen direkt über sie (nicht über die Website)
 - Hotels: Hofwirt (Marktplatz 5, 83115 Neubeuern, ca. 7 Min., 8 Zimmer optional reserviert, 260–288 € für zwei Nächte), Ariadne (Kirchenweg 38, 83026 Rosenheim), My Home My Hotel Rosenheim (Am Oberfeld 25, 83026 Rosenheim; laut Mail des Hotels vom 01.12.2026 Abrufkontingent (laut Paar 35 Zimmer) bis 01.04.2027, 142 €; Formular unter public/media/). Holiday Inn Express und TRYP sind raus (Runde 13). Nicht: Hotel zur Post (ausgebucht), Moarhof.

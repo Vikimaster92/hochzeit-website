@@ -513,9 +513,9 @@ window.INHALT = {
     {
       frage: { de: "Bis wann sollen wir zurückmelden?", ro: "Până când trebuie să confirmăm?", en: "When should we RSVP by?" },
       antwort: {
-        de: "Bitte bis zum 12. April 2027. Bis dahin könnt ihr eure Antwort über euren persönlichen Link auch jederzeit noch ändern.",
-        ro: "Vă rugăm până la 12 aprilie 2027. Până atunci vă puteți modifica oricând răspunsul prin linkul vostru personal.",
-        en: "Please RSVP by 12 April 2027. Until then, you can change your answer at any time using your personal link."
+        de: "Bitte bis zum 12. März 2027. Bis dahin könnt ihr eure Antwort über euren persönlichen Link auch jederzeit noch ändern.",
+        ro: "Vă rugăm până la 12 martie 2027. Până atunci vă puteți modifica oricând răspunsul prin linkul vostru personal.",
+        en: "Please RSVP by 12 March 2027. Until then, you can change your answer at any time using your personal link."
       }
     },
     {
