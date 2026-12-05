@@ -15,14 +15,14 @@ export const EINSTELLUNGEN = {
   aenderungsfrist: "2027-03-12",   // bis dahin kann per Bearbeitungslink geändert werden – gleich lassen!
   neueNachFrist: false,            // nach der Frist keine neuen Rückmeldungen mehr
 
-  // Platzhalter – echte Gerichte folgen nach Absprache mit dem Caterer.
+  // Für die drei Hauptgänge zählt nur die Variante – bewusst ohne Gericht-Beschreibung und ohne Bild.
   hauptgaenge: [
     { id: "fleisch",     name: { de: "Fleisch", ro: "Carne", en: "Meat" },
-      beschreibung: { de: "Gericht folgt", ro: "Preparatul urmează", en: "Dish to be announced" } },
+      beschreibung: { de: "", ro: "", en: "" } },
     { id: "vegetarisch", name: { de: "Vegetarisch", ro: "Vegetarian", en: "Vegetarian" },
-      beschreibung: { de: "Gericht folgt", ro: "Preparatul urmează", en: "Dish to be announced" } },
+      beschreibung: { de: "", ro: "", en: "" } },
     { id: "vegan",       name: { de: "Vegan", ro: "Vegan", en: "Vegan" },
-      beschreibung: { de: "Gericht folgt", ro: "Preparatul urmează", en: "Dish to be announced" } },
+      beschreibung: { de: "", ro: "", en: "" } },
     { id: "kinder",      name: { de: "Kindermenü", ro: "Meniu pentru copii", en: "Children's menu" },
       beschreibung: { de: "Für Kinder von 3 bis 10 Jahren", ro: "Pentru copii între 3 și 10 ani", en: "For children aged 3 to 10" } }
   ],

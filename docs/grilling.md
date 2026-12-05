@@ -188,7 +188,9 @@ Auftrag des Paars: Entwicklung mit allen vorhandenen Informationen abschließen,
 | R13.21 | Porträts der Trauzeugen | Ausschnitte aus drei Fotos vom Standesamt (Philipp, Verena, Elena, Sarah), quadratisch, Kopfgröße bei allen gleich (Kopf ≈ drei Viertel der Bildhöhe, mittig; bei Philipp so eng, dass Viktor nicht im Bild ist) | ✅ |
 | R13.22 | Hofwirt „Buchen bis“ | 11. Februar 2027 | ✅ |
 | R13.24 | Telefonnummern der Trauzeugen | Philipp +49 176 21542228, Verena +49 159 04665453, Elena +49 176 84703238, Sarah +49 159 02161984 | ✅ |
-| R13.23 | Nachname des Trauzeugen | Auf der Seite steht „Philipp Ghiță“, in der Nachricht „Philipp Dietze“ – welcher Name stimmt? | ❓ offen |
+| R13.23 | Nachname des Trauzeugen | „Philipp Ghiță“ ist richtig („Dietze“ war ein Diktierfehler) | ✅ |
+| R13.25 | Essensauswahl | „Gericht folgt“ bei Fleisch, Vegetarisch und Vegan entfernt – es zählt nur die Variante, kein Bild vom Gericht | ✅ |
+| R13.26 | Band „Entwurf – Inhalte folgen“ | Abgeschaltet (`entwurf: false`) | ✅ |
 | R13.11 | Rückmeldung | Kommt als nächste Runde | ⏳ |
 
 ## Noch offen

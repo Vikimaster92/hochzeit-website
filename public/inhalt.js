@@ -27,7 +27,7 @@
 window.INHALT = {
   // true = oben erscheint das Band „Entwurf – Inhalte folgen“.
   // Auf false stellen, sobald alles stimmt.
-  entwurf: true,
+  entwurf: false,
 
   // Eure Vornamen – erscheinen groß auf der Startseite und im Browser-Tab („Julia & Viktor – Hochzeit“).
   paar: { name1: "Julia", name2: "Viktor", nachname: "Zimmermann" },
