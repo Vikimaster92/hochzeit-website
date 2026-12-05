@@ -650,29 +650,31 @@ function einrichten() {
   return meldungen;
 }
 
+// Formeln mit Semikolon als Trennzeichen: Tabellen mit deutscher Ländereinstellung lehnen Kommas ab (#ERROR!),
+// das Semikolon versteht Google Tabellen in jeder Ländereinstellung.
 function uebersichtSchreiben(ue) {
   ue.clear();
   const A = blattRef(BLATT);
   const P = blattRef(PARALLEL);
   const Z = blattRef(ZUORDNEN);
-  const query = function (sql) { return '=IFERROR(QUERY(' + A + 'A2:O,"' + sql + '",0),"–")'; };
+  const query = function (sql) { return '=IFERROR(QUERY(' + A + 'A2:O;"' + sql + '";0);"–")'; };
 
   // Spalte A/B: Kennzahlen und Unverträglichkeiten
   const links = [
     [UE_TITEL, ''],
     ['Rückmeldungen (Einladungen)', '=COUNTA(' + blattRef(ROH) + 'A2:A)'],
-    ['Zusagen (Personen)', '=COUNTIF(' + A + 'G2:G,"ja")'],
-    ['Absagen (Personen)', '=COUNTIF(' + A + 'G2:G,"nein")'],
-    ['Noch keine Antwort (Gästeliste)', '=COUNTIF(' + P + 'F5:F,"ausstehend")'],
+    ['Zusagen (Personen)', '=COUNTIF(' + A + 'G2:G;"ja")'],
+    ['Absagen (Personen)', '=COUNTIF(' + A + 'G2:G;"nein")'],
+    ['Noch keine Antwort (Gästeliste)', '=COUNTIF(' + P + 'F5:F;"ausstehend")'],
     ['Personen laut Gästeliste (Spalte Gäste)', '=SUM(' + P + 'C5:C)'],
     ['Personen mit Rückmeldung', '=COUNTA(' + A + 'A2:A)'],
-    ['Bitte zuordnen (offen)', '=COUNTIFS(' + Z + 'B2:B,"<>",' + Z + 'G2:G,"")'],
+    ['Bitte zuordnen (offen)', '=COUNTIFS(' + Z + 'B2:B;"<>";' + Z + 'G2:G;"")'],
     ['', ''],
     ['Unverträglichkeiten (Zusagen)', ''],
   ];
   const unvZeile = links.length;
   UNV_LABELS.forEach(function (l) {
-    links.push([l, '=COUNTIFS(' + A + 'G2:G,"ja",' + A + 'J2:J,"*' + l + '*")']);
+    links.push([l, '=COUNTIFS(' + A + 'G2:G;"ja";' + A + 'J2:J;"*' + l + '*")']);
   });
   ue.getRange(1, 1, links.length, 2).setValues(links);
 

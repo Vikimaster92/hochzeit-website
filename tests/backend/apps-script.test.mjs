@@ -418,7 +418,7 @@ test("einrichten(), onOpen-Menü und Übersicht", () => {
   assert.equal(gastZeilen(blaetter).length, 5);
   const ue = blaetter["Übersicht"].zellen;
   const formel = (t) => ue.find((z) => z[0] === t)?.[1];
-  assert.equal(formel("Noch keine Antwort (Gästeliste)"), "=COUNTIF('Gästeliste (Rückmeldungen)'!F5:F,\"ausstehend\")");
+  assert.equal(formel("Noch keine Antwort (Gästeliste)"), "=COUNTIF('Gästeliste (Rückmeldungen)'!F5:F;\"ausstehend\")");
   assert.equal(formel("Personen laut Gästeliste (Spalte Gäste)"), "=SUM('Gästeliste (Rückmeldungen)'!C5:C)");
   assert.equal(formel("Personen mit Rückmeldung"), "=COUNTA('Antworten'!A2:A)");
   assert.match(blaetter["Übersicht"].formeln.G2, /group by I/);
